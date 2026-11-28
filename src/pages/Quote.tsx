@@ -12,7 +12,7 @@ const steps = [
   {
     title: "What do you need?",
     key: "service",
-    options: ["3D Product Animation", "App & SaaS Promo Video", "Short-Form Ad Content", "Something Else"],
+    options: ["Launch & Promo Video", "Short-Form & Ads", "Stories & Long-Form", "Scripts & Social Content", "Something Else"],
   },
   {
     title: "What's the scope?",
@@ -26,7 +26,7 @@ const steps = [
   },
   {
     title: "What's your budget range?",
-    subtitle: "Helps me tailor the right package. No commitment.",
+    subtitle: "Helps us tailor the right package. No commitment.",
     key: "budget",
     options: ["Under $100", "$100–400", "$400+", "Not sure yet, let's discuss"],
   },
@@ -100,7 +100,7 @@ export default function QuotePage() {
                 Thanks. Your request has been sent.
               </h1>
               <p className="text-muted-foreground text-base md:text-lg">
-                I'll review your answers and get back to you within 24 hours.
+                We'll review your answers and get back to you within 24 hours.
               </p>
             </motion.div>
           ) : (
@@ -164,10 +164,10 @@ export default function QuotePage() {
                   ) : (
                     <div>
                       <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">
-                        Where should I send your quote?
+                        Where should we send your quote?
                       </h1>
                       <p className="text-muted-foreground mb-8">
-                        I'll get back to you within 24 hours.
+                        We'll get back to you within 24 hours.
                       </p>
                       <div className="space-y-4">
                         <div>
@@ -199,7 +199,7 @@ export default function QuotePage() {
                         </div>
                         <div>
                           <label htmlFor="quote-notes" className="text-sm text-muted-foreground mb-2 block">
-                            Anything else I should know? <span className="text-muted-foreground/60">(optional)</span>
+                            Anything else we should know? <span className="text-muted-foreground/60">(optional)</span>
                           </label>
                           <Textarea
                             id="quote-notes"

@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
-import BackgroundPaths from "@/components/BackgroundPaths";
+import HeroRibbon from "@/components/HeroRibbon";
+import IdeaSection from "@/components/IdeaSection";
 import LayerOfProof from "@/components/LayerOfProof";
 import ServicesSection from "@/components/ServicesSection";
 import SocialProofWall from "@/components/SocialProofWall";
@@ -10,11 +11,11 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <Navigation />
-      <BackgroundPaths />
+      <HeroRibbon />
+      <IdeaSection />
       <LayerOfProof />
       <ServicesSection />
       <SocialProofWall />
-      
       <Blog />
       <CTAFooter />
     </div>

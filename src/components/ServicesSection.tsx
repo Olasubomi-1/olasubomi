@@ -4,24 +4,25 @@ import { Button } from "@/components/ui/button";
 
 const capabilities = [
   {
-    name: "3D Product Animation",
+    name: "Launch & Promo Videos",
+    tag: "Most Requested",
     statement:
-      "I turn products into cinematic, scroll-stopping renders that look like studio work, built for Amazon, Shopify, and social.",
+      "We make the videos that launch products and apps: clear stories, motion polish and sound designed to hold attention.",
   },
   {
-    name: "App & SaaS Promo Video",
+    name: "Short-Form & Ads",
     statement:
-      "I create the videos that launch products, explainer clarity, motion polish, sound designed to hold attention.",
+      "Vertical-first videos built for the feed on TikTok, Reels and Shorts, made to stop the scroll without feeling like an ad.",
   },
   {
-    name: "Short-Form Ad Content",
+    name: "Stories & Long-Form",
     statement:
-      "Vertical-first content built for the feed, TikTok, Reels, Shorts, that doesn't feel like an ad.",
+      "Founder stories, vlogs, tutorials and podcasts, edited into something people actually stay for.",
   },
   {
-    name: "Long-Form Content",
+    name: "Scripts & Social Content",
     statement:
-      "Vlogs, tutorials, podcasts, I edit long-form into something people actually stay for, not click away from.",
+      "From the first script to the final post, we write and design the content your brand shows up with every week.",
   },
 ];
 
@@ -37,7 +38,7 @@ export default function ServicesSection() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">What I Do</h2>
+          <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">What We Do</h2>
           <p className="text-muted-foreground text-base md:text-lg">
             Pick what fits your project. Get a custom quote in 24 hours.
           </p>
@@ -52,7 +53,14 @@ export default function ServicesSection() {
               transition={{ duration: 0.5, delay: index * 0.12 }}
               className="glass rounded-2xl p-8 border border-border/30 hover:border-primary/30 transition-all duration-500 hover-lift"
             >
-              <h3 className="text-xl font-semibold tracking-tight mb-3">{capability.name}</h3>
+              <div className="flex flex-wrap items-center gap-3 mb-3">
+                <h3 className="text-xl font-semibold tracking-tight">{capability.name}</h3>
+                {"tag" in capability && capability.tag && (
+                  <span className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-primary">
+                    {capability.tag}
+                  </span>
+                )}
+              </div>
               <div className="divider-gradient mb-4" />
               <p className="text-muted-foreground text-sm leading-relaxed">{capability.statement}</p>
             </motion.div>

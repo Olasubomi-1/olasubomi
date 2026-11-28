@@ -70,7 +70,7 @@ const categories: Category[] = [
     id: "3d-renders",
     title: "3D Product Renders",
     assets: [
-      { id: 13, image: project4, title: "3D Product Render — 04" },
+      { id: 13, image: project4, title: "3D Product Render 04" },
       { id: 18, image: renderAuroe, title: "Auroe Product Render" },
       { id: 19, video: render3dVideo, title: "3D Product Animation" },
       { id: 20, video: perfumeVideo, title: "3D Perfume Animation" },
@@ -311,7 +311,7 @@ export default function LayerOfProof() {
           viewport={{ once: true }}
           className="max-w-3xl mb-16"
         >
-          <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">Layer of Proof</h2>
+          <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">Selected Work</h2>
           <p className="text-muted-foreground text-base md:text-lg">
             Every category. Every format. Every result.
           </p>
@@ -332,7 +332,7 @@ export default function LayerOfProof() {
         >
           <div className="pointer-events-none relative z-10 flex h-full items-center justify-center px-6 text-center">
             <p className="rounded-full border border-border/40 bg-background/75 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-foreground shadow-lg backdrop-blur-md sm:text-sm">
-              A closer look at my work
+              A closer look at our work
             </p>
           </div>
         </TiltedGridHero>
