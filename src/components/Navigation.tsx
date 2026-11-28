@@ -46,44 +46,53 @@ const Navigation = () => {
   ];
 
   const linkClass =
-    "text-[13px] font-medium text-muted-foreground hover:text-foreground transition-colors duration-300 tracking-[0.15em] uppercase";
+    "text-sm font-normal text-muted-foreground hover:text-foreground transition-colors duration-300 tracking-normal";
 
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled ? "bg-card/90 backdrop-blur-lg border-b border-border" : "bg-transparent"
+        isScrolled ? "bg-card/90 backdrop-blur-lg border-b border-border md:border-transparent md:bg-transparent md:backdrop-blur-none" : "bg-transparent"
       }`}
     >
       <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
           <Link
             to="/"
             className="text-left hover:opacity-80 transition-opacity duration-300"
           >
-            <span className="block text-lg font-bold tracking-tight text-foreground leading-tight">
+            <span className="block font-display text-lg font-medium tracking-[-0.02em] text-foreground leading-tight">
               Afolayan O. Jason
             </span>
-            <span className="block text-[10px] font-light tracking-[0.2em] uppercase text-muted-foreground leading-tight">
+            <span className="block text-xs font-normal text-muted-foreground leading-tight">
               Motion Designer
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-10">
-            {navLinks.map((link) =>
-              link.type === "link" ? (
-                <Link key={link.name} to={link.to} className={linkClass}>
+          <div className="hidden items-center gap-1 rounded-full border border-foreground/15 bg-card/70 p-1.5 shadow-[0_10px_40px_-10px_hsl(var(--foreground)/0.35)] ring-1 ring-inset ring-background/40 backdrop-blur-xl md:flex">
+            {navLinks.map((link) => {
+              const active = link.type === "link" && location.pathname === link.to;
+              const cls = `rounded-full px-5 py-2 text-sm transition-colors duration-300 ${
+                active
+                  ? "bg-foreground/10 text-foreground"
+                  : "text-muted-foreground hover:bg-foreground/[0.07] hover:text-foreground"
+              }`;
+              return link.type === "link" ? (
+                <Link key={link.name} to={link.to} className={cls}>
                   {link.name}
                 </Link>
               ) : (
-                <button key={link.name} onClick={() => goToSection(link.id)} className={linkClass}>
+                <button key={link.name} onClick={() => goToSection(link.id)} className={cls}>
                   {link.name}
                 </button>
-              )
-            )}
-            <ThemeToggle />
-            <Button size="sm" className="rounded-full px-5 text-[13px] font-semibold" asChild>
+              );
+            })}
+            <Button variant="ink" size="sm" className="ml-1 h-9 px-5 text-sm font-medium" asChild>
               <Link to="/quote">Work With Us</Link>
             </Button>
+          </div>
+
+          <div className="hidden justify-end md:flex">
+            <ThemeToggle />
           </div>
 
           <div className="flex items-center gap-3 md:hidden">
@@ -108,7 +117,7 @@ const Navigation = () => {
                     key={link.name}
                     to={link.to}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors tracking-[0.15em] uppercase"
+                    className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors tracking-normal"
                   >
                     {link.name}
                   </Link>
@@ -116,13 +125,13 @@ const Navigation = () => {
                   <button
                     key={link.name}
                     onClick={() => goToSection(link.id)}
-                    className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors tracking-[0.15em] uppercase"
+                    className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors tracking-normal"
                   >
                     {link.name}
                   </button>
                 )
               )}
-              <Button className="mt-2 rounded-full font-semibold" asChild>
+              <Button variant="ink" className="mt-2 font-medium" asChild>
                 <Link to="/quote" onClick={() => setIsMobileMenuOpen(false)}>
                   Work With Us
                 </Link>
