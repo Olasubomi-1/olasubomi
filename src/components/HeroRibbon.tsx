@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { createBelt, stepBelt, type BeltConfig } from "@/lib/ribbonBelt";
 import perfume from "@/assets/ribbon/perfume.jpg";
 import sunbru from "@/assets/ribbon/sunbru.jpg";
 import render from "@/assets/ribbon/render.jpg";
@@ -12,26 +13,41 @@ import promo from "@/assets/ribbon/promo.jpg";
 const frames = [perfume, sunbru, render, identity, promoB, product, promo];
 const order = [0, 1, 2, 3, 4, 5, 6, 3, 0, 5, 1, 4, 2, 6, 3, 0];
 
-const FLOW_SECONDS = 42; // time for the chain to travel one full lap
-const SPIN_SECONDS = 16; // time for one full turn of every card
-const TWIST_DEG = 520; // extra twist along the length of the chain
+// Settings follow the reference belt (tall pill cards, half overlapping, each
+// spinning in its own plane). Angle and camera are tuned for this layout.
+const BASE = {
+  scrollSpeed: -0.47, // negative: the chain drifts up and to the right
+  spinDeg: -25,
+  phaseStepDeg: -12.5,
+  spacing: 73,
+  cardW: 138,
+  cardH: 370,
+  angleDeg: 31, // mirrored from the reference so the chain rises to the right
+  tiltYdeg: -35,
+  camYawDeg: 17,
+  camPitchDeg: -11,
+  camRollDeg: 10,
+  camDist: 4000,
+  camFovDeg: 19,
+  camTargetX: 0,
+  camTargetY: 110,
+  camTargetZ: 18,
+};
 
-// Card size and count depend on the screen. Neighbours are spaced at least one
-// card width apart, so a spinning card can never cut through the next one.
-function layoutFor(W: number) {
+function configFor(W: number): BeltConfig {
   const mobile = W < 700;
-  const cw = mobile ? 90 : 180;
-  const ch = mobile ? 122 : 240;
-  const span = W + cw * 2.4;
-  const n = Math.max(4, Math.floor(span / (cw * 1.15)));
-  return { mobile, cw, ch, n };
+  return {
+    ...BASE,
+    count: mobile ? 44 : 83,
+    camDist: mobile ? 5200 : BASE.camDist,
+    camTargetY: mobile ? 640 : BASE.camTargetY,
+  };
 }
 
 export default function HeroRibbon() {
   const ref = useRef<HTMLElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [layout, setLayout] = useState(() => layoutFor(1440));
-  const { cw: CW, ch: CH, n: N } = layout;
+  const [count, setCount] = useState(() => configFor(1440).count);
 
   useEffect(() => {
     const el = ref.current;
@@ -40,61 +56,57 @@ export default function HeroRibbon() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let W = el.clientWidth;
     let H = el.clientHeight;
+    let cfg = configFor(W);
+    let belt = createBelt(cfg.count);
     let visible = true;
     let raf = 0;
+    let last = 0;
 
     const onResize = () => {
       W = el.clientWidth;
       H = el.clientHeight;
-      setLayout(layoutFor(W));
+      const next = configFor(W);
+      if (next.count !== cfg.count) {
+        belt = createBelt(next.count);
+        setCount(next.count);
+      }
+      cfg = next;
     };
-    onResize();
     const ro = new ResizeObserver(onResize);
     ro.observe(el);
 
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
+      last = 0;
     });
     io.observe(el);
 
-    const draw = (now: number) => {
-      const { mobile: isMobile, cw, ch, n } = layoutFor(W);
-      const secs = now / 1000;
-      const flow = (secs / (isMobile ? FLOW_SECONDS * 1.4 : FLOW_SECONDS)) % 1;
-      const spin = (secs / (isMobile ? SPIN_SECONDS * 1.3 : SPIN_SECONDS)) * 360;
-      const x0 = -cw * 1.2;
-      const span = W + cw * 2.4;
-
-      // Height of the curve at a given x. The chain follows this wave.
-      const yAt = (x: number) => {
-        const p = (x + cw * 0.4) / (W + cw * 0.6);
-        const base = isMobile ? H * (1.0 - p * 0.3) : H * (0.78 - p * 0.52);
-        const wave = Math.sin(p * Math.PI * 2.4) * H * (isMobile ? 0.04 : 0.09);
-        return base + wave;
-      };
-
-      for (let i = 0; i < n; i++) {
-        const card = cardRefs.current[i];
-        if (!card) continue;
-        const u = (i / n + flow) % 1;
-        const x = x0 + u * span;
-        const y = yAt(x) - ch / 2;
-        const rz = (Math.atan2(yAt(x + 2) - yAt(x - 2), 4) * 180) / Math.PI;
-        const ry = spin + u * TWIST_DEG;
-        const rx = 8 * Math.sin(secs * 0.5 + u * 5);
-        const z = Math.cos((ry * Math.PI) / 180) * 24;
-        const edge = Math.min(u, 1 - u) / 0.05;
-        card.style.opacity = String(Math.max(0, Math.min(1, edge)));
-        card.style.zIndex = String(Math.round(100 + z));
-        card.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateZ(${rz}deg) rotateY(${ry}deg) rotateX(${rx}deg)`;
-      }
+    const draw = (dt: number) => {
+      const frames = stepBelt(belt, cfg, W, H, dt);
+      // Back to front: farther cards first.
+      const order = frames.map((f, i) => i).sort((a, b) => frames[b].depth - frames[a].depth);
+      order.forEach((idx, rank) => {
+        const node = cardRefs.current[idx];
+        const f = frames[idx];
+        if (!node) return;
+        node.style.visibility = f.visible ? "visible" : "hidden";
+        if (!f.visible) return;
+        node.style.transform = f.matrix;
+        node.style.opacity = String(f.opacity);
+        node.style.zIndex = String(rank);
+      });
     };
 
     if (reduce) {
-      draw(0);
+      cfg = { ...cfg, scrollSpeed: 0, spinDeg: 0 };
+      requestAnimationFrame(() => draw(0));
     } else {
       const loop = (t: number) => {
-        if (visible) draw(t);
+        if (visible) {
+          const dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
+          last = t;
+          draw(dt);
+        }
         raf = requestAnimationFrame(loop);
       };
       raf = requestAnimationFrame(loop);
@@ -105,7 +117,7 @@ export default function HeroRibbon() {
       ro.disconnect();
       io.disconnect();
     };
-  }, [N]);
+  }, []);
 
   return (
     <section
@@ -114,49 +126,31 @@ export default function HeroRibbon() {
       style={{ minHeight: "min(860px, 100svh)", height: "min(860px, 100svh)" }}
       aria-label="Introduction"
     >
-      <div
-        className="absolute inset-0"
-        style={{ perspective: "1300px", perspectiveOrigin: "50% 45%" }}
-        aria-hidden="true"
-      >
-        <div className="absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
-          {Array.from({ length: N }).map((_, i) => (
-            <div
-              key={i}
-              ref={(node) => {
-                cardRefs.current[i] = node;
-              }}
-              className="absolute left-0 top-0 overflow-hidden rounded-[18px] bg-card shadow-[0_18px_50px_rgba(0,0,0,0.45)] ring-1 ring-foreground/10 will-change-transform"
-              style={{
-                transformStyle: "preserve-3d",
-                width: CW,
-                height: CH,
-                opacity: 0,
-              }}
-            >
-              <div
-                className="absolute inset-0"
-                style={{ transformStyle: "preserve-3d" }}
-              >
-                {[0, 180].map((deg) => (
-                  <img
-                    key={deg}
-                    src={frames[order[i % order.length]]}
-                    alt=""
-                    loading={i < 6 ? "eager" : "lazy"}
-                    decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover"
-                    style={{
-                      backfaceVisibility: "hidden",
-                      WebkitBackfaceVisibility: "hidden",
-                      transform: `rotateY(${deg}deg)`,
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+      <div className="absolute inset-0 z-0 isolate overflow-hidden" aria-hidden="true">
+        {Array.from({ length: count }).map((_, i) => (
+          <div
+            key={i}
+            ref={(node) => {
+              cardRefs.current[i] = node;
+            }}
+            className="absolute left-0 top-0 overflow-hidden ring-1 ring-foreground/10 will-change-transform"
+            style={{
+              width: BASE.cardW,
+              height: BASE.cardH,
+              borderRadius: BASE.cardW / 2,
+              transformOrigin: "0 0",
+              visibility: "hidden",
+            }}
+          >
+            <img
+              src={frames[order[i % order.length]]}
+              alt=""
+              loading={i < 8 ? "eager" : "lazy"}
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        ))}
       </div>
 
       <div className="hero-veil pointer-events-none absolute inset-0" aria-hidden="true" />
