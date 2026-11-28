@@ -12,50 +12,92 @@ import promo from "@/assets/ribbon/promo.jpg";
 const frames = [perfume, sunbru, render, identity, promoB, product, promo];
 const order = [0, 1, 2, 3, 4, 5, 6, 3, 0, 5, 1, 4, 2, 6, 3, 0];
 
-type Card = { src: string; style: React.CSSProperties };
-
-function buildCards(W: number, H: number): Card[] {
-  const mobile = W < 700;
-  const N = mobile ? 12 : 16;
-  const cw = mobile ? 110 : 210;
-  const ch = mobile ? 150 : 280;
-  const cards: Card[] = [];
-  for (let i = 0; i < N; i++) {
-    const t = i / (N - 1);
-    const x = -cw * 0.4 + t * (W + cw * 0.6);
-    const base = mobile ? H * (1.0 - t * 0.3) : H * (0.78 - t * 0.52);
-    const wave = Math.sin(t * Math.PI * 2.4) * H * (mobile ? 0.04 : 0.09);
-    const y = base + wave - ch / 2;
-    const ry = 64 * Math.sin(i * 0.95 + 0.4);
-    const rz = -16 + Math.cos(t * Math.PI * 2.4) * 10;
-    const rx = 10 * Math.sin(i * 0.6);
-    const z = Math.cos(i * 0.95 + 0.4) * 70;
-    cards.push({
-      src: frames[order[i % order.length]],
-      style: {
-        width: cw,
-        height: ch,
-        transform: `translate3d(${x}px,${y}px,${z}px) rotateZ(${rz}deg) rotateY(${ry}deg) rotateX(${rx}deg)`,
-        zIndex: Math.round(100 + z),
-      },
-    });
-  }
-  return cards;
-}
+const FLOW_SECONDS = 42; // time for the chain to travel one full lap
+const SPIN_SECONDS = 16; // time for one full turn of every card
+const TWIST_DEG = 520; // extra twist along the length of the chain
 
 export default function HeroRibbon() {
   const ref = useRef<HTMLElement>(null);
-  const [cards, setCards] = useState<Card[]>([]);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [mobile, setMobile] = useState(false);
+  const N = mobile ? 11 : 15;
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const update = () => setCards(buildCards(el.clientWidth, el.clientHeight));
-    update();
-    const ro = new ResizeObserver(update);
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let W = el.clientWidth;
+    let H = el.clientHeight;
+    let visible = true;
+    let raf = 0;
+
+    const onResize = () => {
+      W = el.clientWidth;
+      H = el.clientHeight;
+      setMobile(W < 700);
+    };
+    onResize();
+    const ro = new ResizeObserver(onResize);
     ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+    });
+    io.observe(el);
+
+    const draw = (now: number) => {
+      const isMobile = W < 700;
+      const cw = isMobile ? 110 : 210;
+      const ch = isMobile ? 150 : 280;
+      const n = isMobile ? 11 : 15;
+      const secs = now / 1000;
+      const flow = (secs / (isMobile ? FLOW_SECONDS * 1.4 : FLOW_SECONDS)) % 1;
+      const spin = (secs / (isMobile ? SPIN_SECONDS * 1.3 : SPIN_SECONDS)) * 360;
+      const x0 = -cw * 1.2;
+      const span = W + cw * 2.4;
+
+      // Height of the curve at a given x. The chain follows this wave.
+      const yAt = (x: number) => {
+        const p = (x + cw * 0.4) / (W + cw * 0.6);
+        const base = isMobile ? H * (1.0 - p * 0.3) : H * (0.78 - p * 0.52);
+        const wave = Math.sin(p * Math.PI * 2.4) * H * (isMobile ? 0.04 : 0.09);
+        return base + wave;
+      };
+
+      for (let i = 0; i < n; i++) {
+        const card = cardRefs.current[i];
+        if (!card) continue;
+        const u = (i / n + flow) % 1;
+        const x = x0 + u * span;
+        const y = yAt(x) - ch / 2;
+        const rz = (Math.atan2(yAt(x + 2) - yAt(x - 2), 4) * 180) / Math.PI;
+        const ry = spin + u * TWIST_DEG;
+        const rx = 8 * Math.sin(secs * 0.5 + u * 5);
+        const z = Math.cos((ry * Math.PI) / 180) * 70;
+        const edge = Math.min(u, 1 - u) / 0.05;
+        card.style.opacity = String(Math.max(0, Math.min(1, edge)));
+        card.style.zIndex = String(Math.round(100 + z));
+        card.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateZ(${rz}deg) rotateY(${ry}deg) rotateX(${rx}deg)`;
+      }
+    };
+
+    if (reduce) {
+      draw(0);
+    } else {
+      const loop = (t: number) => {
+        if (visible) draw(t);
+        raf = requestAnimationFrame(loop);
+      };
+      raf = requestAnimationFrame(loop);
+    }
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+    };
+  }, [N]);
 
   return (
     <section
@@ -69,20 +111,41 @@ export default function HeroRibbon() {
         style={{ perspective: "1300px", perspectiveOrigin: "50% 45%" }}
         aria-hidden="true"
       >
-        <div className="ribbon-float absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
-          {cards.map((c, i) => (
+        <div className="absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
+          {Array.from({ length: N }).map((_, i) => (
             <div
               key={i}
-              className="absolute left-0 top-0 overflow-hidden rounded-[18px] bg-card shadow-[0_18px_50px_rgba(0,0,0,0.45)] ring-1 ring-foreground/10"
-              style={c.style}
+              ref={(node) => {
+                cardRefs.current[i] = node;
+              }}
+              className="absolute left-0 top-0 overflow-hidden rounded-[18px] bg-card shadow-[0_18px_50px_rgba(0,0,0,0.45)] ring-1 ring-foreground/10 will-change-transform"
+              style={{
+                transformStyle: "preserve-3d",
+                width: mobile ? 110 : 210,
+                height: mobile ? 150 : 280,
+                opacity: 0,
+              }}
             >
-              <img
-                src={c.src}
-                alt=""
-                loading={i < 6 ? "eager" : "lazy"}
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
+              <div
+                className="absolute inset-0"
+                style={{ transformStyle: "preserve-3d" }}
+              >
+                {[0, 180].map((deg) => (
+                  <img
+                    key={deg}
+                    src={frames[order[i % order.length]]}
+                    alt=""
+                    loading={i < 6 ? "eager" : "lazy"}
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover"
+                    style={{
+                      backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
+                      transform: `rotateY(${deg}deg)`,
+                    }}
+                  />
+                ))}
+              </div>
             </div>
           ))}
         </div>
