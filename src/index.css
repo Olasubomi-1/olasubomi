@@ -11,127 +11,127 @@
   /* Light mode (default) */
   :root, .light {
     /* Background: #F8FAFC */
-    --background: 210 40% 98%;
-    --foreground: 210 50% 13%;
+    --background: 240 60% 95%;
+    --foreground: 246 76% 5%;
 
     /* Cards: #FFFFFF */
-    --card: 0 0% 100%;
-    --card-foreground: 210 50% 13%;
+    --card: 240 64% 98%;
+    --card-foreground: 246 76% 5%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 210 50% 13%;
+    --popover: 240 64% 98%;
+    --popover-foreground: 246 76% 5%;
 
     /* Accent blue: #2563A8 */
-    --primary: 213 62% 40%;
+    --primary: 243 96% 50%;
     --primary-foreground: 0 0% 100%;
 
     /* Secondary */
-    --secondary: 210 30% 95%;
-    --secondary-foreground: 210 50% 13%;
+    --secondary: 240 61% 93%;
+    --secondary-foreground: 246 76% 5%;
 
     /* Muted */
-    --muted: 210 30% 95%;
-    --muted-foreground: 210 20% 40%;
+    --muted: 240 61% 93%;
+    --muted-foreground: 247 75% 30%;
 
     /* Accent */
-    --accent: 213 62% 40%;
+    --accent: 243 96% 50%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
 
     /* Borders: #E2EAF4 */
-    --border: 214 40% 92%;
-    --input: 214 40% 92%;
-    --ring: 213 62% 40%;
+    --border: 240 61% 90%;
+    --input: 240 61% 90%;
+    --ring: 243 96% 50%;
 
     --radius: 0.75rem;
 
     /* Custom tokens */
     --glass: 0 0% 100% / 0.85;
-    --glass-border: 214 40% 92% / 0.8;
+    --glass-border: 240 61% 90% / 0.8;
 
     /* Shadows */
     --shadow-sm: 0 2px 8px hsl(214 40% 80% / 0.3);
     --shadow-md: 0 4px 20px hsl(214 40% 80% / 0.2);
     --shadow-lg: 0 8px 40px hsl(214 40% 80% / 0.25);
-    --shadow-glow: 0 0 60px hsl(213 62% 40% / 0.1);
+    --shadow-glow: 0 0 60px hsl(243 96% 50% / 0.1);
 
     /* Nav */
-    --nav-bg: 0 0% 100%;
-    --nav-border: 214 40% 92%;
+    --nav-bg: 240 64% 98%;
+    --nav-border: 240 61% 90%;
 
     /* Hero */
-    --hero-bg: 220 60% 97%;
+    --hero-bg: 240 60% 95%;
 
     /* Path stroke for light mode */
-    --path-stroke: rgba(37, 99, 168, 0.08);
+    --path-stroke: rgba(17, 5, 250, 0.08);
 
     /* Hero video overlay */
-    --hero-overlay: rgba(248, 250, 252, 0.72);
+    --hero-overlay: rgba(235, 235, 250, 0.72);
   }
 
   /* Dark mode */
   .dark {
     /* Background: #0A0F1F */
-    --background: 222 54% 8%;
-    --foreground: 220 20% 92%;
+    --background: 240 60% 5%;
+    --foreground: 243 76% 95%;
 
     /* Cards */
-    --card: 222 45% 11%;
-    --card-foreground: 220 20% 92%;
+    --card: 240 61% 10%;
+    --card-foreground: 243 76% 95%;
 
-    --popover: 222 45% 11%;
-    --popover-foreground: 220 20% 92%;
+    --popover: 240 61% 10%;
+    --popover-foreground: 243 76% 95%;
 
     /* Accent blue: #2563A8 */
-    --primary: 213 62% 40%;
+    --primary: 243 96% 60%;
     --primary-foreground: 0 0% 100%;
 
     /* Secondary */
-    --secondary: 222 40% 14%;
-    --secondary-foreground: 220 20% 92%;
+    --secondary: 240 59% 13%;
+    --secondary-foreground: 243 76% 95%;
 
     /* Muted */
-    --muted: 222 30% 16%;
-    --muted-foreground: 220 10% 50%;
+    --muted: 240 59% 13%;
+    --muted-foreground: 246 76% 80%;
 
     /* Accent */
-    --accent: 213 62% 40%;
+    --accent: 243 96% 60%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
 
     /* Borders */
-    --border: 222 30% 18%;
-    --input: 222 30% 18%;
-    --ring: 213 62% 40%;
+    --border: 240 61% 20%;
+    --input: 240 61% 20%;
+    --ring: 243 96% 60%;
 
     --radius: 0.75rem;
 
     /* Custom tokens */
-    --glass: 222 45% 11% / 0.7;
-    --glass-border: 220 20% 92% / 0.06;
+    --glass: 240 61% 10% / 0.7;
+    --glass-border: 240 60% 90% / 0.06;
 
     /* Shadows */
     --shadow-sm: 0 2px 8px hsl(222 54% 4% / 0.5);
     --shadow-md: 0 4px 20px hsl(222 54% 4% / 0.6);
     --shadow-lg: 0 8px 40px hsl(222 54% 4% / 0.7);
-    --shadow-glow: 0 0 60px hsl(213 62% 40% / 0.15);
+    --shadow-glow: 0 0 60px hsl(243 96% 60% / 0.2);
 
     /* Nav */
-    --nav-bg: 222 45% 11%;
-    --nav-border: 222 30% 18%;
+    --nav-bg: 240 61% 10%;
+    --nav-border: 240 61% 20%;
 
     /* Hero */
-    --hero-bg: 222 54% 8%;
+    --hero-bg: 240 60% 5%;
 
     /* Path stroke for dark mode */
     --path-stroke: rgba(255, 255, 255, 0.15);
 
     /* Hero video overlay */
-    --hero-overlay: rgba(10, 15, 31, 0.65);
+    --hero-overlay: rgba(5, 5, 20, 0.65);
   }
 }
 
@@ -200,4 +200,35 @@
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* Hero ribbon */
+.hero-veil {
+  background:
+    radial-gradient(ellipse 55% 48% at 50% 52%, hsl(var(--background) / 0.92) 0%, hsl(var(--background) / 0.78) 45%, hsl(var(--background) / 0) 100%),
+    linear-gradient(180deg, hsl(var(--background) / 0.85) 0%, hsl(var(--background) / 0) 22%, hsl(var(--background) / 0) 78%, hsl(var(--background) / 0.9) 100%);
+}
+
+@media (max-width: 700px) {
+  .hero-veil {
+    background: linear-gradient(180deg, hsl(var(--background) / 0.9) 0%, hsl(var(--background) / 0.55) 35%, hsl(var(--background) / 0.35) 60%, hsl(var(--background) / 0.55) 100%);
+  }
+  .ribbon-float {
+    animation-duration: 14s !important;
+  }
+}
+
+@keyframes ribbonFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-14px, -10px, 0); }
+}
+
+.ribbon-float {
+  animation: ribbonFloat 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-float {
+    animation: none;
+  }
 }

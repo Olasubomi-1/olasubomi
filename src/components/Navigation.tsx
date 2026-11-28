@@ -2,12 +2,13 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "@/components/ThemeToggle";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const isHome = location.pathname === "/";
 
   useEffect(() => {
@@ -16,34 +17,36 @@ const Navigation = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const goToSection = (id: string) => {
     setIsMobileMenuOpen(false);
+    if (isHome) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate(`/#${id}`);
+    }
   };
 
-  const handleServicesClick = () => {
-    if (isHome) {
-      document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
-    } else {
-      window.location.href = "/#services";
+  // Scroll to a hash target after navigating here from another page.
+  useEffect(() => {
+    if (isHome && location.hash) {
+      const id = location.hash.slice(1);
+      const t = window.setTimeout(
+        () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }),
+        100
+      );
+      return () => window.clearTimeout(t);
     }
-    setIsMobileMenuOpen(false);
-  };
+  }, [isHome, location.hash]);
 
   const navLinks = [
-    ...(!isHome ? [
-      { name: "Home", id: "/", type: "link" as const },
-    ] : []),
-    ...(isHome ? [
-      { name: "Work", id: "work", type: "scroll" as const },
-    ] : []),
-    { name: "What I Do", id: "services", type: "services" as const },
-    { name: "About", id: "/about", type: "link" as const },
-    { name: "Insights", id: "/insights", type: "link" as const },
-    ...(isHome ? [
-      { name: "Contact", id: "contact", type: "scroll" as const },
-    ] : []),
+    { name: "Home", type: "link" as const, to: "/" },
+    { name: "Projects", type: "scroll" as const, id: "work" },
+    { name: "Blog", type: "link" as const, to: "/blog" },
+    { name: "Contact", type: "scroll" as const, id: "contact" },
   ];
+
+  const linkClass =
+    "text-[13px] font-medium text-muted-foreground hover:text-foreground transition-colors duration-300 tracking-[0.15em] uppercase";
 
   return (
     <nav
@@ -68,32 +71,19 @@ const Navigation = () => {
           <div className="hidden md:flex items-center gap-10">
             {navLinks.map((link) =>
               link.type === "link" ? (
-                <Link
-                  key={link.id}
-                  to={link.id}
-                  className="text-[13px] font-medium text-muted-foreground hover:text-foreground transition-colors duration-300 tracking-[0.15em] uppercase"
-                >
+                <Link key={link.name} to={link.to} className={linkClass}>
                   {link.name}
                 </Link>
-              ) : link.type === "services" ? (
-                <button
-                  key={link.id}
-                  onClick={handleServicesClick}
-                  className="text-[13px] font-medium text-muted-foreground hover:text-foreground transition-colors duration-300 tracking-[0.15em] uppercase"
-                >
-                  {link.name}
-                </button>
               ) : (
-                <button
-                  key={link.id}
-                  onClick={() => scrollTo(link.id)}
-                  className="text-[13px] font-medium text-muted-foreground hover:text-foreground transition-colors duration-300 tracking-[0.15em] uppercase"
-                >
+                <button key={link.name} onClick={() => goToSection(link.id)} className={linkClass}>
                   {link.name}
                 </button>
               )
             )}
             <ThemeToggle />
+            <Button size="sm" className="rounded-full px-5 text-[13px] font-semibold" asChild>
+              <Link to="/quote">Work With Us</Link>
+            </Button>
           </div>
 
           <div className="flex items-center gap-3 md:hidden">
@@ -115,31 +105,28 @@ const Navigation = () => {
               {navLinks.map((link) =>
                 link.type === "link" ? (
                   <Link
-                    key={link.id}
-                    to={link.id}
+                    key={link.name}
+                    to={link.to}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors tracking-[0.15em] uppercase"
                   >
                     {link.name}
                   </Link>
-                ) : link.type === "services" ? (
-                  <button
-                    key={link.id}
-                    onClick={handleServicesClick}
-                    className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors tracking-[0.15em] uppercase"
-                  >
-                    {link.name}
-                  </button>
                 ) : (
                   <button
-                    key={link.id}
-                    onClick={() => scrollTo(link.id)}
+                    key={link.name}
+                    onClick={() => goToSection(link.id)}
                     className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors tracking-[0.15em] uppercase"
                   >
                     {link.name}
                   </button>
                 )
               )}
+              <Button className="mt-2 rounded-full font-semibold" asChild>
+                <Link to="/quote" onClick={() => setIsMobileMenuOpen(false)}>
+                  Work With Us
+                </Link>
+              </Button>
             </div>
           </div>
         )}

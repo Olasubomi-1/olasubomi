@@ -154,7 +154,7 @@ export default function ServicesPricing() {
                 <div
                   className={`relative glass rounded-2xl p-8 h-full flex flex-col transition-all duration-500 hover-lift ${
                     plan.featured
-                      ? "border-2 border-primary/40 shadow-[0_0_40px_hsl(213_62%_40%/0.12)]"
+                      ? "border-2 border-primary/40 shadow-[0_0_40px_hsl(243_96%_50%/0.12)]"
                       : "border border-border/30 hover:border-primary/15"
                   }`}
                 >

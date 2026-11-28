@@ -2,30 +2,7 @@ import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
 import { Link } from "react-router-dom";
-
-const posts = [
-  {
-    slug: "what-makes-a-great-product-animation-video",
-    category: "Motion Design",
-    title: "What Makes a Great Product Animation Video",
-    excerpt: "The difference between a video people skip and one they watch twice.",
-    date: "April 2025",
-  },
-  {
-    slug: "how-i-built-the-whatsgaming-fc-26-promo",
-    category: "SaaS",
-    title: "How I Built the WhatsGaming FC 26 Promo",
-    excerpt: "A breakdown of the brief, the process and what made it work.",
-    date: "April 2025",
-  },
-  {
-    slug: "saas-explainer-videos-what-works",
-    category: "3D Animation",
-    title: "SaaS Explainer Videos: What Works and What Doesn't",
-    excerpt: "After working with multiple SaaS brands, here's what I've learned.",
-    date: "April 2025",
-  },
-];
+import { insightPosts as posts } from "@/data/insights";
 
 const BlogPage = () => {
   return (
@@ -40,9 +17,9 @@ const BlogPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Insights</h1>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Blog</h1>
             <p className="text-muted-foreground text-base md:text-lg max-w-xl mx-auto">
-              Motion design, creative process and everything in between.
+              Video, motion and content: how we think, what we make and what we learn.
             </p>
           </motion.div>
         </div>
