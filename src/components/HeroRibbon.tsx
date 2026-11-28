@@ -16,11 +16,22 @@ const FLOW_SECONDS = 42; // time for the chain to travel one full lap
 const SPIN_SECONDS = 16; // time for one full turn of every card
 const TWIST_DEG = 520; // extra twist along the length of the chain
 
+// Card size and count depend on the screen. Neighbours are spaced at least one
+// card width apart, so a spinning card can never cut through the next one.
+function layoutFor(W: number) {
+  const mobile = W < 700;
+  const cw = mobile ? 90 : 180;
+  const ch = mobile ? 122 : 240;
+  const span = W + cw * 2.4;
+  const n = Math.max(4, Math.floor(span / (cw * 1.15)));
+  return { mobile, cw, ch, n };
+}
+
 export default function HeroRibbon() {
   const ref = useRef<HTMLElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [mobile, setMobile] = useState(false);
-  const N = mobile ? 11 : 15;
+  const [layout, setLayout] = useState(() => layoutFor(1440));
+  const { cw: CW, ch: CH, n: N } = layout;
 
   useEffect(() => {
     const el = ref.current;
@@ -35,7 +46,7 @@ export default function HeroRibbon() {
     const onResize = () => {
       W = el.clientWidth;
       H = el.clientHeight;
-      setMobile(W < 700);
+      setLayout(layoutFor(W));
     };
     onResize();
     const ro = new ResizeObserver(onResize);
@@ -47,10 +58,7 @@ export default function HeroRibbon() {
     io.observe(el);
 
     const draw = (now: number) => {
-      const isMobile = W < 700;
-      const cw = isMobile ? 110 : 210;
-      const ch = isMobile ? 150 : 280;
-      const n = isMobile ? 11 : 15;
+      const { mobile: isMobile, cw, ch, n } = layoutFor(W);
       const secs = now / 1000;
       const flow = (secs / (isMobile ? FLOW_SECONDS * 1.4 : FLOW_SECONDS)) % 1;
       const spin = (secs / (isMobile ? SPIN_SECONDS * 1.3 : SPIN_SECONDS)) * 360;
@@ -74,7 +82,7 @@ export default function HeroRibbon() {
         const rz = (Math.atan2(yAt(x + 2) - yAt(x - 2), 4) * 180) / Math.PI;
         const ry = spin + u * TWIST_DEG;
         const rx = 8 * Math.sin(secs * 0.5 + u * 5);
-        const z = Math.cos((ry * Math.PI) / 180) * 70;
+        const z = Math.cos((ry * Math.PI) / 180) * 24;
         const edge = Math.min(u, 1 - u) / 0.05;
         card.style.opacity = String(Math.max(0, Math.min(1, edge)));
         card.style.zIndex = String(Math.round(100 + z));
@@ -121,8 +129,8 @@ export default function HeroRibbon() {
               className="absolute left-0 top-0 overflow-hidden rounded-[18px] bg-card shadow-[0_18px_50px_rgba(0,0,0,0.45)] ring-1 ring-foreground/10 will-change-transform"
               style={{
                 transformStyle: "preserve-3d",
-                width: mobile ? 110 : 210,
-                height: mobile ? 150 : 280,
+                width: CW,
+                height: CH,
                 opacity: 0,
               }}
             >
@@ -157,7 +165,7 @@ export default function HeroRibbon() {
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground md:text-[13px] md:tracking-[0.2em]">
           Video &amp; content for brands
         </p>
-        <h1 className="mt-5 max-w-[960px] text-balance bg-gradient-to-b from-foreground to-foreground/60 bg-clip-text text-[42px] font-bold leading-[1.04] tracking-[-0.035em] text-transparent md:text-[80px] md:leading-[1.02]">
+        <h1 className="mt-5 max-w-[960px] text-balance bg-gradient-to-b from-foreground to-foreground/60 bg-clip-text text-[42px] font-bold leading-[1.1] pb-[0.14em] tracking-[-0.035em] text-transparent md:text-[80px] md:leading-[1.06]">
           From script to launch, we make content that gets seen.
         </h1>
         <p className="mt-5 max-w-[620px] text-base leading-relaxed text-muted-foreground md:mt-6 md:text-[19px]">
