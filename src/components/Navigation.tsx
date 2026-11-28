@@ -60,7 +60,7 @@ const Navigation = () => {
             to="/"
             className="text-left hover:opacity-80 transition-opacity duration-300"
           >
-            <span className="block font-display text-lg font-medium tracking-[-0.02em] text-foreground leading-tight">
+            <span className="block text-lg font-medium tracking-[-0.02em] text-foreground leading-tight">
               Afolayan O. Jason
             </span>
             <span className="block text-xs font-normal text-muted-foreground leading-tight">
