@@ -12,7 +12,7 @@ const steps = [
   {
     title: "What do you need?",
     key: "service",
-    options: ["Launch & Promo Video", "Short-Form & Ads", "Stories & Long-Form", "Scripts & Social Content", "Something Else"],
+    options: ["Launch & Promo Video", "Short-Form & Ads", "Stories & Long-Form", "Writing & Marketing Content", "Something Else"],
   },
   {
     title: "What's the scope?",

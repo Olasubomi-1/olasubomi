@@ -18,7 +18,7 @@ const points = [
   },
   {
     title: "Start to finish",
-    text: "Script, motion, edit and delivery in one place, so nothing gets lost between steps.",
+    text: "Script, motion, edit and delivery in one place, plus the blogs and posts to go with it, so nothing gets lost between steps.",
   },
 ];
 
