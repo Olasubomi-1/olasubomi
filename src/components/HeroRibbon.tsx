@@ -40,7 +40,7 @@ function configFor(W: number): BeltConfig {
     ...BASE,
     count: mobile ? 44 : 83,
     camDist: mobile ? 5200 : BASE.camDist,
-    camTargetY: mobile ? 575 : BASE.camTargetY,
+    camTargetY: mobile ? 90 : BASE.camTargetY,
   };
 }
 
@@ -122,7 +122,7 @@ export default function HeroRibbon() {
   return (
     <section
       ref={ref}
-      className="hero-ribbon relative h-[max(100svh,920px)] min-h-[max(100svh,920px)] w-full overflow-hidden bg-background md:h-[min(860px,100svh)] md:min-h-[min(860px,100svh)]"
+      className="hero-ribbon relative h-[max(100svh,640px)] min-h-[max(100svh,640px)] w-full overflow-hidden bg-background md:h-[min(860px,100svh)] md:min-h-[min(860px,100svh)]"
       aria-label="Introduction"
     >
       <div className="absolute inset-0 z-0 isolate overflow-hidden" aria-hidden="true">
@@ -154,12 +154,12 @@ export default function HeroRibbon() {
 
       <div className="hero-veil pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="relative z-10 flex h-full flex-col items-center justify-start px-6 pt-32 text-center md:justify-center md:pt-0">
+      <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 pt-16 text-center md:pt-0">
         <h1 className="rise-in max-w-[980px] text-balance text-[44px] font-medium leading-[1.04] tracking-[-0.045em] text-foreground md:text-[84px] md:leading-[1.02]">
           From script to launch, we make content that gets seen.
         </h1>
         <p
-          className="rise-in mt-6 max-w-[520px] text-base leading-relaxed text-muted-foreground md:mt-8 md:text-lg"
+          className="rise-in mt-6 max-w-[520px] text-base leading-relaxed text-foreground/75 md:mt-8 md:text-lg md:text-muted-foreground"
           style={{ animationDelay: "0.15s" }}
         >
           Video, motion and social content for brands.
