@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-const LINE_ONE = "Attention is the new currency.";
+// Screen readers get the plain words; the screen shows currency symbols in place of a few letters.
+const PLAIN = "Attention is the new currency. We make videos that earn it.";
+const LINE_ONE = "Attention i$ the new ¢urren¢y.";
 const LINE_TWO = " We make videos that earn it.";
 const FULL = LINE_ONE + LINE_TWO;
 
@@ -92,7 +94,7 @@ export default function IdeaSection() {
         </p>
         <p
           className="absolute inset-0 text-balance text-[34px] font-bold leading-[1.1] tracking-[-0.03em] text-foreground md:text-[60px]"
-          aria-label={FULL}
+          aria-label={PLAIN}
         >
           <span aria-hidden="true">
             <span className="bg-gradient-to-r from-primary to-sky-400 bg-clip-text pb-[0.1em] text-transparent">{first}</span>
