@@ -172,6 +172,9 @@ export default function HeroRibbon() {
           <Button variant="ink" size="lg" className="h-12 px-8 text-sm font-medium" asChild>
             <Link to="/quote">Work With Us</Link>
           </Button>
+          <Button variant="quiet" size="lg" className="h-12 bg-background/40 px-8 text-sm font-medium backdrop-blur" asChild>
+            <a href="#work">See the work</a>
+          </Button>
         </div>
       </div>
     </section>

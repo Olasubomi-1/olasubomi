@@ -40,6 +40,7 @@ const Navigation = () => {
 
   const navLinks = [
     { name: "Home", type: "link" as const, to: "/" },
+    { name: "Projects", type: "scroll" as const, id: "work" },
     { name: "Blog", type: "link" as const, to: "/blog" },
     { name: "Contact", type: "scroll" as const, id: "contact" },
   ];
