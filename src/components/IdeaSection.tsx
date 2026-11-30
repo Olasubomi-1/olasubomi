@@ -95,7 +95,7 @@ export default function IdeaSection() {
           aria-label={FULL}
         >
           <span aria-hidden="true">
-            {first}
+            <span className="bg-gradient-to-r from-primary to-sky-400 bg-clip-text pb-[0.1em] text-transparent">{first}</span>
             <span className="text-muted-foreground">{second}</span>
             {typing && (
               <span className="ml-1 inline-block h-[0.8em] w-[3px] translate-y-[0.08em] animate-pulse bg-primary align-baseline" />
