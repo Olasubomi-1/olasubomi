@@ -49,8 +49,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Geist Variable', 'system-ui', 'sans-serif'],
-        display: ['Bricolage Grotesque Variable', 'Geist Variable', 'system-ui', 'sans-serif'],
+        sans: ['Inter Variable', 'Inter', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",

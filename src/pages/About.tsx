@@ -41,8 +41,9 @@ const About = () => {
             </h1>
             <p className="text-primary font-medium text-lg mb-6">Motion Designer</p>
             <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
-              We're led by Jason, a motion designer specialising in launch videos, short-form content,
-              long-form stories and social content. We work with founders, ecommerce brands and creative teams
+              We're led by Jason, a motion designer whose core work is video: launch videos, short-form content
+              and long-form stories. We also write blog posts, social media posts and marketing copy to go with
+              them. We work with founders, ecommerce brands and creative teams
               who want visuals that don't just look good. They convert.
             </p>
           </motion.div>

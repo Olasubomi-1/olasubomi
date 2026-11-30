@@ -20,9 +20,10 @@ const capabilities = [
       "Founder stories, vlogs, tutorials and podcasts, edited into something people actually stay for.",
   },
   {
-    name: "Scripts & Social Content",
+    name: "Writing & Marketing Content",
+    tag: "Also offered",
     statement:
-      "From the first script to the final post, we write and design the content your brand shows up with every week.",
+      "Blog posts, social media posts, scripts and marketing copy, written in your brand's voice so your words work as hard as your video.",
   },
 ];
 
@@ -40,7 +41,7 @@ export default function ServicesSection() {
         >
           <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">What We Do</h2>
           <p className="text-muted-foreground text-base md:text-lg">
-            Pick what fits your project. Get a custom quote in 24 hours.
+            Video is what we do best, and we write the words around it. Pick what fits your project and get a custom quote in 24 hours.
           </p>
         </motion.div>
 

@@ -1,5 +1,4 @@
-@import '@fontsource-variable/bricolage-grotesque/index.css';
-@import '@fontsource-variable/geist/index.css';
+@import '@fontsource-variable/inter/index.css';
 
 @tailwind base;
 @tailwind components;
@@ -12,127 +11,127 @@
   /* Light mode (default) */
   :root, .light {
     /* Background: #F8FAFC */
-    --background: 240 24% 97%;
-    --foreground: 244 50% 6%;
+    --background: 220 24% 97%;
+    --foreground: 220 50% 6%;
 
     /* Cards: #FFFFFF */
-    --card: 240 30% 99%;
-    --card-foreground: 244 50% 6%;
+    --card: 220 30% 99%;
+    --card-foreground: 220 50% 6%;
 
-    --popover: 240 30% 99%;
-    --popover-foreground: 244 50% 6%;
+    --popover: 220 30% 99%;
+    --popover-foreground: 220 50% 6%;
 
     /* Accent blue: #2563A8 */
-    --primary: 243 96% 50%;
+    --primary: 221 83% 48%;
     --primary-foreground: 0 0% 100%;
 
     /* Secondary */
-    --secondary: 240 20% 94%;
-    --secondary-foreground: 244 50% 6%;
+    --secondary: 220 20% 94%;
+    --secondary-foreground: 220 50% 6%;
 
     /* Muted */
-    --muted: 240 20% 94%;
-    --muted-foreground: 240 12% 38%;
+    --muted: 220 20% 94%;
+    --muted-foreground: 220 12% 38%;
 
     /* Accent */
-    --accent: 243 96% 50%;
+    --accent: 221 83% 48%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
 
     /* Borders: #E2EAF4 */
-    --border: 240 18% 87%;
-    --input: 240 18% 87%;
-    --ring: 243 96% 50%;
+    --border: 220 18% 87%;
+    --input: 220 18% 87%;
+    --ring: 221 83% 48%;
 
     --radius: 0.75rem;
 
     /* Custom tokens */
     --glass: 0 0% 100% / 0.85;
-    --glass-border: 240 61% 90% / 0.8;
+    --glass-border: 220 61% 90% / 0.8;
 
     /* Shadows */
     --shadow-sm: 0 2px 8px hsl(214 40% 80% / 0.3);
     --shadow-md: 0 4px 20px hsl(214 40% 80% / 0.2);
     --shadow-lg: 0 8px 40px hsl(214 40% 80% / 0.25);
-    --shadow-glow: 0 0 60px hsl(243 96% 50% / 0.1);
+    --shadow-glow: 0 0 60px hsl(221 83% 48% / 0.1);
 
     /* Nav */
-    --nav-bg: 240 30% 99%;
-    --nav-border: 240 18% 87%;
+    --nav-bg: 220 30% 99%;
+    --nav-border: 220 18% 87%;
 
     /* Hero */
-    --hero-bg: 240 24% 97%;
+    --hero-bg: 220 24% 97%;
 
     /* Path stroke for light mode */
-    --path-stroke: rgba(17, 5, 250, 0.08);
+    --path-stroke: rgba(37, 99, 235, 0.08);
 
     /* Hero video overlay */
-    --hero-overlay: rgba(235, 235, 250, 0.72);
+    --hero-overlay: rgba(238, 241, 250, 0.72);
   }
 
   /* Dark mode */
   .dark {
     /* Background: #0A0F1F */
-    --background: 240 38% 4%;
-    --foreground: 240 30% 96%;
+    --background: 220 38% 4%;
+    --foreground: 220 30% 96%;
 
     /* Cards */
-    --card: 240 30% 8%;
-    --card-foreground: 240 30% 96%;
+    --card: 220 30% 8%;
+    --card-foreground: 220 30% 96%;
 
-    --popover: 240 30% 8%;
-    --popover-foreground: 240 30% 96%;
+    --popover: 220 30% 8%;
+    --popover-foreground: 220 30% 96%;
 
     /* Accent blue: #2563A8 */
-    --primary: 243 96% 60%;
+    --primary: 217 91% 60%;
     --primary-foreground: 0 0% 100%;
 
     /* Secondary */
-    --secondary: 240 24% 11%;
-    --secondary-foreground: 240 30% 96%;
+    --secondary: 220 24% 11%;
+    --secondary-foreground: 220 30% 96%;
 
     /* Muted */
-    --muted: 240 24% 11%;
-    --muted-foreground: 240 12% 64%;
+    --muted: 220 24% 11%;
+    --muted-foreground: 220 12% 64%;
 
     /* Accent */
-    --accent: 243 96% 60%;
+    --accent: 217 91% 60%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
 
     /* Borders */
-    --border: 240 20% 15%;
-    --input: 240 20% 15%;
-    --ring: 243 96% 60%;
+    --border: 220 20% 15%;
+    --input: 220 20% 15%;
+    --ring: 217 91% 60%;
 
     --radius: 0.75rem;
 
     /* Custom tokens */
-    --glass: 240 30% 8% / 0.7;
-    --glass-border: 240 60% 90% / 0.06;
+    --glass: 220 30% 8% / 0.7;
+    --glass-border: 220 60% 90% / 0.06;
 
     /* Shadows */
     --shadow-sm: 0 2px 8px hsl(222 54% 4% / 0.5);
     --shadow-md: 0 4px 20px hsl(222 54% 4% / 0.6);
     --shadow-lg: 0 8px 40px hsl(222 54% 4% / 0.7);
-    --shadow-glow: 0 0 60px hsl(243 96% 60% / 0.2);
+    --shadow-glow: 0 0 60px hsl(217 91% 60% / 0.2);
 
     /* Nav */
-    --nav-bg: 240 30% 8%;
-    --nav-border: 240 20% 15%;
+    --nav-bg: 220 30% 8%;
+    --nav-border: 220 20% 15%;
 
     /* Hero */
-    --hero-bg: 240 38% 4%;
+    --hero-bg: 220 38% 4%;
 
     /* Path stroke for dark mode */
     --path-stroke: rgba(255, 255, 255, 0.15);
 
     /* Hero video overlay */
-    --hero-overlay: rgba(5, 5, 20, 0.65);
+    --hero-overlay: rgba(5, 8, 20, 0.65);
   }
 }
 
@@ -144,17 +143,12 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Geist Variable', system-ui, sans-serif;
+    font-family: 'Inter Variable', system-ui, sans-serif;
     font-feature-settings: "kern" 1, "liga" 1;
   }
 
   html {
     scroll-behavior: smooth;
-  }
-
-  h1, h2, h3 {
-    font-family: 'Bricolage Grotesque Variable', 'Geist Variable', system-ui, sans-serif;
-    font-variation-settings: "opsz" 96;
   }
 }
 

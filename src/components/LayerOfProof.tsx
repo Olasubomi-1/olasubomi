@@ -5,7 +5,6 @@ import Autoplay from "embla-carousel-autoplay";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { X, Search, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import TiltedGridHero, { type TiltedGridImage } from "@/components/ui/tilted-grid-hero";
 
 import visualIdentityVideo from "@/assets/visual-identity.mp4";
 import productAnimationVideo from "@/assets/product-animation.mp4";
@@ -79,17 +78,6 @@ const categories: Category[] = [
 ];
 
 const tabLabels = ["Motion Visuals", "Long Form Videos", "Short Form Content", "3D Product Renders"];
-
-const featuredWorkImages: TiltedGridImage[] = [
-  { src: visualIdentityVideo, mediaType: "video", title: "SaaS Video", alt: "SaaS brand motion design" },
-  { src: productAnimationVideo, mediaType: "video", title: "App Promo", alt: "Product animation for an app" },
-  { src: sunbruLogoVideo, mediaType: "video", title: "Logo Intro", alt: "Sunbru logo animation" },
-  { src: whatsgamePromoVideo, mediaType: "video", title: "Promo Video", alt: "WhatsGame promo animation" },
-  { src: renderAuroe, title: "Auroe Product Render", alt: "Auroe product render" },
-  { src: render3dVideo, mediaType: "video", title: "3D Product Animation", alt: "3D product animation" },
-  { src: project4, title: "3D Product Render 04", alt: "3D product render" },
-  { src: perfumeVideo, mediaType: "video", title: "3D Perfume Animation", alt: "3D perfume animation" },
-];
 
 /* ── Video/Iframe Slider ── */
 function CategorySlider({ category, index }: { category: Category; index: number }) {
@@ -296,7 +284,6 @@ function ImageGallery({ category }: { category: Category }) {
 export default function LayerOfProof() {
   const prefersReducedMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState(0);
-  const [featuredPreview, setFeaturedPreview] = useState<TiltedGridImage | null>(null);
 
   return (
     <section id="work" className="py-24 md:py-32 relative overflow-hidden">
@@ -316,57 +303,6 @@ export default function LayerOfProof() {
             Every category. Every format. Every result.
           </p>
         </motion.div>
-
-        <TiltedGridHero
-          images={featuredWorkImages}
-          onImageClick={setFeaturedPreview}
-          autoPlayVideos={!prefersReducedMotion}
-          speed={5}
-          tileHeight={52}
-          aspectRatio={1.45}
-          gap={6}
-          curve={78}
-          fade={14}
-          className="mb-16 h-[320px] w-full rounded-3xl border border-border/30 bg-card/50 sm:h-[380px] md:h-[460px]"
-          aria-label="Featured motion design and 3D work"
-        >
-          <div className="pointer-events-none relative z-10 flex h-full items-center justify-center px-6 text-center">
-            <p className="rounded-full border border-border/40 bg-background/75 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-foreground shadow-lg backdrop-blur-md sm:text-sm">
-              A closer look at our work
-            </p>
-          </div>
-        </TiltedGridHero>
-
-        <Dialog
-          open={!!featuredPreview}
-          onOpenChange={(open) => {
-            if (!open) setFeaturedPreview(null);
-          }}
-        >
-          <DialogContent className="w-[95vw] max-w-6xl border-border/30 bg-background/95 p-4 backdrop-blur-xl sm:p-6">
-            <DialogTitle className="sr-only">
-              {featuredPreview?.title ?? "Project preview"}
-            </DialogTitle>
-            <div className="flex min-h-[45vh] w-full items-center justify-center">
-              {featuredPreview?.mediaType === "video" ? (
-                <video
-                  key={featuredPreview.src}
-                  src={featuredPreview.src}
-                  autoPlay
-                  controls
-                  playsInline
-                  className="max-h-[78vh] max-w-full rounded-xl bg-black"
-                />
-              ) : featuredPreview ? (
-                <img
-                  src={featuredPreview.src}
-                  alt={featuredPreview.alt ?? featuredPreview.title ?? "Project preview"}
-                  className="max-h-[78vh] max-w-full rounded-xl object-contain"
-                />
-              ) : null}
-            </div>
-          </DialogContent>
-        </Dialog>
 
         {/* Tabs */}
         <div className="flex flex-wrap gap-3 mb-12" role="tablist" aria-label="Portfolio categories">
