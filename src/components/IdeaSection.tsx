@@ -1,10 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 
-// Screen readers get the plain words; the screen shows currency symbols in place of a few letters.
-const PLAIN = "Attention is the new currency. We make videos that earn it.";
-const LINE_ONE = "Attention i$ the new ¢urren¢y.";
+const LINE_ONE = "Attention is the new currency.";
 const LINE_TWO = " We make videos that earn it.";
 const FULL = LINE_ONE + LINE_TWO;
+
+// While typing, these letters flicker through currency symbols, then settle back to normal letters.
+const SYMBOLS = ["$", "€", "£", "¥", "¢", "₦"];
+const SYMBOL_POSITIONS: number[] = [
+  LINE_ONE.indexOf("is") + 1,
+  LINE_ONE.indexOf("currency"), // c
+  LINE_ONE.indexOf("currency") + 4, // e
+  LINE_ONE.indexOf("currency") + 6, // c
+  LINE_ONE.indexOf("currency") + 7, // y
+];
 
 const BODY =
   "Every brand is fighting for the same few seconds. We build video that wins them: a clear idea in the first moment, motion that has a reason for every move, and sound that keeps people watching until the call to action. From the first script to the final cut, each choice is made to hold attention and move people to act.";
@@ -27,6 +35,8 @@ const points = [
 export default function IdeaSection() {
   const ref = useRef<HTMLElement>(null);
   const [count, setCount] = useState(0);
+  const [tick, setTick] = useState(0);
+  const [settled, setSettled] = useState(0); // how many symbol letters have turned back to normal
   const started = useRef(false);
 
   useEffect(() => {
@@ -36,19 +46,35 @@ export default function IdeaSection() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !("IntersectionObserver" in window)) {
       setCount(FULL.length);
+      setSettled(SYMBOL_POSITIONS.length);
       return;
     }
 
     let interval: number | undefined;
+    let flicker: number | undefined;
+    let settle: number | undefined;
     const run = () => {
       if (started.current) return;
       started.current = true;
       let n = 0;
       // One steady pace from the first letter to the last, no early jump to the end.
+      flicker = window.setInterval(() => setTick((t) => t + 1), 85);
       interval = window.setInterval(() => {
         n += 1;
         setCount(n);
-        if (n >= FULL.length) window.clearInterval(interval);
+        if (n >= FULL.length) {
+          window.clearInterval(interval);
+          // Symbols turn back into letters one by one, left to right.
+          let k = 0;
+          settle = window.setInterval(() => {
+            k += 1;
+            setSettled(k);
+            if (k >= SYMBOL_POSITIONS.length) {
+              window.clearInterval(settle);
+              window.clearInterval(flicker);
+            }
+          }, 220);
+        }
       }, 42);
     };
 
@@ -66,11 +92,21 @@ export default function IdeaSection() {
     return () => {
       io.disconnect();
       if (interval) window.clearInterval(interval);
+      if (flicker) window.clearInterval(flicker);
+      if (settle) window.clearInterval(settle);
     };
   }, []);
 
   const shown = FULL.slice(0, count);
-  const first = shown.slice(0, LINE_ONE.length);
+  const firstPlain = shown.slice(0, LINE_ONE.length);
+  const first = firstPlain
+    .split("")
+    .map((ch, i) => {
+      const slot = SYMBOL_POSITIONS.indexOf(i);
+      if (slot === -1 || slot < settled) return ch;
+      return SYMBOLS[(tick + slot * 2) % SYMBOLS.length];
+    })
+    .join("");
   const second = shown.slice(LINE_ONE.length);
   const typing = count < FULL.length;
   const done = !typing;
@@ -94,7 +130,7 @@ export default function IdeaSection() {
         </p>
         <p
           className="absolute inset-0 text-balance text-[34px] font-bold leading-[1.1] tracking-[-0.03em] text-foreground md:text-[60px]"
-          aria-label={PLAIN}
+          aria-label={FULL}
         >
           <span aria-hidden="true">
             <span className="bg-gradient-to-r from-primary to-sky-400 bg-clip-text pb-[0.1em] text-transparent">{first}</span>
