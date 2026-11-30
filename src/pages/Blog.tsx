@@ -3,8 +3,12 @@ import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
 import { Link } from "react-router-dom";
 import { insightPosts as posts } from "@/data/insights";
+import { useDict, useLang, useLocalePath } from "@/i18n";
 
 const BlogPage = () => {
+  const { blog } = useDict();
+  const { lang } = useLang();
+  const lp = useLocalePath();
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -17,9 +21,9 @@ const BlogPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Blog</h1>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">{blog.title}</h1>
             <p className="text-muted-foreground text-base md:text-lg max-w-xl mx-auto">
-              Video, motion and content: how we think, what we make and what we learn.
+              {blog.pageSub}
             </p>
           </motion.div>
         </div>
@@ -38,7 +42,7 @@ const BlogPage = () => {
                 viewport={{ once: true }}
               >
                 <Link
-                  to={`/blog/${post.slug}`}
+                  to={lp(`/blog/${post.slug}`)}
                   className="block glass rounded-2xl border border-border/30 overflow-hidden hover-lift transition-all duration-300 group"
                 >
                   {/* Thumbnail placeholder */}
@@ -52,12 +56,12 @@ const BlogPage = () => {
                       </Badge>
                       <span className="text-xs text-muted-foreground">{post.date}</span>
                     </div>
-                    <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors">
+                    <h3 lang="en" dir="ltr" className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors text-start">
                       {post.title}
                     </h3>
-                    <p className="text-muted-foreground text-sm mb-3">{post.excerpt}</p>
-                    <span className="text-primary text-sm font-medium group-hover:translate-x-1 inline-block transition-transform">
-                      Read More →
+                    <p lang="en" dir="ltr" className="text-muted-foreground text-sm mb-3 text-start">{post.excerpt}</p>
+                    <span className="text-primary text-sm font-medium group-hover:translate-x-1 rtl:group-hover:-translate-x-1 inline-block transition-transform">
+                      {blog.readMore} {lang === "he" ? "←" : "→"}
                     </span>
                   </div>
                 </Link>

@@ -1,33 +1,12 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-
-const capabilities = [
-  {
-    name: "Launch & Promo Videos",
-    tag: "Most Requested",
-    statement:
-      "We make the videos that launch products and apps: clear stories, motion polish and sound designed to hold attention.",
-  },
-  {
-    name: "Short-Form & Ads",
-    statement:
-      "Vertical-first videos built for the feed on TikTok, Reels and Shorts, made to stop the scroll without feeling like an ad.",
-  },
-  {
-    name: "Stories & Long-Form",
-    statement:
-      "Founder stories, vlogs, tutorials and podcasts, edited into something people actually stay for.",
-  },
-  {
-    name: "Writing & Marketing Content",
-    tag: "Also offered",
-    statement:
-      "Blog posts, social media posts, scripts and marketing copy, written in your brand's voice so your words work as hard as your video.",
-  },
-];
+import { useDict, useLocalePath } from "@/i18n";
 
 export default function ServicesSection() {
+  const { services } = useDict();
+  const lp = useLocalePath();
+  const capabilities = services.items.map((c, i) => ({ ...c, tag: i === 0 ? services.tagMost : i === 3 ? services.tagAlso : undefined }));
   return (
     <section id="services" className="py-24 md:py-32 relative overflow-hidden">
       <div className="absolute top-1/3 left-[-10%] w-[500px] h-[500px] bg-primary/[0.04] rounded-full blur-[120px] pointer-events-none" />
@@ -39,9 +18,9 @@ export default function ServicesSection() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">What We Do</h2>
+          <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">{services.title}</h2>
           <p className="text-muted-foreground text-base md:text-lg">
-            Video is what we do best, and we write the words around it. Pick what fits your project and get a custom quote in 24 hours.
+            {services.sub}
           </p>
         </motion.div>
 
@@ -79,7 +58,7 @@ export default function ServicesSection() {
             className="rounded-full px-10 py-6 text-sm font-semibold tracking-wide shadow-lg hover:shadow-glow"
             asChild
           >
-            <Link to="/quote">Get a Quote</Link>
+            <Link to={lp("/quote")}>{services.cta}</Link>
           </Button>
         </motion.div>
       </div>

@@ -5,6 +5,8 @@ import Autoplay from "embla-carousel-autoplay";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { X, Search, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useDict, useLang } from "@/i18n";
+import { LANG_INFO } from "@/i18n/config";
 
 import visualIdentityVideo from "@/assets/visual-identity.mp4";
 import productAnimationVideo from "@/assets/product-animation.mp4";
@@ -77,17 +79,17 @@ const categories: Category[] = [
   },
 ];
 
-const tabLabels = ["Motion Visuals", "Long Form Videos", "Short Form Content", "3D Product Renders"];
 
 /* ── Video/Iframe Slider ── */
 function CategorySlider({ category, index }: { category: Category; index: number }) {
   const prefersReducedMotion = useReducedMotion();
+  const { lang } = useLang();
   const autoplay = useMemo(
     () => prefersReducedMotion ? [] : [Autoplay({ delay: 4000 + index * 1000, stopOnInteraction: true })],
     [index, prefersReducedMotion]
   );
   const [emblaRef] = useEmblaCarousel(
-    { loop: true, align: "start", dragFree: true },
+    { loop: true, align: "start", dragFree: true, direction: LANG_INFO[lang].dir },
     autoplay
   );
   const [expandedMedia, setExpandedMedia] = useState<{ src: string; type: "video" | "iframe" } | null>(null);
@@ -144,7 +146,7 @@ function CategorySlider({ category, index }: { category: Category; index: number
                     size="icon"
                     aria-label={unmutedVideos[asset.id] ? `Mute ${asset.title}` : `Unmute ${asset.title}`}
                     title={unmutedVideos[asset.id] ? "Mute video" : "Unmute video"}
-                    className="absolute right-3 top-3 z-20 h-9 w-9 rounded-full border border-border/40 bg-background/80 backdrop-blur-sm"
+                    className="absolute end-3 top-3 z-20 h-9 w-9 rounded-full border border-border/40 bg-background/80 backdrop-blur-sm"
                     onClick={(event) => {
                       event.stopPropagation();
                       setUnmutedVideos((current) => ({ ...current, [asset.id]: !current[asset.id] }));
@@ -173,7 +175,7 @@ function CategorySlider({ category, index }: { category: Category; index: number
         <DialogContent className="max-w-5xl w-[95vw] h-[90vh] p-0 bg-background/95 backdrop-blur-xl border-border/30">
           <button
             onClick={() => setExpandedMedia(null)}
-            className="absolute top-4 right-4 z-50 w-10 h-10 rounded-full bg-background/80 backdrop-blur-sm border border-border/30 flex items-center justify-center hover:bg-card transition-colors"
+            className="absolute top-4 end-4 z-50 w-10 h-10 rounded-full bg-background/80 backdrop-blur-sm border border-border/30 flex items-center justify-center hover:bg-card transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -262,7 +264,7 @@ function ImageGallery({ category }: { category: Category }) {
         <DialogContent className="max-w-4xl w-[95vw] p-0 bg-background/95 backdrop-blur-xl border-border/30">
           <button
             onClick={() => setLightbox(null)}
-            className="absolute top-4 right-4 z-50 w-10 h-10 rounded-full bg-background/80 backdrop-blur-sm border border-border/30 flex items-center justify-center hover:bg-card transition-colors"
+            className="absolute top-4 end-4 z-50 w-10 h-10 rounded-full bg-background/80 backdrop-blur-sm border border-border/30 flex items-center justify-center hover:bg-card transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -284,6 +286,8 @@ function ImageGallery({ category }: { category: Category }) {
 export default function LayerOfProof() {
   const prefersReducedMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState(0);
+  const { work } = useDict();
+  const tabLabels = work.tabs;
 
   return (
     <section id="work" className="py-24 md:py-32 relative overflow-hidden">
@@ -298,14 +302,14 @@ export default function LayerOfProof() {
           viewport={{ once: true }}
           className="max-w-3xl mb-16"
         >
-          <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">Selected Work</h2>
+          <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">{work.title}</h2>
           <p className="text-muted-foreground text-base md:text-lg">
-            Every category. Every format. Every result.
+            {work.sub}
           </p>
         </motion.div>
 
         {/* Tabs */}
-        <div className="flex flex-wrap gap-3 mb-12" role="tablist" aria-label="Portfolio categories">
+        <div className="flex flex-wrap gap-3 mb-12" role="tablist" aria-label={work.tabsLabel}>
           {tabLabels.map((label, i) => (
             <button
               key={label}

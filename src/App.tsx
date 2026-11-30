@@ -10,12 +10,23 @@ import AboutPage from "./pages/About";
 import BlogPage from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import QuotePage from "./pages/Quote";
+import { LangLayout } from "@/i18n";
+import { LANGS, DEFAULT_LANG } from "@/i18n/config";
 
 const LegacyInsightRedirect = () => {
   const { slug } = useParams();
   const fixed = slug === "how-i-built-the-whatsgaming-fc-26-promo" ? "how-we-built-the-whatsgaming-fc-26-promo" : slug;
   return <Navigate to={`/blog/${fixed}`} replace />;
 };
+
+const pageRoutes = () => [
+  <Route key="home" index element={<Index />} />,
+  <Route key="about" path="about" element={<AboutPage />} />,
+  <Route key="blog" path="blog" element={<BlogPage />} />,
+  <Route key="post" path="blog/:slug" element={<BlogPost />} />,
+  <Route key="quote" path="quote" element={<QuotePage />} />,
+  <Route key="nf" path="*" element={<NotFound />} />,
+];
 
 const queryClient = new QueryClient();
 
@@ -27,13 +38,17 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/blog" element={<BlogPage />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path="/insights" element={<Navigate to="/blog" replace />} />
-            <Route path="/insights/:slug" element={<LegacyInsightRedirect />} />
-            <Route path="/quote" element={<QuotePage />} />
+            {/* English lives at the root; every other language sits under its own prefix. */}
+            <Route element={<LangLayout lang={DEFAULT_LANG} />}>
+              {pageRoutes()}
+              <Route path="insights" element={<Navigate to="/blog" replace />} />
+              <Route path="insights/:slug" element={<LegacyInsightRedirect />} />
+            </Route>
+            {LANGS.filter((l) => l !== DEFAULT_LANG).map((l) => (
+              <Route key={l} path={l} element={<LangLayout lang={l} />}>
+                {pageRoutes()}
+              </Route>
+            ))}
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
