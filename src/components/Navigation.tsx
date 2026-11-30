@@ -40,7 +40,6 @@ const Navigation = () => {
 
   const navLinks = [
     { name: "Home", type: "link" as const, to: "/" },
-    { name: "Projects", type: "scroll" as const, id: "work" },
     { name: "Blog", type: "link" as const, to: "/blog" },
     { name: "Contact", type: "scroll" as const, id: "contact" },
   ];
@@ -50,7 +49,9 @@ const Navigation = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 max-md:border-b max-md:border-border max-md:bg-background ${
+        isMobileMenuOpen ? "max-md:h-[100svh] max-md:overflow-y-auto" : ""
+      } ${
         isScrolled ? "bg-card/90 backdrop-blur-lg border-b border-border md:border-transparent md:bg-transparent md:backdrop-blur-none" : "bg-transparent"
       }`}
     >
@@ -109,15 +110,15 @@ const Navigation = () => {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 animate-fade-in border-t border-border/30 pt-4">
-            <div className="flex flex-col gap-4">
+          <div className="md:hidden mt-4 pb-8 animate-fade-in border-t border-border pt-6">
+            <div className="flex flex-col gap-2">
               {navLinks.map((link) =>
                 link.type === "link" ? (
                   <Link
                     key={link.name}
                     to={link.to}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors tracking-normal"
+                    className="py-3 text-left text-2xl font-medium tracking-[-0.02em] text-foreground transition-colors hover:text-primary"
                   >
                     {link.name}
                   </Link>
@@ -125,13 +126,13 @@ const Navigation = () => {
                   <button
                     key={link.name}
                     onClick={() => goToSection(link.id)}
-                    className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors tracking-normal"
+                    className="py-3 text-left text-2xl font-medium tracking-[-0.02em] text-foreground transition-colors hover:text-primary"
                   >
                     {link.name}
                   </button>
                 )
               )}
-              <Button variant="ink" className="mt-2 font-medium" asChild>
+              <Button variant="ink" size="lg" className="mt-6 h-14 text-base font-medium" asChild>
                 <Link to="/quote" onClick={() => setIsMobileMenuOpen(false)}>
                   Work With Us
                 </Link>
