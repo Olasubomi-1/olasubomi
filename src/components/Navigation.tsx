@@ -3,13 +3,18 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "@/components/ThemeToggle";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { LanguageMenu, LanguageRow } from "@/components/LanguageSwitcher";
+import { stripLang, useDict, useLocalePath } from "@/i18n";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const isHome = location.pathname === "/";
+  const dict = useDict();
+  const lp = useLocalePath();
+  const restPath = stripLang(location.pathname).replace(/(.)\/$/, "$1");
+  const isHome = restPath === "/";
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -22,7 +27,7 @@ const Navigation = () => {
     if (isHome) {
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     } else {
-      navigate(`/#${id}`);
+      navigate(`${lp("/")}#${id}`);
     }
   };
 
@@ -39,10 +44,10 @@ const Navigation = () => {
   }, [isHome, location.hash]);
 
   const navLinks = [
-    { name: "Home", type: "link" as const, to: "/" },
-    { name: "Projects", type: "scroll" as const, id: "work" },
-    { name: "Blog", type: "link" as const, to: "/blog" },
-    { name: "Contact", type: "scroll" as const, id: "contact" },
+    { name: dict.nav.home, type: "link" as const, to: "/" },
+    { name: dict.nav.projects, type: "scroll" as const, id: "work" },
+    { name: dict.nav.blog, type: "link" as const, to: "/blog" },
+    { name: dict.nav.contact, type: "scroll" as const, id: "contact" },
   ];
 
   const linkClass =
@@ -50,34 +55,36 @@ const Navigation = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 max-md:border-b max-md:border-border max-md:bg-background ${
+        isMobileMenuOpen ? "max-md:h-[100svh] max-md:overflow-y-auto" : ""
+      } ${
         isScrolled ? "bg-card/90 backdrop-blur-lg border-b border-border md:border-transparent md:bg-transparent md:backdrop-blur-none" : "bg-transparent"
       }`}
     >
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
           <Link
-            to="/"
-            className="text-left hover:opacity-80 transition-opacity duration-300"
+            to={lp("/")}
+            className="text-start hover:opacity-80 transition-opacity duration-300"
           >
-            <span className="block font-display text-lg font-medium tracking-[-0.02em] text-foreground leading-tight">
+            <span className="block text-lg font-medium tracking-[-0.02em] text-foreground leading-tight">
               Afolayan O. Jason
             </span>
             <span className="block text-xs font-normal text-muted-foreground leading-tight">
-              Motion Designer
+              {dict.about.role}
             </span>
           </Link>
 
           <div className="hidden items-center gap-1 rounded-full border border-foreground/15 bg-card/70 p-1.5 shadow-[0_10px_40px_-10px_hsl(var(--foreground)/0.35)] ring-1 ring-inset ring-background/40 backdrop-blur-xl md:flex">
             {navLinks.map((link) => {
-              const active = link.type === "link" && location.pathname === link.to;
+              const active = link.type === "link" && restPath === link.to;
               const cls = `rounded-full px-5 py-2 text-sm transition-colors duration-300 ${
                 active
                   ? "bg-foreground/10 text-foreground"
                   : "text-muted-foreground hover:bg-foreground/[0.07] hover:text-foreground"
               }`;
               return link.type === "link" ? (
-                <Link key={link.name} to={link.to} className={cls}>
+                <Link key={link.name} to={lp(link.to)} className={cls}>
                   {link.name}
                 </Link>
               ) : (
@@ -86,12 +93,13 @@ const Navigation = () => {
                 </button>
               );
             })}
-            <Button variant="ink" size="sm" className="ml-1 h-9 px-5 text-sm font-medium" asChild>
-              <Link to="/quote">Work With Us</Link>
+            <Button variant="ink" size="sm" className="ms-1 h-9 px-5 text-sm font-medium" asChild>
+              <Link to={lp("/quote")}>{dict.nav.workWithUs}</Link>
             </Button>
           </div>
 
-          <div className="hidden justify-end md:flex">
+          <div className="hidden items-center justify-end gap-4 md:flex">
+            <LanguageMenu />
             <ThemeToggle />
           </div>
 
@@ -100,6 +108,7 @@ const Navigation = () => {
             <Button
               variant="ghost"
               size="icon"
+              aria-label={dict.nav.menu}
               className="text-foreground hover:bg-primary/10"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
@@ -109,15 +118,15 @@ const Navigation = () => {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 animate-fade-in border-t border-border/30 pt-4">
-            <div className="flex flex-col gap-4">
+          <div className="md:hidden mt-4 pb-8 animate-fade-in border-t border-border pt-6">
+            <div className="flex flex-col gap-2">
               {navLinks.map((link) =>
                 link.type === "link" ? (
                   <Link
                     key={link.name}
-                    to={link.to}
+                    to={lp(link.to)}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors tracking-normal"
+                    className="py-3 text-start text-2xl font-medium tracking-[-0.02em] text-foreground transition-colors hover:text-primary"
                   >
                     {link.name}
                   </Link>
@@ -125,17 +134,18 @@ const Navigation = () => {
                   <button
                     key={link.name}
                     onClick={() => goToSection(link.id)}
-                    className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors tracking-normal"
+                    className="py-3 text-start text-2xl font-medium tracking-[-0.02em] text-foreground transition-colors hover:text-primary"
                   >
                     {link.name}
                   </button>
                 )
               )}
-              <Button variant="ink" className="mt-2 font-medium" asChild>
-                <Link to="/quote" onClick={() => setIsMobileMenuOpen(false)}>
-                  Work With Us
+              <Button variant="ink" size="lg" className="mt-6 h-14 text-base font-medium" asChild>
+                <Link to={lp("/quote")} onClick={() => setIsMobileMenuOpen(false)}>
+                  {dict.nav.workWithUs}
                 </Link>
               </Button>
+              <LanguageRow onPick={() => setIsMobileMenuOpen(false)} />
             </div>
           </div>
         )}

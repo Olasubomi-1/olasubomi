@@ -3,21 +3,18 @@ import { Mail, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
-import { Link } from "react-router-dom";
+import { useDict } from "@/i18n";
 
 const skills = [
   "After Effects", "Blender", "Cinema 4D", "Premiere Pro",
   "Remotion", "Motion Graphics", "3D Animation", "SaaS Videos",
 ];
 
-const stats = [
-  { value: "2+", label: "Years Experience" },
-  { value: "10+", label: "Projects Delivered" },
-  { value: "5★", label: "Star Rated" },
-  { value: "🌍", label: "Global Clients" },
-];
+const statValues = ["2+", "10+", "5★", "🌍"];
 
 const About = () => {
+  const { about } = useDict();
+  const stats = statValues.map((value, i) => ({ value, label: about.stats[i].label }));
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -39,11 +36,9 @@ const About = () => {
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-2">
               Afolayan O. Jason
             </h1>
-            <p className="text-primary font-medium text-lg mb-6">Motion Designer</p>
+            <p className="text-primary font-medium text-lg mb-6">{about.role}</p>
             <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
-              We're led by Jason, a motion designer specialising in launch videos, short-form content,
-              long-form stories and social content. We work with founders, ecommerce brands and creative teams
-              who want visuals that don't just look good. They convert.
+              {about.text}
             </p>
           </motion.div>
         </div>
@@ -59,7 +54,7 @@ const About = () => {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-2xl md:text-3xl font-bold mb-8">Tools & Skills</h2>
+            <h2 className="text-2xl md:text-3xl font-bold mb-8">{about.skillsTitle}</h2>
             <div className="flex flex-wrap justify-center gap-3">
               {skills.map((skill, i) => (
                 <motion.div
@@ -129,7 +124,7 @@ const About = () => {
             >
               <a href="mailto:olasubomiafolayan@gmail.com" className="flex items-center gap-2">
                 <Mail className="w-5 h-5" />
-                Let's Work Together
+                {about.cta}
               </a>
             </Button>
           </motion.div>

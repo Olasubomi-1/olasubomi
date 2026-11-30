@@ -1,8 +1,12 @@
 import { motion } from "framer-motion";
 import { Mail, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { useDict, useLocalePath } from "@/i18n";
 
 export default function CTAFooter() {
+  const { cta } = useDict();
+  const lp = useLocalePath();
   return (
     <footer id="contact" className="py-24 md:py-32 relative overflow-hidden">
       <div className="absolute bottom-0 right-[-10%] w-[500px] h-[500px] bg-primary/[0.04] rounded-full blur-[120px] pointer-events-none" />
@@ -17,10 +21,10 @@ export default function CTAFooter() {
             className="space-y-4"
           >
             <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
-              Ready to Make Something Great?
+              {cta.title}
             </h2>
             <p className="text-muted-foreground text-base md:text-lg">
-              Let's build something your audience won't forget.
+              {cta.sub}
             </p>
           </motion.div>
 
@@ -35,7 +39,7 @@ export default function CTAFooter() {
               className="rounded-full px-12 py-7 text-base font-semibold tracking-wide shadow-lg hover:shadow-glow hover-lift"
               asChild
             >
-              <a href="/quote" className="animate-[pulse_3s_ease-in-out_infinite]">Work With Us</a>
+              <Link to={lp("/quote")} className="animate-[pulse_3s_ease-in-out_infinite]">{cta.button}</Link>
             </Button>
           </motion.div>
 
@@ -68,7 +72,7 @@ export default function CTAFooter() {
         {/* Bottom bar */}
         <div className="mt-20 pt-8 border-t border-border/20 text-center">
           <p className="text-xs text-muted-foreground tracking-wide">
-            © 2026 Afolayan. All rights reserved.
+            {cta.copyright}
           </p>
         </div>
       </div>

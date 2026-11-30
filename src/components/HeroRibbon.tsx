@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { useDict, useLang, useLocalePath } from "@/i18n";
 import { createBelt, stepBelt, type BeltConfig } from "@/lib/ribbonBelt";
 import perfume from "@/assets/ribbon/perfume.jpg";
 import sunbru from "@/assets/ribbon/sunbru.jpg";
@@ -45,6 +46,9 @@ function configFor(W: number): BeltConfig {
 }
 
 export default function HeroRibbon() {
+  const dict = useDict();
+  const { lang } = useLang();
+  const lp = useLocalePath();
   const ref = useRef<HTMLElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [count, setCount] = useState(() => configFor(1440).count);
@@ -156,24 +160,30 @@ export default function HeroRibbon() {
       <div className="hero-veil pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className="relative z-10 flex h-full flex-col items-center justify-start px-6 pt-32 text-center md:justify-center md:pt-0">
-        <h1 className="rise-in max-w-[980px] text-balance text-[44px] font-medium leading-[1.04] tracking-[-0.045em] text-foreground md:text-[84px] md:leading-[1.02]">
-          From script to launch, we make content that gets seen.
+        <h1
+          className={`rise-in max-w-[980px] text-balance font-medium tracking-[-0.045em] text-foreground ${
+            lang === "de" || lang === "fr"
+              ? "text-[36px] leading-[1.06] md:text-[64px] md:leading-[1.04]"
+              : "text-[44px] leading-[1.04] md:text-[84px] md:leading-[1.02]"
+          }`}
+        >
+          {dict.hero.title}
         </h1>
         <p
           className="rise-in mt-6 max-w-[520px] text-base leading-relaxed text-muted-foreground md:mt-8 md:text-lg"
           style={{ animationDelay: "0.15s" }}
         >
-          Video, motion and social content for brands.
+          {dict.hero.sub}
         </p>
         <div
           className="rise-in mt-9 flex w-full max-w-[260px] flex-col gap-3 md:mt-10 md:w-auto md:max-w-none md:flex-row md:gap-3"
           style={{ animationDelay: "0.3s" }}
         >
           <Button variant="ink" size="lg" className="h-12 px-8 text-sm font-medium" asChild>
-            <Link to="/quote">Work With Us</Link>
+            <Link to={lp("/quote")}>{dict.hero.primary}</Link>
           </Button>
           <Button variant="quiet" size="lg" className="h-12 bg-background/40 px-8 text-sm font-medium backdrop-blur" asChild>
-            <a href="#work">See the work</a>
+            <a href="#work">{dict.hero.secondary}</a>
           </Button>
         </div>
       </div>

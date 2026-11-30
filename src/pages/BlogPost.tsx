@@ -1,23 +1,18 @@
-import { useEffect } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import { insightPosts } from "@/data/insights";
+import { useDict, useLang, useLocalePath } from "@/i18n";
 
 const BlogPost = () => {
   const { slug } = useParams();
   const post = insightPosts.find((p) => p.slug === slug);
+  const { blog } = useDict();
+  const { lang } = useLang();
+  const lp = useLocalePath();
 
-  useEffect(() => {
-    if (post) {
-      document.title = `${post.title} | Afolayan O. Jason`;
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta) meta.setAttribute("content", post.excerpt);
-    }
-  }, [post]);
-
-  if (!post) return <Navigate to="/blog" replace />;
+  if (!post) return <Navigate to={lp("/blog")} replace />;
 
   return (
     <div className="min-h-screen bg-background">
@@ -30,11 +25,13 @@ const BlogPost = () => {
             transition={{ duration: 0.6 }}
           >
             <Link
-              to="/blog"
+              to={lp("/blog")}
               className="inline-flex items-center gap-2 text-primary text-sm mb-8 hover:underline"
             >
-              <ArrowLeft className="w-4 h-4" /> Back to Blog
+              <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {blog.back}
             </Link>
+            {lang !== "en" && <p className="mb-4 text-sm text-muted-foreground">{blog.englishNote}</p>}
+            <div lang="en" dir="ltr" className="text-start">
             <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
               {post.title}
             </h1>
@@ -43,6 +40,7 @@ const BlogPost = () => {
               {post.body.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
+            </div>
             </div>
           </motion.div>
         </div>
