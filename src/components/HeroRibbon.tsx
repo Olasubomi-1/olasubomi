@@ -40,7 +40,7 @@ function configFor(W: number): BeltConfig {
     ...BASE,
     count: mobile ? 44 : 83,
     camDist: mobile ? 5200 : BASE.camDist,
-    camTargetY: mobile ? 640 : BASE.camTargetY,
+    camTargetY: mobile ? 575 : BASE.camTargetY,
   };
 }
 
@@ -122,8 +122,7 @@ export default function HeroRibbon() {
   return (
     <section
       ref={ref}
-      className="hero-ribbon relative w-full overflow-hidden bg-background"
-      style={{ minHeight: "min(860px, 100svh)", height: "min(860px, 100svh)" }}
+      className="hero-ribbon relative h-[max(100svh,920px)] min-h-[max(100svh,920px)] w-full overflow-hidden bg-background md:h-[min(860px,100svh)] md:min-h-[min(860px,100svh)]"
       aria-label="Introduction"
     >
       <div className="absolute inset-0 z-0 isolate overflow-hidden" aria-hidden="true">
