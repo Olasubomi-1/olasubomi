@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
+import { ChevronRight } from "lucide-react";
 import { createBelt, stepBelt, type BeltConfig } from "@/lib/ribbonBelt";
 import perfume from "@/assets/ribbon/perfume.jpg";
 import sunbru from "@/assets/ribbon/sunbru.jpg";
@@ -132,7 +132,7 @@ export default function HeroRibbon() {
             ref={(node) => {
               cardRefs.current[i] = node;
             }}
-            className="absolute left-0 top-0 overflow-hidden ring-1 ring-foreground/10 will-change-transform"
+            className="absolute left-0 top-0 overflow-hidden shadow-[0_18px_50px_-20px_hsl(var(--foreground)/0.45)] will-change-transform"
             style={{
               width: BASE.cardW,
               height: BASE.cardH,
@@ -155,25 +155,32 @@ export default function HeroRibbon() {
       <div className="hero-veil pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 pt-16 text-center md:pt-0">
-        <h1 className="rise-in max-w-[980px] text-balance text-[44px] font-medium leading-[1.04] tracking-[-0.045em] text-foreground md:text-[84px] md:leading-[1.02]">
+        <h1 className="rise-in max-w-[900px] text-balance text-[42px] font-semibold leading-[1.05] tracking-[-0.045em] text-foreground md:text-[76px] md:leading-[1.03]">
           From script to launch, we make content that gets seen.
         </h1>
         <p
-          className="rise-in mt-6 max-w-[520px] text-base leading-relaxed text-foreground/75 md:mt-8 md:text-lg md:text-muted-foreground"
+          className="rise-in mt-5 max-w-[560px] text-[17px] leading-snug tracking-[-0.01em] text-foreground/70 md:mt-6 md:text-[24px] md:text-muted-foreground"
           style={{ animationDelay: "0.15s" }}
         >
           Video, motion and social content for brands.
         </p>
         <div
-          className="rise-in mt-9 flex w-full max-w-[260px] flex-col gap-3 md:mt-10 md:w-auto md:max-w-none md:flex-row md:gap-3"
+          className="rise-in mt-8 flex flex-col items-center gap-4 md:mt-10 md:flex-row md:gap-8"
           style={{ animationDelay: "0.3s" }}
         >
-          <Button variant="ink" size="lg" className="h-12 px-8 text-sm font-medium" asChild>
-            <Link to="/quote">Work With Us</Link>
-          </Button>
-          <Button variant="quiet" size="lg" className="h-12 bg-background/40 px-8 text-sm font-medium backdrop-blur" asChild>
-            <a href="#work">See the work</a>
-          </Button>
+          <Link
+            to="/quote"
+            className="inline-flex h-11 items-center rounded-full bg-primary px-7 text-[15px] font-medium text-primary-foreground transition-colors duration-300 hover:bg-primary/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            Work With Us
+          </Link>
+          <a
+            href="#work"
+            className="group inline-flex items-center gap-1 text-[17px] font-medium text-primary transition-colors duration-300 hover:text-primary/80"
+          >
+            See the work
+            <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </a>
         </div>
       </div>
     </section>

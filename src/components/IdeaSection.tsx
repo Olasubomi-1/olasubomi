@@ -115,15 +115,13 @@ export default function IdeaSection() {
     <section
       ref={ref}
       id="idea"
-      className="border-t border-border/40 bg-background px-6 py-20 text-center md:py-28"
+      className="bg-background px-6 py-24 text-center md:py-40"
     >
-      <p className="font-mono text-xs uppercase tracking-[0.22em] text-primary/80">[01] The idea</p>
-
-      <div className="relative mx-auto mt-6 max-w-[980px]">
+      <div className="relative mx-auto max-w-[1040px]">
         {/* Invisible full copy reserves the space so nothing jumps while typing. */}
         <p
           aria-hidden="true"
-          className="invisible text-balance text-[34px] font-bold leading-[1.1] tracking-[-0.03em] md:text-[60px]"
+          className="invisible text-balance text-[36px] font-semibold leading-[1.06] tracking-[-0.04em] md:text-[68px] md:leading-[1.04]"
         >
           {LINE_ONE}
           {LINE_TWO}
@@ -134,7 +132,7 @@ export default function IdeaSection() {
         >
           <span aria-hidden="true">
             <span className="bg-gradient-to-r from-primary to-sky-400 bg-clip-text pb-[0.1em] text-transparent">{first}</span>
-            <span className="text-muted-foreground">{second}</span>
+            <span className="text-foreground/35">{second}</span>
             {typing && (
               <span className="ml-1 inline-block h-[0.8em] w-[3px] translate-y-[0.08em] animate-pulse bg-primary align-baseline" />
             )}
@@ -147,15 +145,15 @@ export default function IdeaSection() {
           done ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
         }`}
       >
-        <p className="mx-auto mt-8 max-w-[660px] text-base leading-relaxed text-muted-foreground md:mt-10 md:text-lg">
+        <p className="mx-auto mt-10 max-w-[680px] text-[17px] leading-[1.6] tracking-[-0.01em] text-muted-foreground md:mt-14 md:text-[21px]">
           {BODY}
         </p>
 
-        <div className="mx-auto mt-14 grid max-w-[1000px] gap-10 border-t border-border pt-10 text-left md:mt-20 md:grid-cols-3 md:gap-12 md:pt-12">
+        <div className="mx-auto mt-16 grid max-w-[1080px] gap-4 text-left md:mt-24 md:grid-cols-3 md:gap-5">
           {points.map((p) => (
-            <div key={p.title}>
-              <h3 className="text-lg font-semibold tracking-[-0.01em] text-foreground">{p.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{p.text}</p>
+            <div key={p.title} className="rounded-[28px] bg-secondary/70 p-8 md:min-h-[220px] md:p-10">
+              <h3 className="text-[24px] font-semibold leading-tight tracking-[-0.03em] text-foreground md:text-[28px]">{p.title}</h3>
+              <p className="mt-3 text-[16px] leading-[1.55] tracking-[-0.005em] text-muted-foreground md:text-[17px]">{p.text}</p>
             </div>
           ))}
         </div>
