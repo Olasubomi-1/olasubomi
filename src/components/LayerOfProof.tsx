@@ -28,6 +28,18 @@ import caterinoEnPoster from "@/assets/videos/caterino-en.webp";
 import caterinoDeCard from "@/assets/videos/caterino-de-720.mp4";
 import caterinoDeFull from "@/assets/videos/caterino-de-1080.mp4";
 import caterinoDePoster from "@/assets/videos/caterino-de.webp";
+import compayaCard from "@/assets/videos/compaya-720.mp4";
+import compayaFull from "@/assets/videos/compaya-1080.mp4";
+import compayaPoster from "@/assets/videos/compaya.webp";
+import connectCard from "@/assets/videos/connect-720.mp4";
+import connectFull from "@/assets/videos/connect-1080.mp4";
+import connectPoster from "@/assets/videos/connect.webp";
+import fondaysCard from "@/assets/videos/fondays-720.mp4";
+import fondaysFull from "@/assets/videos/fondays-1080.mp4";
+import fondaysPoster from "@/assets/videos/fondays.webp";
+import auditEp01Card from "@/assets/videos/audit-ep01-720.mp4";
+import auditEp01Full from "@/assets/videos/audit-ep01-full.mp4";
+import auditEp01Poster from "@/assets/videos/audit-ep01.webp";
 import renderAuroe from "@/assets/3d-render-auroe.jpg";
 
 import project4 from "@/assets/project-4.jpg";
@@ -55,6 +67,9 @@ const categories: Category[] = [
     assets: [
       { id: 25, video: caterinoEnCard, full: caterinoEnFull, poster: caterinoEnPoster, title: "Caterino Ad (English)" },
       { id: 26, video: caterinoDeCard, full: caterinoDeFull, poster: caterinoDePoster, title: "Caterino Ad (German)" },
+      { id: 28, video: compayaCard, full: compayaFull, poster: compayaPoster, title: "Compaya Promo" },
+      { id: 29, video: connectCard, full: connectFull, poster: connectPoster, title: "Connect Promo" },
+      { id: 30, video: fondaysCard, full: fondaysFull, poster: fondaysPoster, title: "FonDays Promo" },
       { id: 1, video: visualIdentityCard, full: visualIdentityFull, poster: visualIdentityPoster, title: "SaaS Video" },
       { id: 2, video: productAnimationCard, full: productAnimationCard, poster: productAnimationPoster, title: "App Promo" },
       { id: 3, video: sunbruLogoIntroCard, full: sunbruLogoIntroFull, poster: sunbruLogoIntroPoster, title: "Logo Intro" },
@@ -68,6 +83,7 @@ const categories: Category[] = [
     id: "long-form",
     title: "Long Form Videos",
     assets: [
+      { id: 27, video: auditEp01Card, full: auditEp01Full, poster: auditEp01Poster, title: "Audit Your Ambition, Episode 1" },
       { id: 4, iframe: "https://www.youtube.com/embed/fXwg7ZSMxqA?autoplay=1&mute=1&loop=1&playlist=fXwg7ZSMxqA", title: "YouTube Video" },
       { id: 5, iframe: "https://www.youtube.com/embed/uVEQ29X9NGA?autoplay=1&mute=1&loop=1&playlist=uVEQ29X9NGA", title: "Interviews" },
       { id: 17, iframe: "https://www.youtube.com/embed/PfD3rVuf624?autoplay=1&mute=1&loop=1&playlist=PfD3rVuf624", title: "Vlog" },
