@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Mail, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 export default function CTAFooter() {
   return (
@@ -66,10 +67,14 @@ export default function CTAFooter() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-20 pt-8 border-t border-border/20 text-center">
+        <div className="mt-20 pt-8 border-t border-border/20 flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-between">
           <p className="text-xs text-muted-foreground tracking-wide">
-            © 2026 Afolayan. All rights reserved.
+            © 2026 Afolayan O. Jason. Some work shown belongs to our clients and their partners.
           </p>
+          <nav aria-label="Legal" className="flex gap-5 text-xs text-muted-foreground">
+            <Link to="/terms" className="hover:text-foreground transition-colors">Terms of Service</Link>
+            <Link to="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</Link>
+          </nav>
         </div>
       </div>
     </footer>
