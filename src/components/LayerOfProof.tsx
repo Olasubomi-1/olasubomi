@@ -5,15 +5,41 @@ import Autoplay from "embla-carousel-autoplay";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { X, Search, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import FastVideo from "@/components/FastVideo";
 
-import visualIdentityVideo from "@/assets/visual-identity.mp4";
-import productAnimationVideo from "@/assets/product-animation.mp4";
-import sassAnimationVideo from "@/assets/sass-animation.mp4";
-import sunbruLogoVideo from "@/assets/sunbru-logo-intro.mp4";
-import lastnVideo from "@/assets/lastn.mp4";
-import render3dVideo from "@/assets/3d-product-video.mp4";
-import perfumeVideo from "@/assets/3d-perfume-animation.mp4";
-import whatsgamePromoVideo from "@/assets/whatsgame-promo.mp4";
+import visualIdentityCard from "@/assets/videos/visual-identity-720.mp4";
+import visualIdentityFull from "@/assets/videos/visual-identity-1080.mp4";
+import visualIdentityPoster from "@/assets/videos/visual-identity.webp";
+import productAnimationCard from "@/assets/videos/product-animation-720.mp4";
+import productAnimationPoster from "@/assets/videos/product-animation.webp";
+import sunbruLogoIntroCard from "@/assets/videos/sunbru-logo-intro-720.mp4";
+import sunbruLogoIntroFull from "@/assets/videos/sunbru-logo-intro-1080.mp4";
+import sunbruLogoIntroPoster from "@/assets/videos/sunbru-logo-intro.webp";
+import whatsgamePromoCard from "@/assets/videos/whatsgame-promo-720.mp4";
+import whatsgamePromoFull from "@/assets/videos/whatsgame-promo-1080.mp4";
+import whatsgamePromoPoster from "@/assets/videos/whatsgame-promo.webp";
+import threeDProductVideoCard from "@/assets/videos/3d-product-video-720.mp4";
+import threeDProductVideoPoster from "@/assets/videos/3d-product-video.webp";
+import threeDPerfumeAnimationCard from "@/assets/videos/3d-perfume-animation-720.mp4";
+import threeDPerfumeAnimationPoster from "@/assets/videos/3d-perfume-animation.webp";
+import caterinoEnCard from "@/assets/videos/caterino-en-720.mp4";
+import caterinoEnFull from "@/assets/videos/caterino-en-1080.mp4";
+import caterinoEnPoster from "@/assets/videos/caterino-en.webp";
+import caterinoDeCard from "@/assets/videos/caterino-de-720.mp4";
+import caterinoDeFull from "@/assets/videos/caterino-de-1080.mp4";
+import caterinoDePoster from "@/assets/videos/caterino-de.webp";
+import compayaCard from "@/assets/videos/compaya-720.mp4";
+import compayaFull from "@/assets/videos/compaya-1080.mp4";
+import compayaPoster from "@/assets/videos/compaya.webp";
+import connectCard from "@/assets/videos/connect-720.mp4";
+import connectFull from "@/assets/videos/connect-1080.mp4";
+import connectPoster from "@/assets/videos/connect.webp";
+import fondaysCard from "@/assets/videos/fondays-720.mp4";
+import fondaysFull from "@/assets/videos/fondays-1080.mp4";
+import fondaysPoster from "@/assets/videos/fondays.webp";
+import auditEp01Card from "@/assets/videos/audit-ep01-720.mp4";
+import auditEp01Full from "@/assets/videos/audit-ep01-full.mp4";
+import auditEp01Poster from "@/assets/videos/audit-ep01.webp";
 import renderAuroe from "@/assets/3d-render-auroe.jpg";
 
 import project4 from "@/assets/project-4.jpg";
@@ -23,6 +49,8 @@ type Asset = {
   title: string;
   iframe?: string;
   video?: string;
+  full?: string;
+  poster?: string;
   image?: string;
 };
 
@@ -37,10 +65,15 @@ const categories: Category[] = [
     id: "motion-visuals",
     title: "Motion Visuals",
     assets: [
-      { id: 1, video: visualIdentityVideo, title: "SaaS Video" },
-      { id: 2, video: productAnimationVideo, title: "App Promo" },
-      { id: 3, video: sunbruLogoVideo, title: "Logo Intro" },
-      { id: 21, video: whatsgamePromoVideo, title: "Promo Videos" },
+      { id: 25, video: caterinoEnCard, full: caterinoEnFull, poster: caterinoEnPoster, title: "Caterino Ad (English)" },
+      { id: 26, video: caterinoDeCard, full: caterinoDeFull, poster: caterinoDePoster, title: "Caterino Ad (German)" },
+      { id: 28, video: compayaCard, full: compayaFull, poster: compayaPoster, title: "Compaya Promo" },
+      { id: 29, video: connectCard, full: connectFull, poster: connectPoster, title: "Connect Promo" },
+      { id: 30, video: fondaysCard, full: fondaysFull, poster: fondaysPoster, title: "FonDays Promo" },
+      { id: 1, video: visualIdentityCard, full: visualIdentityFull, poster: visualIdentityPoster, title: "SaaS Video" },
+      { id: 2, video: productAnimationCard, full: productAnimationCard, poster: productAnimationPoster, title: "App Promo" },
+      { id: 3, video: sunbruLogoIntroCard, full: sunbruLogoIntroFull, poster: sunbruLogoIntroPoster, title: "Logo Intro" },
+      { id: 21, video: whatsgamePromoCard, full: whatsgamePromoFull, poster: whatsgamePromoPoster, title: "Promo Videos" },
       { id: 22, iframe: "https://www.youtube.com/embed/u1imsQsZoZ8?autoplay=1&mute=1&loop=1&playlist=u1imsQsZoZ8&playsinline=1", title: "Bread Ad" },
       { id: 23, iframe: "https://www.youtube.com/embed/DuvhryPBhcQ?autoplay=1&mute=1&loop=1&playlist=DuvhryPBhcQ&playsinline=1", title: "MyCharrg Launch" },
       { id: 24, iframe: "https://www.youtube.com/embed/5LcH0AZr9QU?autoplay=1&mute=1&loop=1&playlist=5LcH0AZr9QU&playsinline=1", title: "PureFi Launch" },
@@ -50,6 +83,7 @@ const categories: Category[] = [
     id: "long-form",
     title: "Long Form Videos",
     assets: [
+      { id: 27, video: auditEp01Card, full: auditEp01Full, poster: auditEp01Poster, title: "Audit Your Ambition, Episode 1" },
       { id: 4, iframe: "https://www.youtube.com/embed/fXwg7ZSMxqA?autoplay=1&mute=1&loop=1&playlist=fXwg7ZSMxqA", title: "YouTube Video" },
       { id: 5, iframe: "https://www.youtube.com/embed/uVEQ29X9NGA?autoplay=1&mute=1&loop=1&playlist=uVEQ29X9NGA", title: "Interviews" },
       { id: 17, iframe: "https://www.youtube.com/embed/PfD3rVuf624?autoplay=1&mute=1&loop=1&playlist=PfD3rVuf624", title: "Vlog" },
@@ -71,8 +105,8 @@ const categories: Category[] = [
     assets: [
       { id: 13, image: project4, title: "3D Product Render 04" },
       { id: 18, image: renderAuroe, title: "Auroe Product Render" },
-      { id: 19, video: render3dVideo, title: "3D Product Animation" },
-      { id: 20, video: perfumeVideo, title: "3D Perfume Animation" },
+      { id: 19, video: threeDProductVideoCard, full: threeDProductVideoCard, poster: threeDProductVideoPoster, title: "3D Product Animation" },
+      { id: 20, video: threeDPerfumeAnimationCard, full: threeDPerfumeAnimationCard, poster: threeDPerfumeAnimationPoster, title: "3D Perfume Animation" },
     ],
   },
 ];
@@ -99,7 +133,7 @@ function CategorySlider({ category, index }: { category: Category; index: number
   };
 
   const handleClick = (asset: Asset) => {
-    if (asset.video) setExpandedMedia({ src: asset.video, type: "video" });
+    if (asset.video) setExpandedMedia({ src: asset.full ?? asset.video, type: "video" });
     else if (asset.iframe) setExpandedMedia({ src: asset.iframe, type: "iframe" });
   };
 
@@ -107,7 +141,7 @@ function CategorySlider({ category, index }: { category: Category; index: number
     <>
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex gap-6">
-          {category.assets.map((asset) => (
+          {category.assets.map((asset, i) => (
             <motion.div
               key={asset.id}
               className="flex-[0_0_80%] sm:flex-[0_0_55%] md:flex-[0_0_42%] lg:flex-[0_0_32%] min-w-0"
@@ -127,14 +161,7 @@ function CategorySlider({ category, index }: { category: Category; index: number
                       style={{ border: "none" }}
                     />
                   ) : asset.video ? (
-                    <video
-                      src={asset.video}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="w-full h-full object-cover"
-                    />
+                    <FastVideo src={asset.video} poster={asset.poster} eager={i < 3} className="w-full h-full object-cover" />
                   ) : null}
                 </div>
                 {asset.iframe && (
@@ -179,7 +206,7 @@ function CategorySlider({ category, index }: { category: Category; index: number
           </button>
           <div className="w-full h-full flex items-center justify-center p-6">
             {expandedMedia?.type === "video" && (
-              <video src={expandedMedia.src} autoPlay loop controls playsInline className="max-w-full max-h-full rounded-xl" />
+              <video src={expandedMedia.src} autoPlay loop controls playsInline preload="auto" className="max-w-full max-h-full rounded-xl" />
             )}
             {expandedMedia?.type === "iframe" && (
               <iframe
@@ -204,7 +231,7 @@ function ImageGallery({ category }: { category: Category }) {
 
   const handleClick = (asset: Asset) => {
     if (asset.video) {
-      setLightbox({ src: asset.video, type: "video" });
+      setLightbox({ src: asset.full ?? asset.video, type: "video" });
     } else if (asset.image) {
       setLightbox({ src: asset.image, type: "image" });
     }
@@ -233,12 +260,9 @@ function ImageGallery({ category }: { category: Category }) {
             <div className="relative overflow-hidden rounded-2xl border border-border/30">
               <div className="aspect-square overflow-hidden bg-card">
                 {asset.video ? (
-                  <video
+                  <FastVideo
                     src={asset.video}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
+                    poster={asset.poster}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                 ) : (
