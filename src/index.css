@@ -211,7 +211,9 @@
 
 @media (max-width: 700px) {
   .hero-veil {
-    background: linear-gradient(180deg, hsl(var(--background) / 0.9) 0%, hsl(var(--background) / 0.55) 35%, hsl(var(--background) / 0.35) 60%, hsl(var(--background) / 0.55) 100%);
+    background:
+      radial-gradient(ellipse 90% 40% at 50% 52%, hsl(var(--background) / 0.78) 0%, hsl(var(--background) / 0.55) 65%, hsl(var(--background) / 0) 100%),
+      linear-gradient(180deg, hsl(var(--background) / 0.9) 0%, hsl(var(--background) / 0) 18%, hsl(var(--background) / 0) 82%, hsl(var(--background) / 0.7) 100%);
   }
   .ribbon-float {
     animation-duration: 14s !important;
