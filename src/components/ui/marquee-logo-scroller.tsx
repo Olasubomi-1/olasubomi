@@ -1,11 +1,13 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
 
-// One brand in the marquee. Give `src` for a real logo file; leave it out and
-// the brand name is shown as a wordmark until a logo file is added.
+// One brand in the marquee. `mono` (default true) shows the logo in one colour
+// (black in light mode, white in dark mode); set it to false for app icons and
+// other logos that only read in their own colours.
 export interface Logo {
   name: string;
-  src?: string;
+  src: string;
+  mono?: boolean;
   gradient: {
     from: string;
     via: string;
@@ -91,18 +93,17 @@ const MarqueeLogoScroller = React.forwardRef<HTMLDivElement, MarqueeLogoScroller
                     }
                     className="absolute inset-0 scale-150 opacity-0 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-100 bg-gradient-to-br from-[var(--from)] via-[var(--via)] to-[var(--to)]"
                   />
-                  {logo.src ? (
-                    <img
-                      src={logo.src}
-                      alt={logo.name}
-                      loading="lazy"
-                      className="relative max-h-[55%] max-w-[75%] w-auto object-contain brightness-0 opacity-75 dark:invert transition-all duration-500 group-hover:opacity-100 group-hover:invert"
-                    />
-                  ) : (
-                    <span className="relative px-3 text-center text-lg font-bold tracking-tight text-foreground/75 transition-colors duration-500 group-hover:text-white">
-                      {logo.name}
-                    </span>
-                  )}
+                  <img
+                    src={logo.src}
+                    alt={logo.name}
+                    loading="lazy"
+                    className={cn(
+                      'relative max-h-[60%] max-w-[75%] w-auto object-contain transition-all duration-500',
+                      logo.mono === false
+                        ? 'rounded-lg'
+                        : 'brightness-0 opacity-75 dark:invert group-hover:opacity-100 group-hover:invert'
+                    )}
+                  />
                 </div>
               ))}
             </div>
