@@ -242,3 +242,9 @@
 @media (prefers-reduced-motion: reduce) {
   .rise-in { animation: none; }
 }
+
+/* Client logo strip: two identical rows slide left by one row's width, so the loop is seamless. */
+@keyframes logo-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
