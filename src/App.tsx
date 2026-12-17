@@ -1,4 +1,5 @@
 import { Toaster } from "@/components/ui/toaster";
+import { TermsPage, PrivacyPage } from "./pages/Legal";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -34,6 +35,8 @@ const App = () => (
             <Route path="/insights" element={<Navigate to="/blog" replace />} />
             <Route path="/insights/:slug" element={<LegacyInsightRedirect />} />
             <Route path="/quote" element={<QuotePage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
