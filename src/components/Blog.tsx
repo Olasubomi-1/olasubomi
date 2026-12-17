@@ -3,10 +3,13 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { insightPosts } from "@/data/insights";
+import { useDict, useLocalePath } from "@/i18n";
 
 const posts = insightPosts.map((p) => ({ slug: p.slug, title: p.title, description: p.excerpt }));
 
 export default function Blog() {
+  const { blog } = useDict();
+  const lp = useLocalePath();
   return (
     <section id="blog" className="py-24 md:py-32 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
@@ -17,7 +20,7 @@ export default function Blog() {
           viewport={{ once: true }}
           className="max-w-3xl mb-16"
         >
-          <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">Blog</h2>
+          <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">{blog.title}</h2>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -29,16 +32,16 @@ export default function Blog() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
             >
-              <Link to={`/blog/${post.slug}`} className="glass border border-border/30 rounded-2xl p-8 h-full flex flex-col hover-lift transition-all duration-500 hover:border-primary/15 group cursor-pointer">
-                <h3 className="text-lg font-semibold tracking-tight mb-3 group-hover:text-primary transition-colors">
+              <Link to={lp(`/blog/${post.slug}`)} className="glass border border-border/30 rounded-2xl p-8 h-full flex flex-col hover-lift transition-all duration-500 hover:border-primary/15 group cursor-pointer">
+                <h3 lang="en" dir="ltr" className="text-lg font-semibold tracking-tight mb-3 group-hover:text-primary transition-colors text-start">
                   {post.title}
                 </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-6 flex-grow">
+                <p lang="en" dir="ltr" className="text-muted-foreground text-sm leading-relaxed mb-6 flex-grow text-start">
                   {post.description}
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-primary text-sm font-medium">
-                  Read More
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  {blog.readMore}
+                  <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" />
                 </span>
               </Link>
             </motion.div>
@@ -47,11 +50,11 @@ export default function Blog() {
 
         <div className="mt-12 flex justify-center">
           <Link
-            to="/blog"
+            to={lp("/blog")}
             className="inline-flex items-center gap-2 text-primary font-medium hover:gap-3 transition-all"
           >
-            View All Posts
-            <ArrowRight className="w-4 h-4" />
+            {blog.viewAll}
+            <ArrowRight className="w-4 h-4 rtl:rotate-180" />
           </Link>
         </div>
       </div>

@@ -1,27 +1,28 @@
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
+import { useDict } from "@/i18n";
 
-const reviews = [
+const reviewsEn = [
   {
-    platform: "Crypto Brand",
+    platform: "crypto",
     stars: 5,
     review: "Clean work, fast delivery. Exactly what we needed.",
     client: "TAWK CRYPTO",
   },
   {
-    platform: "Agency",
+    platform: "agency",
     stars: 5,
     review: "Professional and easy to work with. The quality speaks for itself.",
     client: "VODEE STUDIO",
   },
   {
-    platform: "Fiverr",
+    platform: "fiverr",
     stars: 5,
     review: "Solid communication throughout. Delivered ahead of schedule with no revisions needed.",
     client: "Daniel Hartmann",
   },
   {
-    platform: "Amazon Seller",
+    platform: "amazon",
     stars: 5,
     review: "High-quality visuals and quick turnaround. Will definitely work together again.",
     client: "Marcus Weber",
@@ -29,6 +30,8 @@ const reviews = [
 ];
 
 export default function SocialProofWall() {
+  const { proof } = useDict();
+  const reviews = reviewsEn;
   return (
     <section className="py-24 md:py-32 relative overflow-hidden">
       <div className="absolute top-1/2 left-[-10%] w-[500px] h-[500px] bg-primary/[0.04] rounded-full blur-[120px] -translate-y-1/2 pointer-events-none" />
@@ -42,8 +45,9 @@ export default function SocialProofWall() {
           className="max-w-3xl mb-16"
         >
           <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">
-            Trusted By Brands Across Industries
+            {proof.title}
           </h2>
+          <p className="text-muted-foreground text-sm">{proof.caption}</p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -58,7 +62,7 @@ export default function SocialProofWall() {
               <div className="glass border border-border/30 rounded-2xl p-7 h-full flex flex-col hover-lift transition-all duration-500 hover:border-primary/15">
                 {/* Platform badge */}
                 <span className="inline-flex self-start items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium tracking-wide mb-4">
-                  {review.platform}
+                  {proof.platforms[review.platform as keyof typeof proof.platforms]}
                 </span>
 
                 {/* Stars */}
@@ -77,7 +81,7 @@ export default function SocialProofWall() {
                 </div>
 
                 {/* Review */}
-                <p className="text-foreground/80 text-sm leading-relaxed mb-6 flex-grow">
+                <p lang="en" dir="ltr" className="text-foreground/80 text-sm leading-relaxed mb-6 flex-grow text-start">
                   "{review.review}"
                 </p>
 

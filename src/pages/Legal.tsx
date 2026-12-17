@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import CTAFooter from "@/components/CTAFooter";
+import { useDict, useLang, useLocalePath } from "@/i18n";
 
 const UPDATED = "17 December 2026";
 const EMAIL = "olasubomiafolayan@gmail.com";
@@ -115,6 +116,10 @@ function LegalPage({ kind }: { kind: "terms" | "privacy" }) {
   const title = isTerms ? "Terms of Service" : "Privacy Policy";
   const sections = isTerms ? TERMS : PRIVACY;
 
+  const { legal } = useDict();
+  const { lang } = useLang();
+  const lp = useLocalePath();
+
   useEffect(() => {
     document.title = `${title} | Afolayan O. Jason`;
     window.scrollTo(0, 0);
@@ -124,11 +129,13 @@ function LegalPage({ kind }: { kind: "terms" | "privacy" }) {
     <div className="min-h-screen bg-background">
       <Navigation />
       <main className="container mx-auto max-w-3xl px-6 pt-32 pb-16 md:pt-40">
+        {lang !== "en" && <p className="mb-6 text-sm text-muted-foreground">{legal.englishNote}</p>}
+        <div lang="en" dir="ltr" className="text-start">
         <h1 className="text-4xl font-semibold tracking-[-0.03em] md:text-6xl">{title}</h1>
         <p className="mt-4 text-sm text-muted-foreground">Last updated {UPDATED}</p>
         <p className="mt-2 text-sm text-muted-foreground">
           See also our{" "}
-          <Link to={isTerms ? "/privacy" : "/terms"} className="text-primary hover:underline">
+          <Link to={lp(isTerms ? "/privacy" : "/terms")} className="text-primary hover:underline">
             {isTerms ? "Privacy Policy" : "Terms of Service"}
           </Link>
           .
@@ -152,6 +159,7 @@ function LegalPage({ kind }: { kind: "terms" | "privacy" }) {
               </div>
             </section>
           ))}
+        </div>
         </div>
       </main>
       <CTAFooter />
