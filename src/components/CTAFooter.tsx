@@ -44,30 +44,6 @@ export default function CTAFooter() {
             </Button>
           </motion.div>
 
-          <motion.div
-            className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            viewport={{ once: true }}
-          >
-            <a
-              href="mailto:olasubomiafolayan@gmail.com"
-              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm"
-            >
-              <Mail className="w-4 h-4" />
-              olasubomiafolayan@gmail.com
-            </a>
-            <a
-              href="https://www.linkedin.com/in/olasubomi-afolayan001/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm"
-            >
-              <Linkedin className="w-4 h-4" />
-              LinkedIn
-            </a>
-          </motion.div>
         </div>
 
       </div>
