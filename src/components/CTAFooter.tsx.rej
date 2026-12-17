@@ -1,0 +1,65 @@
+--- src/components/CTAFooter.tsx
++++ src/components/CTAFooter.tsx
+@@ -1,6 +1,7 @@
+ import { motion } from "framer-motion";
+ import { Mail, Linkedin } from "lucide-react";
+ import { Button } from "@/components/ui/button";
++import { Footer7 } from "@/components/ui/footer-7";
+ 
+ export default function CTAFooter() {
+   return (
+@@ -65,13 +66,48 @@ export default function CTAFooter() {
+           </motion.div>
+         </div>
+ 
+-        {/* Bottom bar */}
+-        <div className="mt-20 pt-8 border-t border-border/20 text-center">
+-          <p className="text-xs text-muted-foreground tracking-wide">
+-            © 2026 Afolayan. All rights reserved.
+-          </p>
+-        </div>
+       </div>
++      <Footer7
++        logo={{ url: "/", alt: "Afolayan O. Jason", title: "Afolayan O. Jason", subtitle: "Motion Designer" }}
++        description="Video, motion and social content for brands, from script to launch."
++        sections={[
++          {
++            title: "Explore",
++            links: [
++              { name: "Home", href: "/" },
++              { name: "Selected work", href: "/#work" },
++              { name: "About", href: "/about" },
++              { name: "Blog", href: "/blog" },
++            ],
++          },
++          {
++            title: "Services",
++            links: [
++              { name: "Launch & promo videos", href: "/quote" },
++              { name: "Short-form & ads", href: "/quote" },
++              { name: "Stories & long-form", href: "/quote" },
++              { name: "Writing & marketing content", href: "/quote" },
++            ],
++          },
++          {
++            title: "Contact",
++            links: [
++              { name: "Start a project", href: "/quote" },
++              { name: "Email", href: "mailto:olasubomiafolayan@gmail.com" },
++              { name: "LinkedIn", href: "https://www.linkedin.com/in/olasubomi-afolayan001/" },
++            ],
++          },
++        ]}
++        socialLinks={[
++          { icon: <Mail className="h-4 w-4" />, href: "mailto:olasubomiafolayan@gmail.com", label: "Email" },
++          { icon: <Linkedin className="h-4 w-4" />, href: "https://www.linkedin.com/in/olasubomi-afolayan001/", label: "LinkedIn" },
++        ]}
++        copyright="© 2026 Afolayan O. Jason. Some work shown belongs to our clients and their partners."
++        legalLinks={[
++          { name: "Terms of Service", href: "/terms" },
++          { name: "Privacy Policy", href: "/privacy" },
++        ]}
++      />
+     </footer>
+   );
+ }

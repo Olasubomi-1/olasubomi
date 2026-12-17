@@ -1,9 +1,13 @@
 import { motion } from "framer-motion";
 import { Mail, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { Footer7 } from "@/components/ui/footer-7";
+import { useDict, useLocalePath } from "@/i18n";
 
 export default function CTAFooter() {
+  const { cta, footer, services, about } = useDict();
+  const lp = useLocalePath();
   return (
     <footer id="contact" className="py-24 md:py-32 relative overflow-hidden">
       <div className="absolute bottom-0 right-[-10%] w-[500px] h-[500px] bg-primary/[0.04] rounded-full blur-[120px] pointer-events-none" />
@@ -18,10 +22,10 @@ export default function CTAFooter() {
             className="space-y-4"
           >
             <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
-              Ready to Make Something Great?
+              {cta.title}
             </h2>
             <p className="text-muted-foreground text-base md:text-lg">
-              Let's build something your audience won't forget.
+              {cta.sub}
             </p>
           </motion.div>
 
@@ -36,7 +40,7 @@ export default function CTAFooter() {
               className="rounded-full px-12 py-7 text-base font-semibold tracking-wide shadow-lg hover:shadow-glow hover-lift"
               asChild
             >
-              <a href="/quote" className="animate-[pulse_3s_ease-in-out_infinite]">Work With Us</a>
+              <Link to={lp("/quote")} className="animate-[pulse_3s_ease-in-out_infinite]">{cta.button}</Link>
             </Button>
           </motion.div>
 
@@ -68,44 +72,36 @@ export default function CTAFooter() {
 
       </div>
       <Footer7
-        logo={{ url: "/", alt: "Afolayan O. Jason", title: "Afolayan O. Jason", subtitle: "Motion Designer" }}
-        description="Video, motion and social content for brands, from script to launch."
+        logo={{ url: lp("/"), alt: "Afolayan O. Jason", title: "Afolayan O. Jason", subtitle: about.role }}
+        description={footer.tagline}
         sections={[
           {
-            title: "Explore",
+            title: footer.explore,
             links: [
-              { name: "Home", href: "/" },
-              { name: "Selected work", href: "/#work" },
-              { name: "About", href: "/about" },
-              { name: "Blog", href: "/blog" },
+              { name: footer.home, href: lp("/") },
+              { name: footer.work, href: `${lp("/")}#work` },
+              { name: footer.about, href: lp("/about") },
+              { name: footer.blog, href: lp("/blog") },
             ],
           },
+          { title: footer.services, links: services.items.map((it) => ({ name: it.name, href: lp("/quote") })) },
           {
-            title: "Services",
+            title: footer.contact,
             links: [
-              { name: "Launch & promo videos", href: "/quote" },
-              { name: "Short-form & ads", href: "/quote" },
-              { name: "Stories & long-form", href: "/quote" },
-              { name: "Writing & marketing content", href: "/quote" },
-            ],
-          },
-          {
-            title: "Contact",
-            links: [
-              { name: "Start a project", href: "/quote" },
-              { name: "Email", href: "mailto:olasubomiafolayan@gmail.com" },
+              { name: footer.startProject, href: lp("/quote") },
+              { name: footer.email, href: "mailto:olasubomiafolayan@gmail.com" },
               { name: "LinkedIn", href: "https://www.linkedin.com/in/olasubomi-afolayan001/" },
             ],
           },
         ]}
         socialLinks={[
-          { icon: <Mail className="h-4 w-4" />, href: "mailto:olasubomiafolayan@gmail.com", label: "Email" },
+          { icon: <Mail className="h-4 w-4" />, href: "mailto:olasubomiafolayan@gmail.com", label: footer.email },
           { icon: <Linkedin className="h-4 w-4" />, href: "https://www.linkedin.com/in/olasubomi-afolayan001/", label: "LinkedIn" },
         ]}
-        copyright="© 2026 Afolayan O. Jason. Some work shown belongs to our clients and their partners."
+        copyright={cta.copyright}
         legalLinks={[
-          { name: "Terms of Service", href: "/terms" },
-          { name: "Privacy Policy", href: "/privacy" },
+          { name: footer.terms, href: lp("/terms") },
+          { name: footer.privacy, href: lp("/privacy") },
         ]}
       />
     </footer>

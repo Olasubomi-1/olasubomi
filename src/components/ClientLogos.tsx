@@ -1,3 +1,4 @@
+import { useDict } from "@/i18n";
 import caterino from "@/assets/logos/caterino.png";
 import comparaya from "@/assets/logos/comparaya.png";
 import connect from "@/assets/logos/connect.png";
@@ -43,12 +44,13 @@ function Row({ hidden }: { hidden?: boolean }) {
 }
 
 export default function ClientLogos() {
+  const { clients } = useDict();
   return (
     <section aria-labelledby="clients-title" className="py-16 md:py-24">
       <h2 id="clients-title" className="px-6 text-center text-sm font-medium text-muted-foreground">
-        Brands we have made content for
+        {clients.title}
       </h2>
-      <div className="group relative mt-10 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] md:mt-14">
+      <div dir="ltr" className="group relative mt-10 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] md:mt-14">
         <div className="flex w-max animate-[logo-marquee_40s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center">
           <Row />
           <div className="motion-reduce:hidden">
