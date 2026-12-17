@@ -66,15 +66,61 @@ export default function CTAFooter() {
           </motion.div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-20 pt-8 border-t border-border/20 flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-between">
-          <p className="text-xs text-muted-foreground tracking-wide">
+        {/* Footer bar: same pill design as the top navigation */}
+        <div className="mt-24 border-t border-border/40 pt-10">
+          <div className="flex flex-col items-center gap-8 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-6">
+            <Link to="/" className="text-center transition-opacity duration-300 hover:opacity-80 md:text-start">
+              <span className="block text-lg font-medium leading-tight tracking-[-0.02em] text-foreground">Afolayan O. Jason</span>
+              <span className="block text-xs leading-tight text-muted-foreground">Motion Designer</span>
+            </Link>
+
+            <nav
+              aria-label="Footer"
+              className="flex max-w-full flex-wrap items-center justify-center gap-1 rounded-[28px] border border-foreground/15 bg-card/70 p-1.5 shadow-[0_10px_40px_-10px_hsl(var(--foreground)/0.35)] ring-1 ring-inset ring-background/40 backdrop-blur-xl md:flex-nowrap md:rounded-full"
+            >
+              {[
+                { label: "Home", to: "/" },
+                { label: "Projects", to: "/#work" },
+                { label: "Blog", to: "/blog" },
+                { label: "Terms", to: "/terms" },
+                { label: "Privacy", to: "/privacy" },
+              ].map((l) => (
+                <Link
+                  key={l.label}
+                  to={l.to}
+                  className="rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors duration-300 hover:bg-foreground/[0.07] hover:text-foreground md:px-5"
+                >
+                  {l.label}
+                </Link>
+              ))}
+              <Button variant="ink" size="sm" className="ms-1 h-9 px-5 text-sm font-medium" asChild>
+                <Link to="/quote">Work With Us</Link>
+              </Button>
+            </nav>
+
+            <div className="flex items-center gap-2 md:justify-end">
+              <a
+                href="mailto:olasubomiafolayan@gmail.com"
+                aria-label="Email"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-card/70 text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <Mail className="h-4 w-4" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/olasubomi-afolayan001/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-card/70 text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <Linkedin className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+
+          <p className="mt-10 text-center text-xs tracking-wide text-muted-foreground">
             © 2026 Afolayan O. Jason. Some work shown belongs to our clients and their partners.
           </p>
-          <nav aria-label="Legal" className="flex gap-5 text-xs text-muted-foreground">
-            <Link to="/terms" className="hover:text-foreground transition-colors">Terms of Service</Link>
-            <Link to="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</Link>
-          </nav>
         </div>
       </div>
     </footer>
