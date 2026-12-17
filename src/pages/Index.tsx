@@ -4,6 +4,7 @@ import IdeaSection from "@/components/IdeaSection";
 import LayerOfProof from "@/components/LayerOfProof";
 import ServicesSection from "@/components/ServicesSection";
 import SocialProofWall from "@/components/SocialProofWall";
+import ClientLogos from "@/components/ClientLogos";
 import Blog from "@/components/Blog";
 import CTAFooter from "@/components/CTAFooter";
 
@@ -16,6 +17,7 @@ const Index = () => {
       <LayerOfProof />
       <ServicesSection />
       <SocialProofWall />
+      <ClientLogos />
       <Blog />
       <CTAFooter />
     </div>
