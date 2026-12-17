@@ -6,6 +6,8 @@ import monac from "@/assets/logos/monac.png";
 import muhiku from "@/assets/logos/muhiku.png";
 import sunbru from "@/assets/logos/sunbru.png";
 import whatsgaming from "@/assets/logos/whatsgaming.png";
+import ksa from "@/assets/logos/ksa.png";
+import rimsa from "@/assets/logos/rimsa.png";
 
 // Heights are tuned per logo so wide wordmarks and stacked marks look the same visual size.
 const LOGOS = [
@@ -17,6 +19,8 @@ const LOGOS = [
   { name: "WhatsGaming", src: whatsgaming, h: "h-9 md:h-10" },
   { name: "Fondays", src: fondays, h: "h-12 md:h-14" },
   { name: "Muhiku", src: muhiku, h: "h-6 md:h-7" },
+  { name: "Knowledge Space Academy", src: ksa, h: "h-9 md:h-10" },
+  { name: "RIMSA", src: rimsa, h: "h-10 md:h-12" },
 ];
 
 /** Logos are white cut-outs: shown white in dark mode, turned black in light mode, all in one muted tone. */
