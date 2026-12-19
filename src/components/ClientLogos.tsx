@@ -3,7 +3,7 @@ import caterino from "@/assets/logos/caterino.png";
 import comparaya from "@/assets/logos/comparaya.png";
 import connect from "@/assets/logos/connect.png";
 import fondays from "@/assets/logos/fondays.png";
-import monac from "@/assets/logos/monac.png";
+import tados from "@/assets/logos/tados.png";
 import muhiku from "@/assets/logos/muhiku.png";
 import sunbru from "@/assets/logos/sunbru.png";
 import whatsgaming from "@/assets/logos/whatsgaming.png";
@@ -15,7 +15,7 @@ const LOGOS = [
   { name: "Caterino", src: caterino, h: "h-7 md:h-8" },
   { name: "SunBru", src: sunbru, h: "h-9 md:h-11" },
   { name: "Comparaya", src: comparaya, h: "h-12 md:h-14" },
-  { name: "Monac", src: monac, h: "h-6 md:h-7" },
+  { name: "Tados", src: tados, h: "h-12 md:h-14" },
   { name: "Connect", src: connect, h: "h-8 md:h-9" },
   { name: "WhatsGaming", src: whatsgaming, h: "h-9 md:h-10" },
   { name: "Fondays", src: fondays, h: "h-12 md:h-14" },

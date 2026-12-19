@@ -40,6 +40,9 @@ import connectPoster from "@/assets/videos/connect.webp";
 import fondaysCard from "@/assets/videos/fondays-720.mp4";
 import fondaysFull from "@/assets/videos/fondays-1080.mp4";
 import fondaysPoster from "@/assets/videos/fondays.webp";
+import tadosCard from "@/assets/videos/tados-720.mp4";
+import tadosFull from "@/assets/videos/tados-1080.mp4";
+import tadosPoster from "@/assets/videos/tados.webp";
 import auditEp01Card from "@/assets/videos/audit-ep01-720.mp4";
 import auditEp01Full from "@/assets/videos/audit-ep01-full.mp4";
 import auditEp01Poster from "@/assets/videos/audit-ep01.webp";
@@ -70,6 +73,7 @@ const categories: Category[] = [
     assets: [
       { id: 25, video: caterinoEnCard, full: caterinoEnFull, poster: caterinoEnPoster, title: "Caterino Ad (English)" },
       { id: 26, video: caterinoDeCard, full: caterinoDeFull, poster: caterinoDePoster, title: "Caterino Ad (German)" },
+      { id: 31, video: tadosCard, full: tadosFull, poster: tadosPoster, title: "Tados Smart Locks" },
       { id: 28, video: compayaCard, full: compayaFull, poster: compayaPoster, title: "Compaya Promo" },
       { id: 29, video: connectCard, full: connectFull, poster: connectPoster, title: "Connect Promo" },
       { id: 30, video: fondaysCard, full: fondaysFull, poster: fondaysPoster, title: "FonDays Promo" },
