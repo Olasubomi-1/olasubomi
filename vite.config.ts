@@ -133,7 +133,7 @@ function languageShells(): Plugin {
           .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(m.description)}$2`)
           .replace(/content="https:\/\/lovable\.dev\/opengraph-image-[^"]*"/g, `content="${SITE_URL}/og-image.png"`)
           .replace("</head>", `    ${links}\n  </head>`)
-          .replace('<div id="root"></div>', `<div id="root">${readable(lang, page)}</div>`);
+          .replace('<div id="root"></div>', `<div id="root"><div class="prerender">${readable(lang, page)}</div></div>`);
       };
 
       for (const lang of LANGS) {

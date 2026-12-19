@@ -29,6 +29,9 @@
         document.documentElement.classList.add(theme);
       })();
     </script>
+      <!-- The page's text is in the HTML for search engines and AI tools; keep it invisible until the app draws the real page, so visitors never see a flash of plain text. -->
+    <style>html,body{background:#F7F7F9}@media (prefers-color-scheme:dark){html,body{background:#0B0F19}}#root>.prerender{opacity:0}</style>
+    <noscript><style>#root>.prerender{opacity:1}</style></noscript>
   </head>
 
   <body>
