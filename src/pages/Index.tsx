@@ -6,6 +6,7 @@ import ServicesSection from "@/components/ServicesSection";
 import SocialProofWall from "@/components/SocialProofWall";
 import ClientLogos from "@/components/ClientLogos";
 import Blog from "@/components/Blog";
+import { BLOG_ENABLED } from "@/i18n/config";
 import CTAFooter from "@/components/CTAFooter";
 
 const Index = () => {
@@ -18,7 +19,7 @@ const Index = () => {
       <ServicesSection />
       <SocialProofWall />
       <ClientLogos />
-      <Blog />
+      {BLOG_ENABLED && <Blog />}
       <CTAFooter />
     </div>
   );

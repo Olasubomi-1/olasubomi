@@ -1,4 +1,4 @@
-@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/bricolage-grotesque/index.css';
 @import '@fontsource-variable/heebo/index.css';
 
 @tailwind base;
@@ -144,7 +144,7 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter Variable', 'Heebo Variable', system-ui, sans-serif;
+    font-family: 'Bricolage Grotesque Variable', 'Heebo Variable', system-ui, sans-serif;
     font-feature-settings: "kern" 1, "liga" 1;
   }
 
@@ -213,7 +213,7 @@
 @media (max-width: 700px) {
   .hero-veil {
     background:
-      radial-gradient(ellipse 90% 40% at 50% 52%, hsl(var(--background) / 0.78) 0%, hsl(var(--background) / 0.55) 65%, hsl(var(--background) / 0) 100%),
+      radial-gradient(ellipse 95% 44% at 50% 50%, hsl(var(--background) / 0.94) 0%, hsl(var(--background) / 0.82) 62%, hsl(var(--background) / 0) 100%),
       linear-gradient(180deg, hsl(var(--background) / 0.9) 0%, hsl(var(--background) / 0) 18%, hsl(var(--background) / 0) 82%, hsl(var(--background) / 0.7) 100%);
   }
   .ribbon-float {
@@ -238,10 +238,12 @@
 
 /* Quiet entrance for the hero copy: the one orchestrated moment on load. */
 @keyframes riseIn {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
+  0% { opacity: 0; transform: translateY(-18px); }
+  55% { opacity: 1; }
+  72% { transform: translateY(2px); }
+  100% { opacity: 1; transform: none; }
 }
-.rise-in { animation: riseIn 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.rise-in { animation: riseIn var(--dur-land) var(--ease-land) both; }
 @media (prefers-reduced-motion: reduce) {
   .rise-in { animation: none; }
 }
@@ -251,3 +253,42 @@
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
+/* Logo mark entrance: client step lands, Walk3r step lands ahead, trail snaps in */
+@keyframes lm-drop { 0% { transform: translateY(-46px); opacity: 0; } 45% { opacity: 1; } 72% { transform: translateY(4px) scaleY(0.94); } 100% { transform: none; opacity: 1; } }
+@keyframes lm-trail { from { opacity: 0; } to { opacity: 1; } }
+.logo-mark-animate .lm-step { animation: lm-drop var(--dur-land) var(--ease-land) both; transform-box: fill-box; transform-origin: 50% 100%; }
+.logo-mark-animate .lm-step-1 { animation-delay: 0.2s; }
+.logo-mark-animate .lm-step-2 { animation-delay: 0.55s; }
+.logo-mark-animate .lm-ghost { animation: lm-trail 0.25s ease-out both; }
+.logo-mark-animate .lm-ghost-1 { animation-delay: 0.95s; }
+.logo-mark-animate .lm-ghost-2 { animation-delay: 1.07s; }
+.logo-mark-animate .lm-ghost-3 { animation-delay: 1.19s; }
+@media (prefers-reduced-motion: reduce) {
+  .logo-mark-animate .lm-step, .logo-mark-animate .lm-ghost { animation: none; }
+}
+
+/* ── Motion tokens: three speeds, one curve ── */
+:root {
+  --dur-quick: 150ms;
+  --dur-base: 300ms;
+  --dur-land: 450ms;
+  --ease-land: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Onion-skin trail: the logo's three motion frames, used as a hover signature on work cards */
+.step-trail {
+  transition: transform var(--dur-base) var(--ease-land), box-shadow var(--dur-base) var(--ease-land);
+  box-shadow: 0 0 0 0 rgb(37 99 235 / 0), 0 0 0 0 rgb(37 99 235 / 0), 0 0 0 0 rgb(37 99 235 / 0);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover > .step-trail,
+  .group:focus-within > .step-trail {
+    transform: translate(6px, -4px);
+    box-shadow: -7px 4px 0 0 rgb(37 99 235 / 0.38), -14px 8px 0 0 rgb(37 99 235 / 0.2), -21px 12px 0 0 rgb(37 99 235 / 0.1);
+  }
+}
+
+/* Balanced headings, no single-word last lines in body copy */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }

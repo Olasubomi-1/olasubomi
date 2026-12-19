@@ -25,11 +25,11 @@ const en: Dict = {
       description: "Video, motion and content: how we think, what we make and what we learn.",
     },
   },
-  nav: { home: "Home", projects: "Projects", blog: "Blog", contact: "Contact", workWithUs: "Work With Us", language: "Language", menu: "Menu" },
+  nav: { home: "Home", projects: "Projects", blog: "Blog", contact: "Contact", workWithUs: "Work with us", language: "Language", menu: "Menu" },
   hero: {
     title: "From script to launch, we make content that gets seen.",
     sub: "Video, motion and social content for brands.",
-    primary: "Work With Us",
+    primary: "Work with us",
     secondary: "See the work",
   },
   idea: {
@@ -49,17 +49,17 @@ const en: Dict = {
     ],
   },
   work: {
-    title: "Selected Work",
+    title: "Projects",
     sub: "Every category. Every format. Every result.",
-    tabs: ["Motion Visuals", "Long Form Videos", "Short Form Content", "3D Product Renders"],
+    tabs: ["Motion visuals", "Long-form videos", "Short-form content", "3D product renders"],
     tabsLabel: "Portfolio categories",
   },
   services: {
-    title: "What We Do",
+    title: "What we do",
     sub: "Video is what we do best, and we write the words around it. Pick what fits your project and get a custom quote in 24 hours.",
-    tagMost: "Most Requested",
+    tagMost: "Most requested",
     tagAlso: "Also offered",
-    cta: "Get a Quote",
+    cta: "Work with us",
     items: [
       {
         name: "Launch & Promo Videos",
@@ -83,22 +83,22 @@ const en: Dict = {
     ],
   },
   proof: {
-    title: "Trusted By Brands Across Industries",
+    title: "Trusted by brands across industries",
     caption: "Client reviews, shown in the original English.",
     platforms: { crypto: "Crypto Brand", agency: "Agency", fiverr: "Fiverr", amazon: "Amazon Seller" },
   },
   blog: {
     title: "Blog",
-    readMore: "Read More",
-    viewAll: "View All Posts",
+    readMore: "Read more",
+    viewAll: "View all posts",
     pageSub: "Video, motion and content: how we think, what we make and what we learn.",
     back: "Back to Blog",
     englishNote: "",
   },
   cta: {
-    title: "Ready to Make Something Great?",
+    title: "Ready to make something great?",
     sub: "Let's build something your audience won't forget.",
-    button: "Work With Us",
+    button: "Work with us",
     copyright: "© 2026 Afolayan O. Jason. Some work shown belongs to our clients and their partners.",
   },  footer: {
     tagline: "Video, motion and social content for brands, from script to launch.",
@@ -106,7 +106,7 @@ const en: Dict = {
     services: "Services",
     contact: "Contact",
     home: "Home",
-    work: "Selected work",
+    work: "Projects",
     about: "About",
     blog: "Blog",
     startProject: "Start a project",

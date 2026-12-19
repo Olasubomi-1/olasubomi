@@ -1,3 +1,5 @@
+import { BLOG_ENABLED } from "@/i18n/config";
+import LogoMark from "@/components/LogoMark";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -46,7 +48,7 @@ const Navigation = () => {
   const navLinks = [
     { name: dict.nav.home, type: "link" as const, to: "/" },
     { name: dict.nav.projects, type: "scroll" as const, id: "work" },
-    { name: dict.nav.blog, type: "link" as const, to: "/blog" },
+    ...(BLOG_ENABLED ? [{ name: dict.nav.blog, type: "link" as const, to: "/blog" }] : []),
     { name: dict.nav.contact, type: "scroll" as const, id: "contact" },
   ];
 
@@ -65,13 +67,16 @@ const Navigation = () => {
         <div className="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
           <Link
             to={lp("/")}
-            className="text-start hover:opacity-80 transition-opacity duration-300"
+            className="flex items-center gap-2 md:gap-3 text-start hover:opacity-80 transition-opacity duration-300"
           >
-            <span className="block text-lg font-medium tracking-[-0.02em] text-foreground leading-tight">
+            <LogoMark className="h-7 md:h-9 w-auto shrink-0 text-foreground" title="Afolayan O. Jason logo" />
+            <span>
+            <span className="block whitespace-nowrap text-base md:text-lg font-medium tracking-[-0.02em] text-foreground leading-tight">
               Afolayan O. Jason
             </span>
             <span className="block text-xs font-normal text-muted-foreground leading-tight">
               {dict.about.role}
+            </span>
             </span>
           </Link>
 

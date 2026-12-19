@@ -51,7 +51,7 @@ export default function ClientLogos() {
         {clients.title}
       </h2>
       <div dir="ltr" className="group relative mt-10 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] md:mt-14">
-        <div className="flex w-max animate-[logo-marquee_40s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center">
+        <div className="flex w-max animate-[logo-marquee_75s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center">
           <Row />
           <div className="motion-reduce:hidden">
             <Row hidden />

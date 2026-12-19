@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import fs from "fs";
 import { componentTagger } from "lovable-tagger";
-import { LANGS, LANG_INFO, PAGES, PAGE_PATH, DEFAULT_LANG, SITE_URL, langPrefix, pageUrl, type Lang, type Page } from "./src/i18n/config";
+import { LANGS, LANG_INFO, PAGES, PUBLIC_PAGES, BLOG_ENABLED, PAGE_PATH, DEFAULT_LANG, SITE_URL, langPrefix, pageUrl, type Lang, type Page } from "./src/i18n/config";
 import en from "./src/i18n/locales/en";
 import de from "./src/i18n/locales/de";
 import fr from "./src/i18n/locales/fr";
@@ -43,7 +43,7 @@ function languageShells(): Plugin {
       const readable = (lang: Lang, page: Page) => {
         const d = DICTS[lang] as any;
         const u = (p: Page) => pageUrl(lang, p);
-        const nav = `<nav><a href="${u("home")}">${esc(d.nav.home)}</a> <a href="${u("about")}">${esc(d.footer.about)}</a> <a href="${u("blog")}">${esc(d.nav.blog)}</a> <a href="${u("quote")}">${esc(d.nav.workWithUs)}</a></nav>`;
+        const nav = `<nav><a href="${u("home")}">${esc(d.nav.home)}</a> <a href="${u("about")}">${esc(d.footer.about)}</a>${BLOG_ENABLED ? ` <a href="${u("blog")}">${esc(d.nav.blog)}</a>` : ""} <a href="${u("quote")}">${esc(d.nav.workWithUs)}</a></nav>`;
         const contact = `<footer><p>${esc(d.footer.tagline)}</p><p><a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="${LINKEDIN}">LinkedIn</a></p><p>${esc(d.cta.copyright)}</p></footer>`;
         let main = "";
         if (page === "home") {
@@ -137,7 +137,7 @@ function languageShells(): Plugin {
       };
 
       for (const lang of LANGS) {
-        for (const page of PAGES) {
+        for (const page of PUBLIC_PAGES) {
           const out =
             page === "home"
               ? lang === DEFAULT_LANG
@@ -149,7 +149,7 @@ function languageShells(): Plugin {
         }
       }
 
-      const urls = PAGES.flatMap((page) =>
+      const urls = PUBLIC_PAGES.flatMap((page) =>
         LANGS.map((lang) => {
           const alts = [
             ...LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${pageUrl(l, page)}" />`),
@@ -175,14 +175,14 @@ function languageShells(): Plugin {
           "## Services",
           ...en.services.items.map((it: any) => `- ${it.name}: ${it.statement}`),
           "",
-          "## Selected work",
+          "## Projects",
           ...WORK_TITLES.map((t) => `- ${t}`),
           "",
           "## Pages",
           `- [Home](${pageUrl("en", "home")}): work, services and testimonials`,
           `- [About](${pageUrl("en", "about")})`,
           `- [Get a quote](${pageUrl("en", "quote")}): four-step project form, reply within 24 hours`,
-          `- [Blog](${pageUrl("en", "blog")})`,
+          ...(BLOG_ENABLED ? [`- [Blog](${pageUrl("en", "blog")})`] : []),
           `- [Terms of Service](${SITE_URL}/terms) and [Privacy Policy](${SITE_URL}/privacy)`,
           "",
           "The site is also available in German (/de), French (/fr) and Hebrew (/he).",

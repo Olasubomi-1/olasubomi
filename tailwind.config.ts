@@ -49,7 +49,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter Variable', 'Heebo Variable', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Bricolage Grotesque Variable', 'Heebo Variable', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
