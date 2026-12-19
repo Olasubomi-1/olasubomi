@@ -15,6 +15,9 @@ export const LANG_INFO: Record<Lang, { native: string; short: string; dir: "ltr"
 };
 
 export const PAGES = ["home", "about", "quote", "blog"] as const;
+/** Blog stays hidden until real posts are written (current posts are placeholders). */
+export const BLOG_ENABLED = false;
+export const PUBLIC_PAGES = PAGES.filter((p) => BLOG_ENABLED || p !== "blog");
 export type Page = (typeof PAGES)[number];
 export const PAGE_PATH: Record<Page, string> = { home: "", about: "/about", quote: "/quote", blog: "/blog" };
 

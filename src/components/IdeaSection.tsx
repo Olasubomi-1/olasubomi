@@ -100,9 +100,7 @@ export default function IdeaSection() {
       id="idea"
       className="border-t border-border/40 bg-background px-6 py-20 text-center md:py-28"
     >
-      <p className="font-mono text-xs uppercase tracking-[0.22em] text-primary/80"><span dir="ltr">[01]</span> {idea.label}</p>
-
-      <div className="relative mx-auto mt-6 max-w-[980px]">
+      <div className="relative mx-auto max-w-[980px]">
         {/* Invisible full copy reserves the space so nothing jumps while typing. */}
         <p
           aria-hidden="true"
@@ -110,22 +108,22 @@ export default function IdeaSection() {
         >
           {FULL}
         </p>
-        <p
+        <h2
           className="absolute inset-0 text-balance text-[34px] font-bold leading-[1.1] tracking-[-0.03em] text-foreground md:text-[60px]"
           aria-label={FULL}
         >
           <span aria-hidden="true">
-            <span className="bg-gradient-to-r from-primary to-sky-400 bg-clip-text pb-[0.1em] text-transparent">{first}</span>
+            <span className="text-foreground">{first}</span>
             <span className="text-muted-foreground">{second}</span>
             {typing && (
               <span className="ms-1 inline-block h-[0.8em] w-[3px] translate-y-[0.08em] animate-pulse bg-primary align-baseline" />
             )}
           </span>
-        </p>
+        </h2>
       </div>
 
       <div
-        className={`mx-auto transition-all duration-1000 ease-out ${
+        className={`mx-auto transition-[opacity,transform] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           done ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
         }`}
       >

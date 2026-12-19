@@ -169,7 +169,7 @@ export default function HeroRibbon() {
           {dict.hero.title}
         </h1>
         <p
-          className="rise-in mt-6 max-w-[520px] text-base leading-relaxed text-foreground/75 md:mt-8 md:text-lg md:text-muted-foreground"
+          className="rise-in mt-6 max-w-[520px] text-base leading-relaxed text-foreground/80 md:mt-8 md:text-lg"
           style={{ animationDelay: "0.15s" }}
         >
           {dict.hero.sub}

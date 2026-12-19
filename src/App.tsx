@@ -12,7 +12,7 @@ import BlogPage from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import QuotePage from "./pages/Quote";
 import { LangLayout } from "@/i18n";
-import { LANGS, DEFAULT_LANG } from "@/i18n/config";
+import { LANGS, DEFAULT_LANG, BLOG_ENABLED } from "@/i18n/config";
 
 const LegacyInsightRedirect = () => {
   const { slug } = useParams();
@@ -23,8 +23,8 @@ const LegacyInsightRedirect = () => {
 const pageRoutes = () => [
   <Route key="home" index element={<Index />} />,
   <Route key="about" path="about" element={<AboutPage />} />,
-  <Route key="blog" path="blog" element={<BlogPage />} />,
-  <Route key="post" path="blog/:slug" element={<BlogPost />} />,
+  <Route key="blog" path="blog" element={BLOG_ENABLED ? <BlogPage /> : <Navigate to="/" replace />} />,
+  <Route key="post" path="blog/:slug" element={BLOG_ENABLED ? <BlogPost /> : <Navigate to="/" replace />} />,
   <Route key="quote" path="quote" element={<QuotePage />} />,
   <Route key="terms" path="terms" element={<TermsPage />} />,
   <Route key="privacy" path="privacy" element={<PrivacyPage />} />,

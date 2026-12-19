@@ -1,3 +1,4 @@
+import { useState } from "react";
 // Walk3r mark: two steps leaning forward (client in currentColor, Walk3r in blue)
 // with three onion-skin frames behind. Plays a short entrance once on load.
 type Props = { className?: string; animate?: boolean; title?: string };
@@ -28,8 +29,12 @@ function Step({ x, y, fill, opacity = 1, className }: { x: number; y: number; fi
 }
 
 export default function LogoMark({ className = "h-8 w-auto", animate = true, title = "Logo" }: Props) {
+  // Replays the walk each time the pointer arrives, so the logo moves instead of just sitting there.
+  const [run, setRun] = useState(0);
   return (
-    <svg viewBox="-16 14 130 110" className={`${className} ${animate ? "logo-mark-animate" : ""}`} role="img" aria-label={title}>
+    <svg
+      key={run}
+      onMouseEnter={() => animate && setRun((n) => n + 1)} viewBox="-16 14 130 110" className={`${className} ${animate ? "logo-mark-animate" : ""}`} role="img" aria-label={title}>
       <g className="lm-ghosts">
         {GHOSTS.map(({ k, a }) => (
           <g key={k} className={`lm-ghost lm-ghost-${k}`}>

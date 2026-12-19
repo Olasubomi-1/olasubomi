@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { BLOG_ENABLED } from "@/i18n/config";
+import Land from "@/components/Land";
 import { Mail, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -9,40 +10,29 @@ export default function CTAFooter() {
   const { cta, footer, services, about } = useDict();
   const lp = useLocalePath();
   return (
-    <footer id="contact" className="py-24 md:py-32 relative overflow-hidden">
+    <footer id="contact" className="py-16 md:py-24 relative overflow-hidden">
       <div className="absolute bottom-0 right-[-10%] w-[500px] h-[500px] bg-primary/[0.04] rounded-full blur-[120px] pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-3xl mx-auto text-center space-y-10">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, type: "spring", damping: 20 }}
-            viewport={{ once: true }}
-            className="space-y-4"
-          >
+          <Land className="space-y-4">
             <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
               {cta.title}
             </h2>
             <p className="text-muted-foreground text-base md:text-lg">
               {cta.sub}
             </p>
-          </motion.div>
+          </Land>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
+          <Land delay={0.12}>
             <Button
               size="lg"
-              className="rounded-full px-12 py-7 text-base font-semibold tracking-wide shadow-lg hover:shadow-glow hover-lift"
+              className="rounded-full px-12 py-7 text-base font-semibold tracking-wide shadow-lg hover:shadow-glow"
               asChild
             >
-              <Link to={lp("/quote")} className="animate-[pulse_3s_ease-in-out_infinite]">{cta.button}</Link>
+              <Link to={lp("/quote")}>{cta.button}</Link>
             </Button>
-          </motion.div>
+          </Land>
 
         </div>
 
@@ -57,7 +47,7 @@ export default function CTAFooter() {
               { name: footer.home, href: lp("/") },
               { name: footer.work, href: `${lp("/")}#work` },
               { name: footer.about, href: lp("/about") },
-              { name: footer.blog, href: lp("/blog") },
+              ...(BLOG_ENABLED ? [{ name: footer.blog, href: lp("/blog") }] : []),
             ],
           },
           { title: footer.services, links: services.items.map((it) => ({ name: it.name, href: lp("/quote") })) },

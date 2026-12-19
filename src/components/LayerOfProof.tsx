@@ -1,3 +1,4 @@
+import Land from "@/components/Land";
 import { useState, useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
@@ -119,7 +120,7 @@ function CategorySlider({ category, index }: { category: Category; index: number
   const prefersReducedMotion = useReducedMotion();
   const { lang } = useLang();
   const autoplay = useMemo(
-    () => prefersReducedMotion ? [] : [Autoplay({ delay: 4000 + index * 1000, stopOnInteraction: true })],
+    () => prefersReducedMotion ? [] : [Autoplay({ delay: 4000 + index * 1000, stopOnInteraction: true, stopOnMouseEnter: true })],
     [index, prefersReducedMotion]
   );
   const [emblaRef] = useEmblaCarousel(
@@ -141,16 +142,15 @@ function CategorySlider({ category, index }: { category: Category; index: number
 
   return (
     <>
+      <Land>
       <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex gap-6">
+        <div className="flex">
           {category.assets.map((asset, i) => (
-            <motion.div
+            <div
               key={asset.id}
-              className="flex-[0_0_80%] sm:flex-[0_0_55%] md:flex-[0_0_42%] lg:flex-[0_0_32%] min-w-0"
-              whileHover={prefersReducedMotion ? undefined : { scale: 1.02 }}
-              transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+              className="group flex-[0_0_80%] sm:flex-[0_0_55%] md:flex-[0_0_42%] lg:flex-[0_0_32%] min-w-0 ps-6"
             >
-              <div className="group relative overflow-hidden rounded-2xl border border-border/30 hover-lift" role="group" aria-label={asset.title}>
+              <div className="step-trail relative overflow-hidden rounded-2xl border border-border/30" role="group" aria-label={asset.title}>
                 <div className="aspect-[4/5] overflow-hidden bg-card">
                   {asset.iframe ? (
                     <iframe
@@ -182,10 +182,6 @@ function CategorySlider({ category, index }: { category: Category; index: number
                     {unmutedVideos[asset.id] ? <Volume2 /> : <VolumeX />}
                   </Button>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out pointer-events-none">
-                  <p className="text-foreground font-medium text-sm">{asset.title}</p>
-                </div>
                 <button
                   type="button"
                   aria-label={`Open ${asset.title}`}
@@ -193,10 +189,12 @@ function CategorySlider({ category, index }: { category: Category; index: number
                   className="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
                 />
               </div>
-            </motion.div>
+              <p className="mt-3 text-sm font-medium text-foreground">{asset.title}</p>
+            </div>
           ))}
         </div>
       </div>
+      </Land>
 
       <Dialog open={!!expandedMedia} onOpenChange={() => setExpandedMedia(null)}>
         <DialogContent className="max-w-5xl w-[95vw] h-[90vh] p-0 bg-background/95 backdrop-blur-xl border-border/30">
@@ -241,7 +239,7 @@ function ImageGallery({ category }: { category: Category }) {
 
   return (
     <>
-      <div className="flex gap-6 overflow-x-auto pb-4 scrollbar-hide">
+      <div className="flex overflow-x-auto pb-4 pt-2 scrollbar-hide">
         {category.assets.map((asset) => (
           <motion.div
             key={asset.id}
@@ -254,24 +252,22 @@ function ImageGallery({ category }: { category: Category }) {
                 handleClick(asset);
               }
             }}
-            className="flex-shrink-0 w-[280px] md:w-[320px] group cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-            whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
-            transition={{ duration: 0.3 }}
+            className="flex-shrink-0 w-[280px] md:w-[320px] ps-6 first:ps-0 group cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             onClick={() => handleClick(asset)}
           >
-            <div className="relative overflow-hidden rounded-2xl border border-border/30">
+            <div className="step-trail relative overflow-hidden rounded-2xl border border-border/30">
               <div className="aspect-square overflow-hidden bg-card">
                 {asset.video ? (
                   <FastVideo
                     src={asset.video}
                     poster={asset.poster}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="w-full h-full object-cover"
                   />
                 ) : (
                   <img
                     src={asset.image}
                     alt={asset.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="w-full h-full object-cover"
                   />
                 )}
               </div>
@@ -279,7 +275,7 @@ function ImageGallery({ category }: { category: Category }) {
                 <Search className="w-6 h-6 text-foreground" />
               </div>
             </div>
-            <p className="text-sm text-muted-foreground mt-3 text-center">{asset.title}</p>
+            <p className="mt-3 text-sm font-medium text-foreground">{asset.title}</p>
           </motion.div>
         ))}
       </div>
@@ -314,23 +310,17 @@ export default function LayerOfProof() {
   const tabLabels = work.tabs;
 
   return (
-    <section id="work" className="py-24 md:py-32 relative overflow-hidden">
+    <section id="work" className="py-16 md:py-24 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/[0.05] rounded-full blur-[150px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="max-w-3xl mb-16"
-        >
+        <Land className="max-w-3xl mb-16">
           <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">{work.title}</h2>
           <p className="text-muted-foreground text-base md:text-lg">
             {work.sub}
           </p>
-        </motion.div>
+        </Land>
 
         {/* Tabs */}
         <div className="flex flex-wrap gap-3 mb-12" role="tablist" aria-label={work.tabsLabel}>

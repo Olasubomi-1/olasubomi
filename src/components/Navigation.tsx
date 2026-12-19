@@ -1,3 +1,4 @@
+import { BLOG_ENABLED } from "@/i18n/config";
 import LogoMark from "@/components/LogoMark";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
@@ -47,7 +48,7 @@ const Navigation = () => {
   const navLinks = [
     { name: dict.nav.home, type: "link" as const, to: "/" },
     { name: dict.nav.projects, type: "scroll" as const, id: "work" },
-    { name: dict.nav.blog, type: "link" as const, to: "/blog" },
+    ...(BLOG_ENABLED ? [{ name: dict.nav.blog, type: "link" as const, to: "/blog" }] : []),
     { name: dict.nav.contact, type: "scroll" as const, id: "contact" },
   ];
 
