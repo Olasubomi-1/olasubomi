@@ -175,7 +175,7 @@ function languageShells(): Plugin {
           "## Services",
           ...en.services.items.map((it: any) => `- ${it.name}: ${it.statement}`),
           "",
-          "## Selected work",
+          "## Projects",
           ...WORK_TITLES.map((t) => `- ${t}`),
           "",
           "## Pages",

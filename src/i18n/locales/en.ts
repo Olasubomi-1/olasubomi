@@ -49,7 +49,7 @@ const en: Dict = {
     ],
   },
   work: {
-    title: "Selected work",
+    title: "Projects",
     sub: "Every category. Every format. Every result.",
     tabs: ["Motion visuals", "Long-form videos", "Short-form content", "3D product renders"],
     tabsLabel: "Portfolio categories",
@@ -106,7 +106,7 @@ const en: Dict = {
     services: "Services",
     contact: "Contact",
     home: "Home",
-    work: "Selected work",
+    work: "Projects",
     about: "About",
     blog: "Blog",
     startProject: "Start a project",
