@@ -43,6 +43,9 @@ import fondaysPoster from "@/assets/videos/fondays.webp";
 import tadosCard from "@/assets/videos/tados-720.mp4";
 import tadosFull from "@/assets/videos/tados-1080.mp4";
 import tadosPoster from "@/assets/videos/tados.webp";
+import purefiCard from "@/assets/videos/purefi-720.mp4";
+import purefiFull from "@/assets/videos/purefi-1080.mp4";
+import purefiPoster from "@/assets/videos/purefi.webp";
 import auditEp01Card from "@/assets/videos/audit-ep01-720.mp4";
 import auditEp01Full from "@/assets/videos/audit-ep01-full.mp4";
 import auditEp01Poster from "@/assets/videos/audit-ep01.webp";
@@ -74,6 +77,7 @@ const categories: Category[] = [
       { id: 25, video: caterinoEnCard, full: caterinoEnFull, poster: caterinoEnPoster, title: "Caterino Ad (English)" },
       { id: 26, video: caterinoDeCard, full: caterinoDeFull, poster: caterinoDePoster, title: "Caterino Ad (German)" },
       { id: 31, video: tadosCard, full: tadosFull, poster: tadosPoster, title: "Tados Smart Locks" },
+      { id: 24, video: purefiCard, full: purefiFull, poster: purefiPoster, title: "PureFi Launch" },
       { id: 28, video: compayaCard, full: compayaFull, poster: compayaPoster, title: "Compaya Promo" },
       { id: 29, video: connectCard, full: connectFull, poster: connectPoster, title: "Connect Promo" },
       { id: 30, video: fondaysCard, full: fondaysFull, poster: fondaysPoster, title: "FonDays Promo" },
@@ -83,7 +87,6 @@ const categories: Category[] = [
       { id: 21, video: whatsgamePromoCard, full: whatsgamePromoFull, poster: whatsgamePromoPoster, title: "Promo Videos" },
       { id: 22, iframe: "https://www.youtube.com/embed/u1imsQsZoZ8?autoplay=1&mute=1&loop=1&playlist=u1imsQsZoZ8&playsinline=1", title: "Bread Ad" },
       { id: 23, iframe: "https://www.youtube.com/embed/DuvhryPBhcQ?autoplay=1&mute=1&loop=1&playlist=DuvhryPBhcQ&playsinline=1", title: "MyCharrg Launch" },
-      { id: 24, iframe: "https://www.youtube.com/embed/5LcH0AZr9QU?autoplay=1&mute=1&loop=1&playlist=5LcH0AZr9QU&playsinline=1", title: "PureFi Launch" },
     ],
   },
   {
