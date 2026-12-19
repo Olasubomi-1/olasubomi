@@ -3,16 +3,18 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useDict, useLang, useLocalePath } from "@/i18n";
 import { createBelt, stepBelt, type BeltConfig } from "@/lib/ribbonBelt";
-import perfume from "@/assets/ribbon/perfume.jpg";
-import sunbru from "@/assets/ribbon/sunbru.jpg";
-import render from "@/assets/ribbon/render.jpg";
-import identity from "@/assets/ribbon/identity.jpg";
-import promoB from "@/assets/ribbon/promo-b.jpg";
-import product from "@/assets/ribbon/product.jpg";
-import promo from "@/assets/ribbon/promo.jpg";
-
-const frames = [perfume, sunbru, render, identity, promoB, product, promo];
-const order = [0, 1, 2, 3, 4, 5, 6, 3, 0, 5, 1, 4, 2, 6, 3, 0];
+// Each ribbon card plays a short loop of real work. Ten small clips (about 1 MB
+// in total) are decoded once in hidden <video> elements and painted onto every
+// card's canvas, so 80+ cards cost the same as ten videos.
+const CLIP_NAMES = ["perfume", "sunbru", "render", "identity", "promo-b", "product", "promo", "caterino", "compaya", "connect"] as const;
+const clipMp4 = import.meta.glob("@/assets/ribbon/*.mp4", { eager: true, import: "default" }) as Record<string, string>;
+const clipJpg = import.meta.glob("@/assets/ribbon/*-p.jpg", { eager: true, import: "default" }) as Record<string, string>;
+const pick = (m: Record<string, string>, name: string, ext: string) =>
+  Object.entries(m).find(([k]) => k.endsWith(`/${name}${ext}`))?.[1] ?? "";
+const CLIPS = CLIP_NAMES.map((n) => ({ video: pick(clipMp4, n, ".mp4"), poster: pick(clipJpg, n, "-p.jpg") }));
+const order = [0, 1, 2, 3, 4, 7, 5, 6, 8, 9, 3, 0, 7, 5, 1, 8, 4, 2, 9, 6];
+const CLIP_W = 186;
+const CLIP_H = 500;
 
 // Settings follow the reference belt (tall pill cards, half overlapping, each
 // spinning in its own plane). Angle and camera are tuned for this layout.
@@ -51,6 +53,8 @@ export default function HeroRibbon() {
   const lp = useLocalePath();
   const ref = useRef<HTMLElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const canvasRefs = useRef<(HTMLCanvasElement | null)[]>([]);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const [count, setCount] = useState(() => configFor(1440).count);
 
   useEffect(() => {
@@ -79,11 +83,36 @@ export default function HeroRibbon() {
     const ro = new ResizeObserver(onResize);
     ro.observe(el);
 
+    const videos = () => videoRefs.current.filter(Boolean) as HTMLVideoElement[];
+    const playAll = () => {
+      if (reduce) return;
+      videos().forEach((v) => v.play().catch(() => {}));
+    };
+    const pauseAll = () => videos().forEach((v) => v.pause());
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       last = 0;
+      if (visible) playAll();
+      else pauseAll();
     });
     io.observe(el);
+
+    // Paint the current frame of each clip onto the cards that are on screen.
+    let paintTick = 0;
+    const paint = (frames: { visible: boolean }[]) => {
+      paintTick = (paintTick + 1) % 2; // 30 fps is plenty for small cards
+      if (paintTick) return;
+      frames.forEach((f, idx) => {
+        if (!f.visible) return;
+        const c = canvasRefs.current[idx];
+        const v = videoRefs.current[order[idx % order.length]];
+        if (!c || !v || v.readyState < 2) return;
+        const ctx = c.getContext("2d");
+        if (!ctx) return;
+        ctx.drawImage(v, 0, 0, CLIP_W, CLIP_H);
+        if (c.dataset.live !== "1") c.dataset.live = "1";
+      });
+    };
 
     const draw = (dt: number) => {
       const frames = stepBelt(belt, cfg, W, H, dt);
@@ -99,6 +128,7 @@ export default function HeroRibbon() {
         node.style.opacity = String(f.opacity);
         node.style.zIndex = String(rank);
       });
+      if (!reduce) paint(frames);
     };
 
     if (reduce) {
@@ -114,9 +144,11 @@ export default function HeroRibbon() {
         raf = requestAnimationFrame(loop);
       };
       raf = requestAnimationFrame(loop);
+      playAll();
     }
 
     return () => {
+      pauseAll();
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
@@ -146,13 +178,37 @@ export default function HeroRibbon() {
             }}
           >
             <img
-              src={frames[order[i % order.length]]}
+              src={CLIPS[order[i % order.length]].poster}
               alt=""
               loading={i < 8 ? "eager" : "lazy"}
               decoding="async"
-              className="h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <canvas
+              ref={(node) => {
+                canvasRefs.current[i] = node;
+              }}
+              width={CLIP_W}
+              height={CLIP_H}
+              className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300 data-[live='1']:opacity-100"
             />
           </div>
+        ))}
+      </div>
+
+      <div className="pointer-events-none absolute left-0 top-0 h-px w-px overflow-hidden opacity-0" aria-hidden="true">
+        {CLIPS.map((c, i) => (
+          <video
+            key={c.video}
+            ref={(node) => {
+              videoRefs.current[i] = node;
+            }}
+            src={c.video}
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
         ))}
       </div>
 
