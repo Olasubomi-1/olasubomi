@@ -45,9 +45,15 @@ const BlogPage = () => {
                   to={lp(`/blog/${post.slug}`)}
                   className="block glass rounded-2xl border border-border/30 overflow-hidden hover-lift transition-all duration-300 group"
                 >
-                  {/* Thumbnail placeholder */}
-                  <div className="aspect-video bg-muted/30 flex items-center justify-center">
-                    <span className="text-muted-foreground text-sm">Thumbnail</span>
+                  <div className="aspect-video bg-muted/30 overflow-hidden">
+                    {post.cover && (
+                      <img
+                        src={post.cover}
+                        alt={post.coverAlt ?? post.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    )}
                   </div>
                   <div className="p-6">
                     <div className="flex items-center gap-3 mb-3">
