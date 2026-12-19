@@ -10,7 +10,7 @@ import fr from "./src/i18n/locales/fr";
 import he from "./src/i18n/locales/he";
 
 const DICTS = { en, de, fr, he };
-import { insightPosts } from "./src/data/insights";
+import { insightPosts, postText, type InsightPost } from "./src/data/insights";
 
 const WORK_TITLES = [
   "Caterino app ad (English and German)", "Comparaya.Net promo", "Connect launch video", "Fondays app promo",
@@ -149,6 +149,95 @@ function languageShells(): Plugin {
         }
       }
 
+      // One crawlable page per blog post: its own title, description, preview image,
+      // the full article as plain HTML and structured data (article, breadcrumbs, FAQ).
+      const postShell = (post: InsightPost) => {
+        const url = `${SITE_URL}/blog/${post.slug}`;
+        const title = `${post.seoTitle ?? post.title} | Afolayan O. Jason`;
+        const desc = post.metaDescription ?? post.excerpt;
+        const img = `${SITE_URL}${post.cover ?? "/og-image.png"}`;
+        const blocks = post.blocks ?? post.body.map((text) => ({ type: "p" as const, text }));
+        const html = blocks
+          .map((b: any) => {
+            switch (b.type) {
+              case "h2": case "h3": case "p": return `<${b.type}>${esc(b.text)}</${b.type}>`;
+              case "list": { const t = b.ordered ? "ol" : "ul"; return `<${t}>${b.items.map((i: string) => `<li>${esc(i)}</li>`).join("")}</${t}>`; }
+              case "img": return `<figure><img src="${b.src}" alt="${esc(b.alt)}" />${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
+              case "facts": return `<dl>${b.items.map((i: any) => `<dt>${esc(i.label)}</dt><dd>${esc(i.value)}</dd>`).join("")}</dl>`;
+              case "faq": return `<h2>Frequently asked questions</h2>${b.items.map((i: any) => `<h3>${esc(i.q)}</h3><p>${esc(i.a)}</p>`).join("")}`;
+              case "cta": return `<p><strong>${esc(b.title)}</strong> ${esc(b.text)} <a href="${SITE_URL}${b.to}">${esc(b.button)}</a></p>`;
+              default: return "";
+            }
+          })
+          .join("");
+        const faq = blocks.find((b: any) => b.type === "faq") as any;
+        const words = postText(post).split(/\s+/).filter(Boolean).length;
+        const graph: any[] = [
+          {
+            "@type": "BlogPosting",
+            "@id": `${url}#article`,
+            headline: post.title,
+            description: desc,
+            image: img,
+            url,
+            mainEntityOfPage: url,
+            datePublished: post.published,
+            dateModified: post.modified ?? post.published,
+            author: { "@id": `${SITE_URL}/#person` },
+            publisher: { "@id": `${SITE_URL}/#service` },
+            articleSection: post.category,
+            keywords: post.keywords?.join(", "),
+            wordCount: words,
+            inLanguage: "en",
+          },
+          { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Afolayan O. Jason", url: SITE_URL, sameAs: [LINKEDIN] },
+          { "@type": "ProfessionalService", "@id": `${SITE_URL}/#service`, name: "Afolayan O. Jason, Motion Design & Video", url: SITE_URL, image: `${SITE_URL}/og-image.png` },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+              { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+              { "@type": "ListItem", position: 3, name: post.title, item: url },
+            ],
+          },
+        ];
+        if (faq) graph.push({ "@type": "FAQPage", mainEntity: faq.items.map((i: any) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })) });
+        const ld = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
+        const head = [
+          `<link rel="canonical" href="${url}" />`,
+          `<meta property="og:url" content="${url}" />`,
+          `<meta property="og:type" content="article" />`,
+          `<meta property="og:locale" content="en_US" />`,
+          ...(post.published ? [`<meta property="article:published_time" content="${post.published}" />`] : []),
+          ...(post.keywords ? [`<meta name="keywords" content="${esc(post.keywords.join(", "))}" />`] : []),
+          ld,
+        ].join("\n    ");
+        const d = DICTS.en as any;
+        const body = `<header><a href="${SITE_URL}/">Afolayan O. Jason</a> ${esc(d.about.role)}</header><main><article><p><a href="${SITE_URL}/blog">${esc(d.nav.blog)}</a> · ${esc(post.category)}</p><h1>${esc(post.title)}</h1><p>${esc(post.date)} · ${esc(post.readTime)}</p>${post.cover ? `<img src="${post.cover}" alt="${esc(post.coverAlt ?? post.title)}" />` : ""}${html}</article></main><footer><p><a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="${LINKEDIN}">LinkedIn</a></p></footer>`;
+        return base
+          .replace(/<html lang="[^"]*"[^>]*>/, `<html lang="en" dir="ltr">`)
+          .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
+          .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
+          .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+          .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
+          .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+          .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
+          .replace(/content="https:\/\/lovable\.dev\/opengraph-image-[^"]*"/g, `content="${img}"`)
+          .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")/g, `$1${img}$2`)
+          .replace("</head>", `    ${head}\n  </head>`)
+          .replace('<div id="root"></div>', `<div id="root"><div class="prerender">${body}</div></div>`);
+      };
+      if (BLOG_ENABLED) {
+        for (const post of insightPosts) {
+          const out = path.join(dist, "blog", post.slug, "index.html");
+          fs.mkdirSync(path.dirname(out), { recursive: true });
+          fs.writeFileSync(out, postShell(post));
+        }
+      }
+      const postUrls = BLOG_ENABLED
+        ? insightPosts.map((p) => `  <url>\n    <loc>${SITE_URL}/blog/${p.slug}</loc>\n    <lastmod>${p.modified ?? p.published ?? ""}</lastmod>\n  </url>`).join("\n")
+        : "";
+
       const urls = PUBLIC_PAGES.flatMap((page) =>
         LANGS.map((lang) => {
           const alts = [
@@ -160,7 +249,7 @@ function languageShells(): Plugin {
       ).join("\n");
       fs.writeFileSync(
         path.join(dist, "sitemap.xml"),
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}${postUrls ? `\n${postUrls}` : ""}\n</urlset>\n`
       );
       const en = DICTS.en as any;
       fs.writeFileSync(
@@ -183,6 +272,7 @@ function languageShells(): Plugin {
           `- [About](${pageUrl("en", "about")})`,
           `- [Get a quote](${pageUrl("en", "quote")}): four-step project form, reply within 24 hours`,
           ...(BLOG_ENABLED ? [`- [Blog](${pageUrl("en", "blog")})`] : []),
+          ...(BLOG_ENABLED ? insightPosts.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.excerpt}`) : []),
           `- [Terms of Service](${SITE_URL}/terms) and [Privacy Policy](${SITE_URL}/privacy)`,
           "",
           "The site is also available in German (/de), French (/fr) and Hebrew (/he).",

@@ -79,8 +79,8 @@ function useHead(lang: Lang, dict: Dict) {
     if (page === "post") {
       // Blog posts are English only, so every language points to the English address.
       const post = insightPosts.find((p) => p.slug === slug);
-      title = `${post?.title ?? dict.meta.blog.title} | Afolayan O. Jason`;
-      description = post?.excerpt ?? dict.meta.blog.description;
+      title = `${post?.seoTitle ?? post?.title ?? dict.meta.blog.title} | Afolayan O. Jason`;
+      description = post?.metaDescription ?? post?.excerpt ?? dict.meta.blog.description;
       canonical = `${SITE_URL}/blog/${slug}`;
     } else {
       title = dict.meta[page].title;
@@ -100,6 +100,9 @@ function useHead(lang: Lang, dict: Dict) {
     og("og:description", description);
     og("og:url", canonical);
     og("og:locale", info.locale);
+    const post = page === "post" ? insightPosts.find((p) => p.slug === slug) : undefined;
+    og("og:type", post ? "article" : "website");
+    og("og:image", `${SITE_URL}${post?.cover ?? "/og-image.png"}`);
     setTag('link[rel="canonical"]', () => Object.assign(document.createElement("link"), { rel: "canonical" }), { href: canonical });
 
     document.head.querySelectorAll('link[rel="alternate"][data-i18n]').forEach((n) => n.remove());
