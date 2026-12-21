@@ -8,8 +8,6 @@ import { useDict } from "@/i18n";
 import visualIdentityCard from "@/assets/videos/visual-identity-720.mp4";
 import visualIdentityFull from "@/assets/videos/visual-identity-1080.mp4";
 import visualIdentityPoster from "@/assets/videos/visual-identity.webp";
-import productAnimationCard from "@/assets/videos/product-animation-720.mp4";
-import productAnimationPoster from "@/assets/videos/product-animation.webp";
 import sunbruLogoIntroCard from "@/assets/videos/sunbru-logo-intro-720.mp4";
 import sunbruLogoIntroFull from "@/assets/videos/sunbru-logo-intro-1080.mp4";
 import sunbruLogoIntroPoster from "@/assets/videos/sunbru-logo-intro.webp";
@@ -77,7 +75,6 @@ const categories: Category[] = [
       { id: 29, video: connectCard, full: connectFull, poster: connectPoster, title: "Connect Promo" },
       { id: 30, video: fondaysCard, full: fondaysFull, poster: fondaysPoster, title: "FonDays Promo" },
       { id: 1, video: visualIdentityCard, full: visualIdentityFull, poster: visualIdentityPoster, title: "SaaS Video" },
-      { id: 2, video: productAnimationCard, full: productAnimationCard, poster: productAnimationPoster, title: "App Promo" },
       { id: 3, video: sunbruLogoIntroCard, full: sunbruLogoIntroFull, poster: sunbruLogoIntroPoster, title: "Logo Intro" },
       { id: 21, video: whatsgamePromoCard, full: whatsgamePromoFull, poster: whatsgamePromoPoster, title: "Promo Videos" },
       { id: 22, iframe: "https://www.youtube.com/embed/u1imsQsZoZ8?autoplay=1&mute=1&loop=1&playlist=u1imsQsZoZ8&playsinline=1", title: "Bread Ad" },
@@ -209,10 +206,7 @@ export default function LayerOfProof() {
   );
 }
 
-/**
- * Full-screen player that grows out of the tile you clicked: it starts at the tile's
- * size and position and zooms slowly up to full size, then shrinks back on close.
- */
+/** Full-screen player for a project: fades in over the page, closes with ✕, Esc or a click outside. */
 function Player({ asset, from, onClose }: { asset: Asset | null; from: DOMRect | null; onClose: () => void }) {
   const reduce = useReducedMotion();
   const closeRef = useRef(onClose);
@@ -231,19 +225,9 @@ function Player({ asset, from, onClose }: { asset: Asset | null; from: DOMRect |
     };
   }, [isOpen]);
 
-  // Start transform: map the final centred box back onto the clicked tile.
-  const start = (() => {
-    if (!from || reduce || typeof window === "undefined") return { opacity: 0, scale: 0.96, x: 0, y: 0 };
-    const W = Math.min(window.innerWidth * 0.96, 1152);
-    const H = window.innerHeight * 0.9;
-    return {
-      opacity: 0.4,
-      scale: Math.max(from.width / W, from.height / H),
-      x: from.left + from.width / 2 - window.innerWidth / 2,
-      y: from.top + from.height / 2 - window.innerHeight / 2,
-    };
-  })();
-  const ease = [0.22, 1, 0.36, 1] as const;
+  // Simple open: a quick fade, no zoom.
+  const start = { opacity: 0 };
+  void from;
 
   return (
     <AnimatePresence>
@@ -263,14 +247,14 @@ function Player({ asset, from, onClose }: { asset: Asset | null; from: DOMRect |
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.5 }}
+            transition={{ duration: reduce ? 0 : 0.2 }}
           />
           <motion.div
             className="relative flex h-[90vh] w-[96vw] max-w-6xl items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black"
             initial={start}
-            animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+            animate={{ opacity: 1 }}
             exit={start}
-            transition={{ duration: reduce ? 0 : 0.75, ease }}
+            transition={{ duration: reduce ? 0 : 0.2, ease: "easeOut" }}
           >
             {asset.video && (
               <video src={asset.full ?? asset.video} poster={asset.poster} autoPlay controls playsInline preload="auto" className="max-h-full max-w-full" />
