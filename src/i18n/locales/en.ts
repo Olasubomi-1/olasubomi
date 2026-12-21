@@ -51,6 +51,7 @@ const en: Dict = {
   work: {
     title: "Projects",
     sub: "Every category. Every format. Every result.",
+    all: "All",
     tabs: ["Motion visuals", "Long-form videos", "Short-form content", "3D product renders"],
     tabsLabel: "Portfolio categories",
     watch: "Watch",
