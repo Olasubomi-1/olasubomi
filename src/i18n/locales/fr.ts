@@ -51,6 +51,7 @@ const fr: Dict = {
   work: {
     title: "Réalisations choisies",
     sub: "Chaque catégorie. Chaque format. Chaque résultat.",
+    all: "Tout",
     tabs: ["Motion design", "Vidéos longues", "Contenus courts", "Rendus produits 3D"],
     tabsLabel: "Catégories du portfolio",
     watch: "Regarder",

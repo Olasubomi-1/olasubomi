@@ -51,6 +51,7 @@ const de: Dict = {
   work: {
     title: "Ausgewählte Arbeiten",
     sub: "Jede Kategorie. Jedes Format. Jedes Ergebnis.",
+    all: "Alle",
     tabs: ["Motion Visuals", "Langformat-Videos", "Kurzformat-Content", "3D-Produktrenderings"],
     tabsLabel: "Portfolio-Kategorien",
     watch: "Ansehen",

@@ -1,7 +1,7 @@
 import Land from "@/components/Land";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { X, ArrowUpRight } from "lucide-react";
+import { X, ArrowUpRight, Play } from "lucide-react";
 import FastVideo from "@/components/FastVideo";
 import { useDict } from "@/i18n";
 
@@ -123,9 +123,17 @@ const categories: Category[] = [
 const allVideos = categories.flatMap((c) => c.assets).filter((a) => a.video);
 const byId = (id: number) => allVideos.find((a) => a.id === id);
 /** Strongest pieces, shown big. Everything else goes in "More work". */
-const FEATURED = [31, 24, 28, 25, 29, 30, 26, 1];
+const FEATURED = [31, 24, 28, 25, 27, 20, 29, 30, 26, 1];
 const featured = FEATURED.map(byId).filter(Boolean) as Asset[];
-const more = allVideos.filter((a) => !FEATURED.includes(a.id));
+/** Everything not featured above, from every category, mixed: one from each category in turn. */
+const moreAll: Asset[] = (() => {
+  const lists = categories.map((c) => c.assets.filter((a) => !FEATURED.includes(a.id)));
+  const out: Asset[] = [];
+  for (let i = 0; lists.some((l) => i < l.length); i++) lists.forEach((l) => l[i] && out.push(l[i]));
+  return out;
+})();
+
+const ytId = (src: string) => src.match(/embed\/([\w-]{11})/)?.[1] ?? "";
 
 function Tile({ asset, watch, onOpen, eager, className = "" }: { asset: Asset; watch: string; onOpen: (a: Asset) => void; eager?: boolean; className?: string }) {
   return (
@@ -136,11 +144,25 @@ function Tile({ asset, watch, onOpen, eager, className = "" }: { asset: Asset; w
         aria-label={`${watch}: ${asset.title}`}
         className="step-trail relative block w-full aspect-video overflow-hidden rounded-3xl border border-border/30 bg-card text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <FastVideo src={asset.video!} poster={asset.poster} eager={eager} className="absolute inset-0 h-full w-full object-cover" />
+        {asset.video ? (
+          <FastVideo src={asset.video} poster={asset.poster} eager={eager} className="absolute inset-0 h-full w-full object-cover" />
+        ) : asset.image ? (
+          <img src={asset.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        ) : asset.iframe ? (
+          <>
+            {/* YouTube pieces show their thumbnail; the player loads only when opened, so the page stays fast. */}
+            <img src={`https://i.ytimg.com/vi/${ytId(asset.iframe)}/hqdefault.jpg`} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <span className="absolute inset-0 flex items-center justify-center">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-md">
+                <Play className="ms-0.5 h-6 w-6 fill-current" />
+              </span>
+            </span>
+          </>
+        ) : null}
         <span className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-full border border-white/25 bg-black/45 px-5 py-3 text-sm font-medium text-white shadow-lg backdrop-blur-md md:inset-x-4 md:bottom-4">
           <span className="truncate">{asset.title}</span>
           <span className="flex shrink-0 items-center gap-1.5">
-            {watch}
+            {!asset.image && watch}
             <ArrowUpRight className="h-4 w-4 transition-transform duration-[var(--dur-base)] ease-[var(--ease-land)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </span>
         </span>
@@ -167,16 +189,14 @@ export default function LayerOfProof() {
           ))}
         </div>
 
-        {more.length > 0 && (
-          <div className="mt-16 md:mt-20">
-            <h3 className="mb-6 text-2xl md:text-3xl font-bold tracking-tight">{work.more}</h3>
-            <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 scrollbar-hide">
-              {more.map((a) => (
-                <Tile key={a.id} asset={a} watch={work.watch} onOpen={setOpen} className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]" />
-              ))}
-            </div>
+        <div className="mt-16 md:mt-20">
+          <h3 className="mb-6 text-2xl md:text-3xl font-bold tracking-tight">{work.more}</h3>
+          <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 scrollbar-hide">
+            {moreAll.map((a) => (
+              <Tile key={a.id} asset={a} watch={work.watch} onOpen={setOpen} className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]" />
+            ))}
           </div>
-        )}
+        </div>
       </div>
 
       <Dialog open={!!open} onOpenChange={() => setOpen(null)}>
@@ -192,6 +212,17 @@ export default function LayerOfProof() {
           <div className="w-full h-full flex items-center justify-center p-4 md:p-6">
             {open?.video && (
               <video src={open.full ?? open.video} autoPlay controls playsInline preload="auto" className="max-w-full max-h-full rounded-xl" />
+            )}
+            {open?.image && <img src={open.image} alt={open.title} className="max-w-full max-h-full rounded-xl object-contain" />}
+            {open?.iframe && (
+              <iframe
+                src={`https://www.youtube.com/embed/${ytId(open.iframe)}?autoplay=1&rel=0`}
+                title={open.title}
+                className="w-full h-full rounded-xl"
+                allow="autoplay; encrypted-media; fullscreen"
+                allowFullScreen
+                style={{ border: "none" }}
+              />
             )}
           </div>
         </DialogContent>
