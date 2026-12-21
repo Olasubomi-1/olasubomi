@@ -125,8 +125,13 @@ const byId = (id: number) => allVideos.find((a) => a.id === id);
 /** Strongest pieces, shown big. Everything else goes in "More work". */
 const FEATURED = [31, 24, 28, 25, 29, 30, 26, 1];
 const featured = FEATURED.map(byId).filter(Boolean) as Asset[];
-/** Everything not featured above, every format: own videos first, then YouTube pieces and stills. */
-const moreAll = categories.flatMap((c) => c.assets).filter((a) => !FEATURED.includes(a.id)).sort((a, b) => Number(!!b.video) - Number(!!a.video));
+/** Everything not featured above, from every category, mixed: one from each category in turn. */
+const moreAll: Asset[] = (() => {
+  const lists = categories.map((c) => c.assets.filter((a) => !FEATURED.includes(a.id)));
+  const out: Asset[] = [];
+  for (let i = 0; lists.some((l) => i < l.length); i++) lists.forEach((l) => l[i] && out.push(l[i]));
+  return out;
+})();
 
 const ytId = (src: string) => src.match(/embed\/([\w-]{11})/)?.[1] ?? "";
 
@@ -169,8 +174,6 @@ function Tile({ asset, watch, onOpen, eager, className = "" }: { asset: Asset; w
 export default function LayerOfProof() {
   const { work } = useDict();
   const [open, setOpen] = useState<Asset | null>(null);
-  const [filter, setFilter] = useState(-1); // -1 = all
-  const chips = [work.all, ...work.tabs];
 
   return (
     <section id="work" className="py-16 md:py-24 relative overflow-hidden">
@@ -186,30 +189,11 @@ export default function LayerOfProof() {
           ))}
         </div>
 
-        <div className="mt-16 md:mt-24">
-          <h3 className="mb-5 text-2xl md:text-4xl font-bold tracking-tight">{work.more}</h3>
-          <div className="mb-8 flex flex-wrap gap-2.5" role="group" aria-label={work.tabsLabel}>
-            {chips.map((label, i) => {
-              const value = i - 1;
-              const active = filter === value;
-              return (
-                <button
-                  key={label}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setFilter(value)}
-                  className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-[var(--dur-quick)] ${
-                    active ? "bg-foreground text-background" : "border border-border/60 text-muted-foreground hover:text-foreground hover:border-foreground/40"
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {(filter < 0 ? moreAll : categories[filter].assets).map((a) => (
-              <Tile key={`${filter}-${a.id}`} asset={a} watch={work.watch} onOpen={setOpen} />
+        <div className="mt-16 md:mt-20">
+          <h3 className="mb-6 text-2xl md:text-3xl font-bold tracking-tight">{work.more}</h3>
+          <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 scrollbar-hide">
+            {moreAll.map((a) => (
+              <Tile key={a.id} asset={a} watch={work.watch} onOpen={setOpen} className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]" />
             ))}
           </div>
         </div>
