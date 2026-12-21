@@ -2,14 +2,15 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { insightPosts } from "@/data/insights";
-import { useDict, useLocalePath } from "@/i18n";
+import { insightPosts, localizePost } from "@/data/insights";
+import { useDict, useLang, useLocalePath } from "@/i18n";
 
-const posts = insightPosts.map((p) => ({ slug: p.slug, title: p.title, description: p.excerpt, cover: p.cover, coverAlt: p.coverAlt }));
 
 export default function Blog() {
   const { blog } = useDict();
   const lp = useLocalePath();
+  const { lang } = useLang();
+  const posts = insightPosts.map((raw) => localizePost(raw, lang)).map((p) => ({ slug: p.slug, title: p.title, description: p.excerpt, cover: p.cover, coverAlt: p.coverAlt }));
   return (
     <section id="blog" className="py-24 md:py-32 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
@@ -44,10 +45,10 @@ export default function Blog() {
                   </div>
                 )}
                 <div className="p-7 flex flex-col flex-grow">
-                <h3 lang="en" dir="ltr" className="text-lg font-semibold tracking-tight mb-3 group-hover:text-primary transition-colors text-start">
+                <h3 className="text-lg font-semibold tracking-tight mb-3 group-hover:text-primary transition-colors text-start">
                   {post.title}
                 </h3>
-                <p lang="en" dir="ltr" className="text-muted-foreground text-sm leading-relaxed mb-6 flex-grow text-start">
+                <p className="text-muted-foreground text-sm leading-relaxed mb-6 flex-grow text-start">
                   {post.description}
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-primary text-sm font-medium">
