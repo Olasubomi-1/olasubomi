@@ -2,6 +2,7 @@ import Navigation from "@/components/Navigation";
 import HeroRibbon from "@/components/HeroRibbon";
 import IdeaSection from "@/components/IdeaSection";
 import LayerOfProof from "@/components/LayerOfProof";
+import ProcessSection from "@/components/ProcessSection";
 import ServicesSection from "@/components/ServicesSection";
 import SocialProofWall from "@/components/SocialProofWall";
 import ClientLogos from "@/components/ClientLogos";
@@ -17,6 +18,7 @@ const Index = () => {
       <IdeaSection />
       <LayerOfProof />
       <ServicesSection />
+      <ProcessSection />
       <SocialProofWall />
       <ClientLogos />
       {BLOG_ENABLED && <Blog />}
