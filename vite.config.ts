@@ -163,6 +163,8 @@ function languageShells(): Plugin {
               case "h2": case "h3": case "p": return `<${b.type}>${esc(b.text)}</${b.type}>`;
               case "list": { const t = b.ordered ? "ol" : "ul"; return `<${t}>${b.items.map((i: string) => `<li>${esc(i)}</li>`).join("")}</${t}>`; }
               case "img": return `<figure><img src="${b.src}" alt="${esc(b.alt)}" />${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
+              case "video": return `<figure>${b.src ? `<video src="${b.src}" poster="${b.poster ?? ""}" controls preload="none" title="${esc(b.title)}"></video>` : ""}<figcaption>${esc(b.title)}${b.caption ? `. ${esc(b.caption)}` : ""}</figcaption>${b.transcript ? `<p>Voiceover: ${esc(b.transcript)}</p>` : ""}</figure>`;
+              case "table": return `<table>${b.caption ? `<caption>${esc(b.caption)}</caption>` : ""}<thead><tr>${b.head.map((h: string) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r: string[]) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
               case "facts": return `<dl>${b.items.map((i: any) => `<dt>${esc(i.label)}</dt><dd>${esc(i.value)}</dd>`).join("")}</dl>`;
               case "faq": return `<h2>Frequently asked questions</h2>${b.items.map((i: any) => `<h3>${esc(i.q)}</h3><p>${esc(i.a)}</p>`).join("")}`;
               case "cta": return `<p><strong>${esc(b.title)}</strong> ${esc(b.text)} <a href="${SITE_URL}${b.to}">${esc(b.button)}</a></p>`;
@@ -201,6 +203,21 @@ function languageShells(): Plugin {
             ],
           },
         ];
+        for (const v of blocks.filter((b: any) => b.type === "video" && b.src) as any[]) {
+          graph.push({
+            "@type": "VideoObject",
+            "@id": `${url}#${v.id}`,
+            name: v.title,
+            description: v.description ?? v.title,
+            thumbnailUrl: `${SITE_URL}${v.poster ?? post.cover ?? "/og-image.png"}`,
+            uploadDate: `${post.modified ?? post.published}T00:00:00+00:00`,
+            contentUrl: `${SITE_URL}${v.src}`,
+            ...(v.duration ? { duration: v.duration } : {}),
+            ...(v.transcript ? { transcript: v.transcript } : {}),
+            inLanguage: "en",
+            isPartOf: { "@id": `${url}#article` },
+          });
+        }
         if (faq) graph.push({ "@type": "FAQPage", mainEntity: faq.items.map((i: any) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })) });
         const ld = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
         const head = [
