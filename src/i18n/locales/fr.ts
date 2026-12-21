@@ -53,6 +53,19 @@ const fr: Dict = {
     sub: "Chaque catégorie. Chaque format. Chaque résultat.",
     tabs: ["Motion design", "Vidéos longues", "Contenus courts", "Rendus produits 3D"],
     tabsLabel: "Catégories du portfolio",
+    watch: "Regarder",
+    more: "Autres réalisations",
+  },
+  process: {
+    title: "Processus",
+    sub: "Comment un projet passe de l'idée au lancement.",
+    steps: [
+      { title: "Brief", text: "Vous partagez le script ou l'idée, votre logo, vos couleurs et polices, le format (9:16 ou 16:9), la durée et l'appel à l'action." },
+      { title: "Storyboard et validation", text: "Vous recevez d'abord un plan court ou un storyboard. Rien n'est produit avant votre validation." },
+      { title: "Production et livraison", text: "Une animation propre et réfléchie, exportée au bon format pour chaque plateforme où vous publiez." },
+    ],
+    primary: "Travaillons ensemble",
+    secondary: "Voir les projets",
   },
   services: {
     title: "Ce que nous faisons",

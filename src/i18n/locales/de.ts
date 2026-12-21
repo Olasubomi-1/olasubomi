@@ -53,6 +53,19 @@ const de: Dict = {
     sub: "Jede Kategorie. Jedes Format. Jedes Ergebnis.",
     tabs: ["Motion Visuals", "Langformat-Videos", "Kurzformat-Content", "3D-Produktrenderings"],
     tabsLabel: "Portfolio-Kategorien",
+    watch: "Ansehen",
+    more: "Weitere Arbeiten",
+  },
+  process: {
+    title: "Ablauf",
+    sub: "Wie ein Projekt von der Idee zum Launch kommt.",
+    steps: [
+      { title: "Briefing", text: "Sie teilen Skript oder Idee, Logo, Markenfarben und Schriften, Format (9:16 oder 16:9), Länge und Call-to-Action." },
+      { title: "Storyboard und Freigabe", text: "Sie bekommen zuerst einen kurzen Plan oder ein Storyboard. Gebaut wird erst nach Ihrer Freigabe." },
+      { title: "Umsetzung und Lieferung", text: "Saubere, durchdachte Animation, exportiert im richtigen Format für jede Plattform, auf der Sie posten." },
+    ],
+    primary: "Zusammenarbeiten",
+    secondary: "Projekte ansehen",
   },
   services: {
     title: "Was wir machen",

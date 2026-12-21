@@ -53,6 +53,19 @@ const en: Dict = {
     sub: "Every category. Every format. Every result.",
     tabs: ["Motion visuals", "Long-form videos", "Short-form content", "3D product renders"],
     tabsLabel: "Portfolio categories",
+    watch: "Watch",
+    more: "More work",
+  },
+  process: {
+    title: "Process",
+    sub: "How a project moves from idea to launch.",
+    steps: [
+      { title: "Brief", text: "You share the script or idea, your logo, brand colours and fonts, the format (9:16 or 16:9), the length and the call to action." },
+      { title: "Storyboard and approval", text: "You get a short plan or storyboard first. Nothing gets built until you approve it." },
+      { title: "Build and deliver", text: "Clean, intentional motion, exported in the right size for each platform you post on." },
+    ],
+    primary: "Work with us",
+    secondary: "See projects",
   },
   services: {
     title: "What we do",

@@ -20,7 +20,8 @@ export interface Dict {
     body: string;
     points: { title: string; text: string }[];
   };
-  work: { title: string; sub: string; tabs: string[]; tabsLabel: string };
+  work: { title: string; sub: string; tabs: string[]; tabsLabel: string; watch: string; more: string };
+  process: { title: string; sub: string; steps: { title: string; text: string }[]; primary: string; secondary: string };
   services: {
     title: string;
     sub: string;

@@ -1,14 +1,9 @@
 import Land from "@/components/Land";
-import { useState, useMemo } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import useEmblaCarousel from "embla-carousel-react";
-import Autoplay from "embla-carousel-autoplay";
+import { useState } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { X, Search, Volume2, VolumeX } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { X, ArrowUpRight } from "lucide-react";
 import FastVideo from "@/components/FastVideo";
-import { useDict, useLang } from "@/i18n";
-import { LANG_INFO } from "@/i18n/config";
+import { useDict } from "@/i18n";
 
 import visualIdentityCard from "@/assets/videos/visual-identity-720.mp4";
 import visualIdentityFull from "@/assets/videos/visual-identity-1080.mp4";
@@ -122,252 +117,85 @@ const categories: Category[] = [
 ];
 
 
-/* ── Video/Iframe Slider ── */
-function CategorySlider({ category, index }: { category: Category; index: number }) {
-  const prefersReducedMotion = useReducedMotion();
-  const { lang } = useLang();
-  const autoplay = useMemo(
-    () => prefersReducedMotion ? [] : [Autoplay({ delay: 4000 + index * 1000, stopOnInteraction: true, stopOnMouseEnter: true })],
-    [index, prefersReducedMotion]
-  );
-  const [emblaRef] = useEmblaCarousel(
-    { loop: true, align: "start", dragFree: true, direction: LANG_INFO[lang].dir },
-    autoplay
-  );
-  const [expandedMedia, setExpandedMedia] = useState<{ src: string; type: "video" | "iframe" } | null>(null);
-  const [unmutedVideos, setUnmutedVideos] = useState<Record<number, boolean>>({});
+/* ── Projects: big autoplaying tiles, each opens its video full screen ── */
 
-  const getIframeSrc = (asset: Asset) => {
-    if (!asset.iframe || !unmutedVideos[asset.id]) return asset.iframe;
-    return asset.iframe.replace("mute=1", "mute=0");
-  };
+// Self-hosted videos only for now (YouTube pieces come back later).
+const allVideos = categories.flatMap((c) => c.assets).filter((a) => a.video);
+const byId = (id: number) => allVideos.find((a) => a.id === id);
+/** Strongest pieces, shown big. Everything else goes in "More work". */
+const FEATURED = [31, 24, 28, 25, 29, 30, 26, 1];
+const featured = FEATURED.map(byId).filter(Boolean) as Asset[];
+const more = allVideos.filter((a) => !FEATURED.includes(a.id));
 
-  const handleClick = (asset: Asset) => {
-    if (asset.video) setExpandedMedia({ src: asset.full ?? asset.video, type: "video" });
-    else if (asset.iframe) setExpandedMedia({ src: asset.iframe, type: "iframe" });
-  };
-
+function Tile({ asset, watch, onOpen, eager, className = "" }: { asset: Asset; watch: string; onOpen: (a: Asset) => void; eager?: boolean; className?: string }) {
   return (
-    <>
-      <Land>
-      <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex">
-          {category.assets.map((asset, i) => (
-            <div
-              key={asset.id}
-              className="group flex-[0_0_80%] sm:flex-[0_0_55%] md:flex-[0_0_42%] lg:flex-[0_0_32%] min-w-0 ps-6"
-            >
-              <div className="step-trail relative overflow-hidden rounded-2xl border border-border/30" role="group" aria-label={asset.title}>
-                <div className="aspect-[4/5] overflow-hidden bg-card">
-                  {asset.iframe ? (
-                    <iframe
-                      src={getIframeSrc(asset)}
-                      className="w-full h-full object-cover pointer-events-none"
-                      title={asset.title}
-                      loading="lazy"
-                      allow="autoplay; encrypted-media"
-                      allowFullScreen
-                      style={{ border: "none" }}
-                    />
-                  ) : asset.video ? (
-                    <FastVideo src={asset.video} poster={asset.poster} eager={i < 3} className="w-full h-full object-cover" />
-                  ) : null}
-                </div>
-                {asset.iframe && (
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="icon"
-                    aria-label={unmutedVideos[asset.id] ? `Mute ${asset.title}` : `Unmute ${asset.title}`}
-                    title={unmutedVideos[asset.id] ? "Mute video" : "Unmute video"}
-                    className="absolute end-3 top-3 z-20 h-9 w-9 rounded-full border border-border/40 bg-background/80 backdrop-blur-sm"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      setUnmutedVideos((current) => ({ ...current, [asset.id]: !current[asset.id] }));
-                    }}
-                  >
-                    {unmutedVideos[asset.id] ? <Volume2 /> : <VolumeX />}
-                  </Button>
-                )}
-                <button
-                  type="button"
-                  aria-label={`Open ${asset.title}`}
-                  onClick={() => handleClick(asset)}
-                  className="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
-                />
-              </div>
-              <p className="mt-3 text-sm font-medium text-foreground">{asset.title}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-      </Land>
-
-      <Dialog open={!!expandedMedia} onOpenChange={() => setExpandedMedia(null)}>
-        <DialogContent className="max-w-5xl w-[95vw] h-[90vh] p-0 bg-background/95 backdrop-blur-xl border-border/30">
-          <button
-            onClick={() => setExpandedMedia(null)}
-            className="absolute top-4 end-4 z-50 w-10 h-10 rounded-full bg-background/80 backdrop-blur-sm border border-border/30 flex items-center justify-center hover:bg-card transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
-          <div className="w-full h-full flex items-center justify-center p-6">
-            {expandedMedia?.type === "video" && (
-              <video src={expandedMedia.src} autoPlay loop controls playsInline preload="auto" className="max-w-full max-h-full rounded-xl" />
-            )}
-            {expandedMedia?.type === "iframe" && (
-              <iframe
-                src={expandedMedia.src.replace("mute=1", "mute=0")}
-                className="w-full h-full rounded-xl"
-                allow="autoplay; encrypted-media"
-                allowFullScreen
-                style={{ border: "none" }}
-              />
-            )}
-          </div>
-        </DialogContent>
-      </Dialog>
-    </>
+    <div className={`group ${className}`}>
+      <button
+        type="button"
+        onClick={() => onOpen(asset)}
+        aria-label={`${watch}: ${asset.title}`}
+        className="step-trail relative block w-full aspect-video overflow-hidden rounded-3xl border border-border/30 bg-card text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        <FastVideo src={asset.video!} poster={asset.poster} eager={eager} className="absolute inset-0 h-full w-full object-cover" />
+        <span className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-full border border-white/25 bg-black/45 px-5 py-3 text-sm font-medium text-white shadow-lg backdrop-blur-md md:inset-x-4 md:bottom-4">
+          <span className="truncate">{asset.title}</span>
+          <span className="flex shrink-0 items-center gap-1.5">
+            {watch}
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-[var(--dur-base)] ease-[var(--ease-land)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </span>
+        </span>
+      </button>
+    </div>
   );
 }
 
-/* ── Image/Video Gallery with lightbox ── */
-function ImageGallery({ category }: { category: Category }) {
-  const prefersReducedMotion = useReducedMotion();
-  const [lightbox, setLightbox] = useState<{ src: string; type: "image" | "video" } | null>(null);
-
-  const handleClick = (asset: Asset) => {
-    if (asset.video) {
-      setLightbox({ src: asset.full ?? asset.video, type: "video" });
-    } else if (asset.image) {
-      setLightbox({ src: asset.image, type: "image" });
-    }
-  };
-
-  return (
-    <>
-      <div className="flex overflow-x-auto pb-4 pt-2 scrollbar-hide">
-        {category.assets.map((asset) => (
-          <motion.div
-            key={asset.id}
-            role="button"
-            tabIndex={0}
-            aria-label={`View ${asset.title}`}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                handleClick(asset);
-              }
-            }}
-            className="flex-shrink-0 w-[280px] md:w-[320px] ps-6 first:ps-0 group cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-            onClick={() => handleClick(asset)}
-          >
-            <div className="step-trail relative overflow-hidden rounded-2xl border border-border/30">
-              <div className="aspect-square overflow-hidden bg-card">
-                {asset.video ? (
-                  <FastVideo
-                    src={asset.video}
-                    poster={asset.poster}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <img
-                    src={asset.image}
-                    alt={asset.title}
-                    className="w-full h-full object-cover"
-                  />
-                )}
-              </div>
-              <div className="absolute inset-0 bg-background/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <Search className="w-6 h-6 text-foreground" />
-              </div>
-            </div>
-            <p className="mt-3 text-sm font-medium text-foreground">{asset.title}</p>
-          </motion.div>
-        ))}
-      </div>
-
-      <Dialog open={!!lightbox} onOpenChange={() => setLightbox(null)}>
-        <DialogContent className="max-w-4xl w-[95vw] p-0 bg-background/95 backdrop-blur-xl border-border/30">
-          <button
-            onClick={() => setLightbox(null)}
-            className="absolute top-4 end-4 z-50 w-10 h-10 rounded-full bg-background/80 backdrop-blur-sm border border-border/30 flex items-center justify-center hover:bg-card transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
-          <div className="p-6 flex items-center justify-center">
-            {lightbox?.type === "image" && (
-              <img src={lightbox.src} alt="" className="w-full h-auto rounded-xl" />
-            )}
-            {lightbox?.type === "video" && (
-              <video src={lightbox.src} autoPlay loop controls playsInline className="max-w-full max-h-[80vh] rounded-xl" />
-            )}
-          </div>
-        </DialogContent>
-      </Dialog>
-    </>
-  );
-}
-
-/* ── Main Section ── */
 export default function LayerOfProof() {
-  const prefersReducedMotion = useReducedMotion();
-  const [activeTab, setActiveTab] = useState(0);
   const { work } = useDict();
-  const tabLabels = work.tabs;
+  const [open, setOpen] = useState<Asset | null>(null);
 
   return (
     <section id="work" className="py-16 md:py-24 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/[0.05] rounded-full blur-[150px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-
       <div className="container mx-auto px-6 relative z-10">
-        {/* Header */}
-        <Land className="max-w-3xl mb-16">
+        <Land className="max-w-3xl mb-10 md:mb-14">
           <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">{work.title}</h2>
-          <p className="text-muted-foreground text-base md:text-lg">
-            {work.sub}
-          </p>
+          <p className="text-muted-foreground text-base md:text-lg">{work.sub}</p>
         </Land>
 
-        {/* Tabs */}
-        <div className="flex flex-wrap gap-3 mb-12" role="tablist" aria-label={work.tabsLabel}>
-          {tabLabels.map((label, i) => (
-            <button
-              key={label}
-              role="tab"
-              id={`portfolio-tab-${i}`}
-              aria-selected={activeTab === i}
-              aria-controls="portfolio-panel"
-              onClick={() => setActiveTab(i)}
-              className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                activeTab === i
-                  ? "bg-primary text-primary-foreground shadow-lg"
-                  : "border border-border/40 text-muted-foreground hover:text-foreground hover:border-primary/30"
-              }`}
-            >
-              {label}
-            </button>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+          {featured.map((a, i) => (
+            <Tile key={a.id} asset={a} watch={work.watch} onOpen={setOpen} eager={i < 2} />
           ))}
         </div>
 
-        {/* Content */}
-        <motion.div
-          id="portfolio-panel"
-          role="tabpanel"
-          aria-labelledby={`portfolio-tab-${activeTab}`}
-          tabIndex={0}
-          key={activeTab}
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-          animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-        >
-          {activeTab === 3 ? (
-            <ImageGallery category={categories[3]} />
-          ) : (
-            <CategorySlider category={categories[activeTab]} index={activeTab} />
-          )}
-        </motion.div>
+        {more.length > 0 && (
+          <div className="mt-16 md:mt-20">
+            <h3 className="mb-6 text-2xl md:text-3xl font-bold tracking-tight">{work.more}</h3>
+            <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 scrollbar-hide">
+              {more.map((a) => (
+                <Tile key={a.id} asset={a} watch={work.watch} onOpen={setOpen} className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]" />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
+
+      <Dialog open={!!open} onOpenChange={() => setOpen(null)}>
+        <DialogContent className="max-w-6xl w-[96vw] h-[90vh] p-0 bg-background/95 backdrop-blur-xl border-border/30">
+          <DialogTitle className="sr-only">{open?.title}</DialogTitle>
+          <button
+            onClick={() => setOpen(null)}
+            aria-label="Close"
+            className="absolute top-4 end-4 z-50 w-10 h-10 rounded-full bg-background/80 backdrop-blur-sm border border-border/30 flex items-center justify-center hover:bg-card transition-colors"
+          >
+            <X className="w-5 h-5" />
+          </button>
+          <div className="w-full h-full flex items-center justify-center p-4 md:p-6">
+            {open?.video && (
+              <video src={open.full ?? open.video} autoPlay controls playsInline preload="auto" className="max-w-full max-h-full rounded-xl" />
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
