@@ -123,7 +123,7 @@ const categories: Category[] = [
 const allVideos = categories.flatMap((c) => c.assets).filter((a) => a.video);
 const byId = (id: number) => allVideos.find((a) => a.id === id);
 /** Strongest pieces, shown big. Everything else goes in "More work". */
-const FEATURED = [31, 24, 28, 25, 29, 30, 26, 1];
+const FEATURED = [31, 24, 28, 25, 27, 20, 29, 30, 26, 1];
 const featured = FEATURED.map(byId).filter(Boolean) as Asset[];
 /** Everything not featured above, from every category, mixed: one from each category in turn. */
 const moreAll: Asset[] = (() => {
