@@ -3,10 +3,10 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import CTAFooter from "@/components/CTAFooter";
-import { insightPosts, type PostBlock } from "@/data/insights";
+import { insightPosts, localizePost, POST_LABELS, type PostBlock } from "@/data/insights";
 import { useDict, useLang, useLocalePath } from "@/i18n";
 
-function Block({ block, lp }: { block: PostBlock; lp: (p: string) => string }) {
+function Block({ block, lp, labels }: { block: PostBlock; lp: (p: string) => string; labels: (typeof POST_LABELS)[string] }) {
   switch (block.type) {
     case "h2":
       return <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground pt-8">{block.text}</h2>;
@@ -69,8 +69,9 @@ function Block({ block, lp }: { block: PostBlock; lp: (p: string) => string }) {
           {block.caption && <figcaption className="mt-3 text-sm text-muted-foreground">{block.caption}</figcaption>}
           {block.transcript && (
             <details className="mt-3 rounded-xl border border-border/30 bg-muted/20 px-4 py-3 text-sm">
-              <summary className="cursor-pointer font-medium text-foreground">Read the voiceover</summary>
-              <p className="mt-2 text-muted-foreground leading-relaxed">{block.transcript}</p>
+              <summary className="cursor-pointer font-medium text-foreground">{labels.voiceover}</summary>
+              {labels.voiceoverNote && <p className="mt-2 text-xs text-muted-foreground">{labels.voiceoverNote}</p>}
+              <p lang="en" dir="ltr" className="mt-2 text-muted-foreground leading-relaxed text-start">{block.transcript}</p>
             </details>
           )}
         </figure>
@@ -115,7 +116,7 @@ function Block({ block, lp }: { block: PostBlock; lp: (p: string) => string }) {
       return (
         <section aria-labelledby="faq" className="pt-8">
           <h2 id="faq" className="text-2xl md:text-3xl font-bold tracking-tight text-foreground mb-5">
-            Frequently asked questions
+            {labels.faq}
           </h2>
           <div className="space-y-5">
             {block.items.map((it) => (
@@ -145,9 +146,11 @@ function Block({ block, lp }: { block: PostBlock; lp: (p: string) => string }) {
 
 const BlogPost = () => {
   const { slug } = useParams();
-  const post = insightPosts.find((p) => p.slug === slug);
   const { blog } = useDict();
   const { lang } = useLang();
+  const found = insightPosts.find((p) => p.slug === slug);
+  const post = found ? localizePost(found, lang) : undefined;
+  const labels = POST_LABELS[lang] ?? POST_LABELS.en;
   const lp = useLocalePath();
 
   if (!post) return <Navigate to={lp("/blog")} replace />;
@@ -161,8 +164,7 @@ const BlogPost = () => {
             <Link to={lp("/blog")} className="inline-flex items-center gap-2 text-primary text-sm mb-8 hover:underline">
               <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {blog.back}
             </Link>
-            {lang !== "en" && <p className="mb-4 text-sm text-muted-foreground">{blog.englishNote}</p>}
-            <div lang="en" dir="ltr" className="text-start">
+            <div className="text-start">
               <p className="text-primary text-sm font-medium mb-3">{post.category}</p>
               <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-balance">{post.title}</h1>
               <p className="text-muted-foreground text-sm mb-8">
@@ -180,7 +182,7 @@ const BlogPost = () => {
               )}
               <div className="max-w-none text-foreground/80 text-base md:text-lg leading-relaxed space-y-5">
                 {post.blocks
-                  ? post.blocks.map((b, i) => <Block key={i} block={b} lp={lp} />)
+                  ? post.blocks.map((b, i) => <Block key={i} block={b} lp={lp} labels={labels} />)
                   : post.body.map((para, i) => <p key={i}>{para}</p>)}
               </div>
             </div>

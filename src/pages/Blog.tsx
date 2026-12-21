@@ -2,13 +2,14 @@ import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
 import { Link } from "react-router-dom";
-import { insightPosts as posts } from "@/data/insights";
+import { insightPosts, localizePost } from "@/data/insights";
 import { useDict, useLang, useLocalePath } from "@/i18n";
 
 const BlogPage = () => {
   const { blog } = useDict();
   const { lang } = useLang();
   const lp = useLocalePath();
+  const posts = insightPosts.map((p) => localizePost(p, lang));
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -62,10 +63,10 @@ const BlogPage = () => {
                       </Badge>
                       <span className="text-xs text-muted-foreground">{post.date}</span>
                     </div>
-                    <h3 lang="en" dir="ltr" className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors text-start">
+                    <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors text-start">
                       {post.title}
                     </h3>
-                    <p lang="en" dir="ltr" className="text-muted-foreground text-sm mb-3 text-start">{post.excerpt}</p>
+                    <p className="text-muted-foreground text-sm mb-3 text-start">{post.excerpt}</p>
                     <span className="text-primary text-sm font-medium group-hover:translate-x-1 rtl:group-hover:-translate-x-1 inline-block transition-transform">
                       {blog.readMore} {lang === "he" ? "←" : "→"}
                     </span>

@@ -50,6 +50,8 @@ export type InsightPost = {
   blocks?: PostBlock[];
 };
 
+import translations from "./insights.translations.json";
+
 const T = "/blog/tados";
 const V = "/blog/tados/videos";
 const SHOP = "Shop now at tadossmarttech.com.";
@@ -579,3 +581,17 @@ export const postText = (p: InsightPost) =>
         )
         .join(" ")
     : p.body.join(" ");
+
+/** Labels used on post pages, per language. */
+export const POST_LABELS: Record<string, { faq: string; voiceover: string; voiceoverNote: string }> = {
+  en: { faq: "Frequently asked questions", voiceover: "Read the voiceover", voiceoverNote: "" },
+  de: { faq: "Häufige Fragen", voiceover: "Sprechertext lesen", voiceoverNote: "Der Sprechertext ist im Original auf Englisch." },
+  fr: { faq: "Questions fréquentes", voiceover: "Lire la voix off", voiceoverNote: "La voix off est en anglais dans la version originale." },
+  he: { faq: "שאלות נפוצות", voiceover: "לקריאת הקריינות", voiceoverNote: "הקריינות המקורית באנגלית." },
+};
+
+/** The post in the visitor's language, falling back to English for anything not translated. */
+export const localizePost = (post: InsightPost, lang: string): InsightPost => {
+  const t = (translations as Record<string, Record<string, Partial<InsightPost>>>)[post.slug]?.[lang];
+  return t ? { ...post, ...t } : post;
+};

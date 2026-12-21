@@ -10,7 +10,7 @@ import fr from "./src/i18n/locales/fr";
 import he from "./src/i18n/locales/he";
 
 const DICTS = { en, de, fr, he };
-import { insightPosts, postText, type InsightPost } from "./src/data/insights";
+import { insightPosts, postText, localizePost, POST_LABELS, type InsightPost } from "./src/data/insights";
 
 const WORK_TITLES = [
   "Caterino app ad (English and German)", "Comparaya.Net promo", "Connect launch video", "Fondays app promo",
@@ -61,7 +61,7 @@ function languageShells(): Plugin {
         } else if (page === "quote") {
           main = `<h1>${esc(d.meta.quote.title)}</h1><p>${esc(d.meta.quote.description)}</p><p><a href="mailto:${EMAIL}">${EMAIL}</a></p>`;
         } else {
-          main = `<h1>${esc(d.blog.title)}</h1><ul lang="en">${insightPosts.map((p) => `<li><a href="${SITE_URL}/blog/${p.slug}">${esc(p.title)}</a> ${esc(p.excerpt)}</li>`).join("")}</ul>`;
+          main = `<h1>${esc(d.blog.title)}</h1><ul>${insightPosts.map((raw) => localizePost(raw, lang)).map((p) => `<li><a href="${SITE_URL}${langPrefix(lang)}/blog/${p.slug}">${esc(p.title)}</a> ${esc(p.excerpt)}</li>`).join("")}</ul>`;
         }
         return `<header><a href="${u("home")}">Afolayan O. Jason</a> ${esc(d.about.role)}</header>${nav}<main>${main}</main>${contact}`;
       };
@@ -151,8 +151,12 @@ function languageShells(): Plugin {
 
       // One crawlable page per blog post: its own title, description, preview image,
       // the full article as plain HTML and structured data (article, breadcrumbs, FAQ).
-      const postShell = (post: InsightPost) => {
-        const url = `${SITE_URL}/blog/${post.slug}`;
+      const postUrl = (slug: string, l: Lang) => `${SITE_URL}${langPrefix(l)}/blog/${slug}`;
+      const OG_LOCALE: Record<string, string> = { en: "en_US", de: "de_DE", fr: "fr_FR", he: "he_IL" };
+      const postShell = (raw: InsightPost, lang: Lang) => {
+        const post = localizePost(raw, lang);
+        const info = LANG_INFO[lang];
+        const url = postUrl(post.slug, lang);
         const title = `${post.seoTitle ?? post.title} | Afolayan O. Jason`;
         const desc = post.metaDescription ?? post.excerpt;
         const img = `${SITE_URL}${post.cover ?? "/og-image.png"}`;
@@ -166,7 +170,7 @@ function languageShells(): Plugin {
               case "video": return `<figure>${b.src ? `<video src="${b.src}" poster="${b.poster ?? ""}" controls preload="none" title="${esc(b.title)}"></video>` : ""}<figcaption>${esc(b.title)}${b.caption ? `. ${esc(b.caption)}` : ""}</figcaption>${b.transcript ? `<p>Voiceover: ${esc(b.transcript)}</p>` : ""}</figure>`;
               case "table": return `<table>${b.caption ? `<caption>${esc(b.caption)}</caption>` : ""}<thead><tr>${b.head.map((h: string) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r: string[]) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
               case "facts": return `<dl>${b.items.map((i: any) => `<dt>${esc(i.label)}</dt><dd>${esc(i.value)}</dd>`).join("")}</dl>`;
-              case "faq": return `<h2>Frequently asked questions</h2>${b.items.map((i: any) => `<h3>${esc(i.q)}</h3><p>${esc(i.a)}</p>`).join("")}`;
+              case "faq": return `<h2>${esc((POST_LABELS[lang] ?? POST_LABELS.en).faq)}</h2>${b.items.map((i: any) => `<h3>${esc(i.q)}</h3><p>${esc(i.a)}</p>`).join("")}`;
               case "cta": return `<p><strong>${esc(b.title)}</strong> ${esc(b.text)} <a href="${SITE_URL}${b.to}">${esc(b.button)}</a></p>`;
               default: return "";
             }
@@ -190,15 +194,15 @@ function languageShells(): Plugin {
             articleSection: post.category,
             keywords: post.keywords?.join(", "),
             wordCount: words,
-            inLanguage: "en",
+            inLanguage: lang,
           },
           { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Afolayan O. Jason", url: SITE_URL, sameAs: [LINKEDIN] },
           { "@type": "ProfessionalService", "@id": `${SITE_URL}/#service`, name: "Afolayan O. Jason, Motion Design & Video", url: SITE_URL, image: `${SITE_URL}/og-image.png` },
           {
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-              { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+              { "@type": "ListItem", position: 1, name: "Home", item: pageUrl(lang, "home") },
+              { "@type": "ListItem", position: 2, name: "Blog", item: pageUrl(lang, "blog") },
               { "@type": "ListItem", position: 3, name: post.title, item: url },
             ],
           },
@@ -224,15 +228,17 @@ function languageShells(): Plugin {
           `<link rel="canonical" href="${url}" />`,
           `<meta property="og:url" content="${url}" />`,
           `<meta property="og:type" content="article" />`,
-          `<meta property="og:locale" content="en_US" />`,
+          `<meta property="og:locale" content="${OG_LOCALE[lang] ?? "en_US"}" />`,
+          ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${postUrl(post.slug, l)}" />`),
+          `<link rel="alternate" hreflang="x-default" href="${postUrl(post.slug, DEFAULT_LANG)}" />`,
           ...(post.published ? [`<meta property="article:published_time" content="${post.published}" />`] : []),
           ...(post.keywords ? [`<meta name="keywords" content="${esc(post.keywords.join(", "))}" />`] : []),
           ld,
         ].join("\n    ");
-        const d = DICTS.en as any;
-        const body = `<header><a href="${SITE_URL}/">Afolayan O. Jason</a> ${esc(d.about.role)}</header><main><article><p><a href="${SITE_URL}/blog">${esc(d.nav.blog)}</a> · ${esc(post.category)}</p><h1>${esc(post.title)}</h1><p>${esc(post.date)} · ${esc(post.readTime)}</p>${post.cover ? `<img src="${post.cover}" alt="${esc(post.coverAlt ?? post.title)}" />` : ""}${html}</article></main><footer><p><a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="${LINKEDIN}">LinkedIn</a></p></footer>`;
+        const d = DICTS[lang] as any;
+        const body = `<header><a href="${pageUrl(lang, "home")}">Afolayan O. Jason</a> ${esc(d.about.role)}</header><main><article><p><a href="${pageUrl(lang, "blog")}">${esc(d.nav.blog)}</a> · ${esc(post.category)}</p><h1>${esc(post.title)}</h1><p>${esc(post.date)} · ${esc(post.readTime)}</p>${post.cover ? `<img src="${post.cover}" alt="${esc(post.coverAlt ?? post.title)}" />` : ""}${html}</article></main><footer><p><a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="${LINKEDIN}">LinkedIn</a></p></footer>`;
         return base
-          .replace(/<html lang="[^"]*"[^>]*>/, `<html lang="en" dir="ltr">`)
+          .replace(/<html lang="[^"]*"[^>]*>/, `<html lang="${lang}" dir="${info.dir}">`)
           .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
           .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
           .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
@@ -246,13 +252,25 @@ function languageShells(): Plugin {
       };
       if (BLOG_ENABLED) {
         for (const post of insightPosts) {
-          const out = path.join(dist, "blog", post.slug, "index.html");
-          fs.mkdirSync(path.dirname(out), { recursive: true });
-          fs.writeFileSync(out, postShell(post));
+          for (const lang of LANGS) {
+            const out = path.join(dist, ...(lang === DEFAULT_LANG ? [] : [lang]), "blog", post.slug, "index.html");
+            fs.mkdirSync(path.dirname(out), { recursive: true });
+            fs.writeFileSync(out, postShell(post, lang));
+          }
         }
       }
       const postUrls = BLOG_ENABLED
-        ? insightPosts.map((p) => `  <url>\n    <loc>${SITE_URL}/blog/${p.slug}</loc>\n    <lastmod>${p.modified ?? p.published ?? ""}</lastmod>\n  </url>`).join("\n")
+        ? insightPosts
+            .flatMap((p) =>
+              LANGS.map((lang) => {
+                const alts = [
+                  ...LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${postUrl(p.slug, l)}" />`),
+                  `    <xhtml:link rel="alternate" hreflang="x-default" href="${postUrl(p.slug, DEFAULT_LANG)}" />`,
+                ].join("\n");
+                return `  <url>\n    <loc>${postUrl(p.slug, lang)}</loc>\n${alts}\n    <lastmod>${p.modified ?? p.published ?? ""}</lastmod>\n  </url>`;
+              })
+            )
+            .join("\n")
         : "";
 
       const urls = PUBLIC_PAGES.flatMap((page) =>
