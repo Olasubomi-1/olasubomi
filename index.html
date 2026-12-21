@@ -24,13 +24,13 @@
 
     <script>
       (function() {
-        var theme = localStorage.getItem('theme') || 'light';
+        var theme = localStorage.getItem('theme') || 'dark';
         document.documentElement.classList.remove('light', 'dark');
         document.documentElement.classList.add(theme);
       })();
     </script>
       <!-- The page's text is in the HTML for search engines and AI tools; keep it invisible until the app draws the real page, so visitors never see a flash of plain text. -->
-    <style>html,body{background:#F7F7F9}@media (prefers-color-scheme:dark){html,body{background:#0B0F19}}#root>.prerender{opacity:0}</style>
+    <style>html,body{background:#0B0F19}html:not(.dark),html:not(.dark) body{background:#F7F7F9}#root>.prerender{opacity:0}</style>
     <noscript><style>#root>.prerender{opacity:1}</style></noscript>
   </head>
 
