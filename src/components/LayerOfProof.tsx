@@ -125,7 +125,8 @@ const byId = (id: number) => allVideos.find((a) => a.id === id);
 /** Strongest pieces, shown big. Everything else goes in "More work". */
 const FEATURED = [31, 24, 28, 25, 29, 30, 26, 1];
 const featured = FEATURED.map(byId).filter(Boolean) as Asset[];
-const more = allVideos.filter((a) => !FEATURED.includes(a.id));
+/** Everything not featured above, every format: own videos first, then YouTube pieces and stills. */
+const moreAll = categories.flatMap((c) => c.assets).filter((a) => !FEATURED.includes(a.id)).sort((a, b) => Number(!!b.video) - Number(!!a.video));
 
 const ytId = (src: string) => src.match(/embed\/([\w-]{11})/)?.[1] ?? "";
 
@@ -179,42 +180,39 @@ export default function LayerOfProof() {
           <p className="text-muted-foreground text-base md:text-lg">{work.sub}</p>
         </Land>
 
-        <div className="mb-8 md:mb-10 -mt-4 md:-mt-6 flex flex-wrap gap-2.5" role="group" aria-label={work.tabsLabel}>
-          {chips.map((label, i) => {
-            const value = i - 1;
-            const active = filter === value;
-            return (
-              <button
-                key={label}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setFilter(value)}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-[var(--dur-quick)] ${
-                  active ? "bg-foreground text-background" : "border border-border/60 text-muted-foreground hover:text-foreground hover:border-foreground/40"
-                }`}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
-
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
-          {(filter < 0 ? featured : categories[filter].assets).map((a, i) => (
-            <Tile key={`${filter}-${a.id}`} asset={a} watch={work.watch} onOpen={setOpen} eager={i < 2} />
+          {featured.map((a, i) => (
+            <Tile key={a.id} asset={a} watch={work.watch} onOpen={setOpen} eager={i < 2} />
           ))}
         </div>
 
-        {filter < 0 && more.length > 0 && (
-          <div className="mt-16 md:mt-20">
-            <h3 className="mb-6 text-2xl md:text-3xl font-bold tracking-tight">{work.more}</h3>
-            <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 scrollbar-hide">
-              {more.map((a) => (
-                <Tile key={a.id} asset={a} watch={work.watch} onOpen={setOpen} className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]" />
-              ))}
-            </div>
+        <div className="mt-16 md:mt-24">
+          <h3 className="mb-5 text-2xl md:text-4xl font-bold tracking-tight">{work.more}</h3>
+          <div className="mb-8 flex flex-wrap gap-2.5" role="group" aria-label={work.tabsLabel}>
+            {chips.map((label, i) => {
+              const value = i - 1;
+              const active = filter === value;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setFilter(value)}
+                  className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-[var(--dur-quick)] ${
+                    active ? "bg-foreground text-background" : "border border-border/60 text-muted-foreground hover:text-foreground hover:border-foreground/40"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
           </div>
-        )}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {(filter < 0 ? moreAll : categories[filter].assets).map((a) => (
+              <Tile key={`${filter}-${a.id}`} asset={a} watch={work.watch} onOpen={setOpen} />
+            ))}
+          </div>
+        </div>
       </div>
 
       <Dialog open={!!open} onOpenChange={() => setOpen(null)}>
