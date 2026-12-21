@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { insightPosts } from "@/data/insights";
 import { useDict, useLocalePath } from "@/i18n";
 
-const posts = insightPosts.map((p) => ({ slug: p.slug, title: p.title, description: p.excerpt }));
+const posts = insightPosts.map((p) => ({ slug: p.slug, title: p.title, description: p.excerpt, cover: p.cover, coverAlt: p.coverAlt }));
 
 export default function Blog() {
   const { blog } = useDict();
@@ -32,7 +32,18 @@ export default function Blog() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
             >
-              <Link to={lp(`/blog/${post.slug}`)} className="glass border border-border/30 rounded-2xl p-8 h-full flex flex-col hover-lift transition-all duration-500 hover:border-primary/15 group cursor-pointer">
+              <Link to={lp(`/blog/${post.slug}`)} className="glass border border-border/30 rounded-2xl overflow-hidden h-full flex flex-col transition-colors duration-300 hover:border-primary/25 group cursor-pointer">
+                {post.cover && (
+                  <div className="aspect-[16/10] overflow-hidden bg-muted/30">
+                    <img
+                      src={post.cover}
+                      alt={post.coverAlt ?? post.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-land)] group-hover:scale-[1.04]"
+                    />
+                  </div>
+                )}
+                <div className="p-7 flex flex-col flex-grow">
                 <h3 lang="en" dir="ltr" className="text-lg font-semibold tracking-tight mb-3 group-hover:text-primary transition-colors text-start">
                   {post.title}
                 </h3>
@@ -43,6 +54,7 @@ export default function Blog() {
                   {blog.readMore}
                   <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" />
                 </span>
+                </div>
               </Link>
             </motion.div>
           ))}

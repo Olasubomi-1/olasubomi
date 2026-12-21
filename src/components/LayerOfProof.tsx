@@ -1,6 +1,6 @@
 import Land from "@/components/Land";
-import { useState } from "react";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X, ArrowUpRight, Play } from "lucide-react";
 import FastVideo from "@/components/FastVideo";
 import { useDict } from "@/i18n";
@@ -8,8 +8,6 @@ import { useDict } from "@/i18n";
 import visualIdentityCard from "@/assets/videos/visual-identity-720.mp4";
 import visualIdentityFull from "@/assets/videos/visual-identity-1080.mp4";
 import visualIdentityPoster from "@/assets/videos/visual-identity.webp";
-import productAnimationCard from "@/assets/videos/product-animation-720.mp4";
-import productAnimationPoster from "@/assets/videos/product-animation.webp";
 import sunbruLogoIntroCard from "@/assets/videos/sunbru-logo-intro-720.mp4";
 import sunbruLogoIntroFull from "@/assets/videos/sunbru-logo-intro-1080.mp4";
 import sunbruLogoIntroPoster from "@/assets/videos/sunbru-logo-intro.webp";
@@ -77,7 +75,6 @@ const categories: Category[] = [
       { id: 29, video: connectCard, full: connectFull, poster: connectPoster, title: "Connect Promo" },
       { id: 30, video: fondaysCard, full: fondaysFull, poster: fondaysPoster, title: "FonDays Promo" },
       { id: 1, video: visualIdentityCard, full: visualIdentityFull, poster: visualIdentityPoster, title: "SaaS Video" },
-      { id: 2, video: productAnimationCard, full: productAnimationCard, poster: productAnimationPoster, title: "App Promo" },
       { id: 3, video: sunbruLogoIntroCard, full: sunbruLogoIntroFull, poster: sunbruLogoIntroPoster, title: "Logo Intro" },
       { id: 21, video: whatsgamePromoCard, full: whatsgamePromoFull, poster: whatsgamePromoPoster, title: "Promo Videos" },
       { id: 22, iframe: "https://www.youtube.com/embed/u1imsQsZoZ8?autoplay=1&mute=1&loop=1&playlist=u1imsQsZoZ8&playsinline=1", title: "Bread Ad" },
@@ -135,12 +132,12 @@ const moreAll: Asset[] = (() => {
 
 const ytId = (src: string) => src.match(/embed\/([\w-]{11})/)?.[1] ?? "";
 
-function Tile({ asset, watch, onOpen, eager, className = "" }: { asset: Asset; watch: string; onOpen: (a: Asset) => void; eager?: boolean; className?: string }) {
+function Tile({ asset, watch, onOpen, eager, className = "" }: { asset: Asset; watch: string; onOpen: (a: Asset, from: DOMRect) => void; eager?: boolean; className?: string }) {
   return (
     <div className={`group ${className}`}>
       <button
         type="button"
-        onClick={() => onOpen(asset)}
+        onClick={(e) => onOpen(asset, e.currentTarget.getBoundingClientRect())}
         aria-label={`${watch}: ${asset.title}`}
         className="step-trail relative block w-full aspect-video overflow-hidden rounded-3xl border border-border/30 bg-card text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
@@ -173,7 +170,12 @@ function Tile({ asset, watch, onOpen, eager, className = "" }: { asset: Asset; w
 
 export default function LayerOfProof() {
   const { work } = useDict();
-  const [open, setOpen] = useState<Asset | null>(null);
+  const [open, setOpenState] = useState<Asset | null>(null);
+  const [from, setFrom] = useState<DOMRect | null>(null);
+  const setOpen = (a: Asset | null, rect?: DOMRect) => {
+    setFrom(rect ?? null);
+    setOpenState(a);
+  };
 
   return (
     <section id="work" className="py-16 md:py-24 relative overflow-hidden">
@@ -185,7 +187,7 @@ export default function LayerOfProof() {
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
           {featured.map((a, i) => (
-            <Tile key={a.id} asset={a} watch={work.watch} onOpen={setOpen} eager={i < 2} />
+            <Tile key={a.id} asset={a} watch={work.watch} onOpen={(a, r) => setOpen(a, r)} eager={i < 2} />
           ))}
         </div>
 
@@ -193,40 +195,92 @@ export default function LayerOfProof() {
           <h3 className="mb-6 text-2xl md:text-3xl font-bold tracking-tight">{work.more}</h3>
           <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 scrollbar-hide">
             {moreAll.map((a) => (
-              <Tile key={a.id} asset={a} watch={work.watch} onOpen={setOpen} className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]" />
+              <Tile key={a.id} asset={a} watch={work.watch} onOpen={(a, r) => setOpen(a, r)} className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]" />
             ))}
           </div>
         </div>
       </div>
 
-      <Dialog open={!!open} onOpenChange={() => setOpen(null)}>
-        <DialogContent className="max-w-6xl w-[96vw] h-[90vh] p-0 bg-background/95 backdrop-blur-xl border-border/30">
-          <DialogTitle className="sr-only">{open?.title}</DialogTitle>
-          <button
-            onClick={() => setOpen(null)}
-            aria-label="Close"
-            className="absolute top-4 end-4 z-50 w-10 h-10 rounded-full bg-background/80 backdrop-blur-sm border border-border/30 flex items-center justify-center hover:bg-card transition-colors"
+      <Player asset={open} from={from} onClose={() => setOpen(null)} />
+    </section>
+  );
+}
+
+/** Full-screen player for a project: fades in over the page, closes with ✕, Esc or a click outside. */
+function Player({ asset, from, onClose }: { asset: Asset | null; from: DOMRect | null; onClose: () => void }) {
+  const reduce = useReducedMotion();
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  const isOpen = !!asset;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [isOpen]);
+
+  // Simple open: a quick fade, no zoom.
+  const start = { opacity: 0 };
+  void from;
+
+  return (
+    <AnimatePresence>
+      {asset && (
+        <motion.div
+          key="player"
+          className="fixed inset-0 z-[100] flex items-center justify-center"
+          role="dialog"
+          aria-modal="true"
+          aria-label={asset.title}
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 1 }}
+        >
+          <motion.div
+            className="absolute inset-0 bg-black/80 backdrop-blur-md"
+            onClick={onClose}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.2 }}
+          />
+          <motion.div
+            className="relative flex h-[90vh] w-[96vw] max-w-6xl items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black"
+            initial={start}
+            animate={{ opacity: 1 }}
+            exit={start}
+            transition={{ duration: reduce ? 0 : 0.2, ease: "easeOut" }}
           >
-            <X className="w-5 h-5" />
-          </button>
-          <div className="w-full h-full flex items-center justify-center p-4 md:p-6">
-            {open?.video && (
-              <video src={open.full ?? open.video} autoPlay controls playsInline preload="auto" className="max-w-full max-h-full rounded-xl" />
+            {asset.video && (
+              <video src={asset.full ?? asset.video} poster={asset.poster} autoPlay controls playsInline preload="auto" className="max-h-full max-w-full" />
             )}
-            {open?.image && <img src={open.image} alt={open.title} className="max-w-full max-h-full rounded-xl object-contain" />}
-            {open?.iframe && (
+            {asset.image && <img src={asset.image} alt={asset.title} className="max-h-full max-w-full object-contain" />}
+            {asset.iframe && (
               <iframe
-                src={`https://www.youtube.com/embed/${ytId(open.iframe)}?autoplay=1&rel=0`}
-                title={open.title}
-                className="w-full h-full rounded-xl"
+                src={`https://www.youtube.com/embed/${ytId(asset.iframe)}?autoplay=1&rel=0`}
+                title={asset.title}
+                className="h-full w-full"
                 allow="autoplay; encrypted-media; fullscreen"
                 allowFullScreen
                 style={{ border: "none" }}
               />
             )}
-          </div>
-        </DialogContent>
-      </Dialog>
-    </section>
+            <button
+              onClick={onClose}
+              aria-label="Close"
+              autoFocus
+              className="absolute top-4 end-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/80"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
