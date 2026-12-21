@@ -4,7 +4,6 @@ import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import CTAFooter from "@/components/CTAFooter";
 import { insightPosts, type PostBlock } from "@/data/insights";
-import { POST_VIDEOS } from "@/components/blog/videos";
 import { useDict, useLang, useLocalePath } from "@/i18n";
 
 function Block({ block, lp }: { block: PostBlock; lp: (p: string) => string }) {
@@ -41,7 +40,7 @@ function Block({ block, lp }: { block: PostBlock; lp: (p: string) => string }) {
         </figure>
       );
     case "video": {
-      const src = POST_VIDEOS[block.id];
+      const src = block.src;
       return (
         <figure className="my-2">
           <div className="relative aspect-video rounded-2xl overflow-hidden border border-border/30 bg-muted/30">
@@ -68,9 +67,39 @@ function Block({ block, lp }: { block: PostBlock; lp: (p: string) => string }) {
             )}
           </div>
           {block.caption && <figcaption className="mt-3 text-sm text-muted-foreground">{block.caption}</figcaption>}
+          {block.transcript && (
+            <details className="mt-3 rounded-xl border border-border/30 bg-muted/20 px-4 py-3 text-sm">
+              <summary className="cursor-pointer font-medium text-foreground">Read the voiceover</summary>
+              <p className="mt-2 text-muted-foreground leading-relaxed">{block.transcript}</p>
+            </details>
+          )}
         </figure>
       );
     }
+    case "table":
+      return (
+        <div className="my-2 overflow-x-auto rounded-2xl border border-border/30">
+          <table className="w-full text-sm md:text-base text-start">
+            {block.caption && <caption className="caption-bottom pt-3 pb-1 text-sm text-muted-foreground">{block.caption}</caption>}
+            <thead className="bg-muted/30">
+              <tr>
+                {block.head.map((h) => (
+                  <th key={h} scope="col" className="px-4 py-3 text-start font-semibold text-foreground whitespace-nowrap">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((r, i) => (
+                <tr key={i} className="border-t border-border/30">
+                  {r.map((c, j) => (
+                    <td key={j} className={`px-4 py-3 align-top ${j === 0 ? "font-medium text-foreground whitespace-nowrap" : ""}`}>{c}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     case "facts":
       return (
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 rounded-2xl border border-border/30 bg-muted/20 p-6 my-2">
