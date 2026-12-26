@@ -1,8 +1,70 @@
-import { ArrowRight, Smartphone } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { ArrowRight } from "lucide-react";
 import Land from "@/components/Land";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useDict, useLocalePath } from "@/i18n";
+
+function CoffeeDemo() {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || !("IntersectionObserver" in window)) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    let pausedByViewer = false;
+
+    const update = () => {
+      if (!inView || document.hidden) {
+        if (!video.paused) video.pause();
+      } else if (video.muted && !pausedByViewer && !reduced.matches) {
+        video.play().catch(() => {
+          // Native controls remain available if autoplay is blocked.
+        });
+      }
+    };
+    const onPause = () => {
+      if (inView && !document.hidden) pausedByViewer = true;
+    };
+    const onPlay = () => { pausedByViewer = false; };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.5;
+      update();
+    }, { threshold: 0.5 });
+
+    observer.observe(video);
+    document.addEventListener("visibilitychange", update);
+    video.addEventListener("pause", onPause);
+    video.addEventListener("play", onPlay);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+      video.removeEventListener("pause", onPause);
+      video.removeEventListener("play", onPlay);
+    };
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      aria-labelledby="ai-ugc-title"
+      className="aspect-[9/16] w-full max-w-[17rem] justify-self-center rounded-2xl bg-black object-contain shadow-xl ring-1 ring-foreground/10 md:col-start-2 md:row-start-1 md:row-span-3 md:max-w-[16rem] lg:max-w-[18rem]"
+      width={720}
+      height={1280}
+      style={{ height: "auto" }}
+      src="/media/ai-ugc/coffee.mp4"
+      poster="/media/ai-ugc/coffee.webp"
+      playsInline
+      controls
+      muted
+      loop
+      preload="none"
+    >
+      <track kind="captions" src="/media/ai-ugc/coffee.en.vtt" srcLang="en" label="English" />
+    </video>
+  );
+}
 
 export default function ServicesSection() {
   const { services } = useDict();
@@ -28,15 +90,13 @@ export default function ServicesSection() {
               aria-labelledby="ai-ugc-title"
               className="relative scroll-mt-28 overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/10 via-card to-card p-6 md:col-span-2 md:p-10"
             >
-              <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
-                <div className="max-w-2xl">
-                  <h3 id="ai-ugc-title" className="flex items-center gap-3 text-2xl font-semibold tracking-tight md:text-3xl">
-                    <Smartphone aria-hidden="true" className="h-7 w-7 shrink-0 text-primary" />
-                    {ugc.name}
-                  </h3>
-                  <p className="mt-4 text-base leading-relaxed text-muted-foreground">{ugc.statement}</p>
-                </div>
-                <Button asChild variant="ink" className="min-h-11 h-auto max-w-full rounded-full px-5 py-3 whitespace-normal text-center">
+              <div className="grid items-center gap-5 md:grid-cols-[1fr_40%] md:grid-rows-[1fr_auto_1fr] md:gap-x-8 lg:gap-x-12 lg:ps-6">
+                <h3 id="ai-ugc-title" className="text-3xl font-semibold tracking-tight md:self-end md:text-4xl lg:text-5xl">
+                  {ugc.name}
+                </h3>
+                <CoffeeDemo />
+                <p className="max-w-md text-base leading-relaxed text-muted-foreground lg:text-lg">{ugc.statement}</p>
+                <Button asChild variant="ink" className="h-auto min-h-11 max-w-full justify-self-start whitespace-normal rounded-full px-6 py-3 text-center md:self-start">
                   <Link to={lp("/quote?service=ai-ugc")}>
                     {ugc.cta}
                     <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 rtl:rotate-180" />
