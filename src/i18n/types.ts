@@ -1,4 +1,4 @@
-export type Option = { value: string; label: string };
+export type Option = { value: string; label: string; slug?: string };
 
 export type QuoteStep = {
   key: "service" | "scope" | "timeline" | "budget";
@@ -28,7 +28,7 @@ export interface Dict {
     tagMost: string;
     tagAlso: string;
     cta: string;
-    items: { name: string; statement: string }[];
+    items: { name: string; statement: string; id?: string; cta?: string }[];
   };
   proof: { title: string; caption: string; platforms: { crypto: string; agency: string; fiverr: string; amazon: string } };
   blog: { title: string; readMore: string; viewAll: string; pageSub: string; back: string; englishNote: string };

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,8 +15,14 @@ type Answers = Record<string, string> & { name?: string; email?: string; notes?:
 export default function QuotePage() {
   const { quote: q } = useDict();
   const steps = q.steps;
-  const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<Answers>({});
+  const [params] = useSearchParams();
+  const preset = steps[0].options.find((option) => option.slug && option.slug === params.get("service"));
+  const [step, setStep] = useState(preset ? 1 : 0);
+  const [answers, setAnswers] = useState<Answers>(preset ? { service: preset.value } : {});
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const total = 5;
@@ -60,6 +67,7 @@ export default function QuotePage() {
 
   const progress = ((step + 1) / total) * 100;
   const current = steps[step];
+  const service = steps[0].options.find((option) => option.value === answers.service);
 
   return (
     <div className="min-h-screen bg-background">
@@ -115,6 +123,9 @@ export default function QuotePage() {
                 >
                   {step < 4 && current ? (
                     <div>
+                      {step > 0 && service && (
+                        <p className="mb-2 text-sm font-medium text-primary">{service.label}</p>
+                      )}
                       <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">
                         {current.title}
                       </h1>

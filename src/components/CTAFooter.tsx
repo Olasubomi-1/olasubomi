@@ -50,7 +50,7 @@ export default function CTAFooter() {
               ...(BLOG_ENABLED ? [{ name: footer.blog, href: lp("/blog") }] : []),
             ],
           },
-          { title: footer.services, links: services.items.map((it) => ({ name: it.name, href: lp("/quote") })) },
+          { title: footer.services, links: services.items.map((it) => ({ name: it.name, href: it.id ? `${lp("/")}#${it.id}` : lp("/quote") })) },
           {
             title: footer.contact,
             links: [

@@ -9,7 +9,7 @@ const fr: Dict = {
     home: {
       title: "Afolayan O. Jason | Vidéo, motion design et contenu pour les marques",
       description:
-        "Vidéo et motion design pour les marques du monde entier : vidéos de lancement, formats courts pour les réseaux et la publicité, histoires longues, ainsi que des articles de blog, publications sociales et contenus marketing.",
+        "Vidéos de lancement, publicités UGC par IA, motion design et récits de marque, ainsi que des articles, des publications sociales et des textes marketing.",
     },
     about: {
       title: "À propos | Afolayan O. Jason",
@@ -76,6 +76,12 @@ const fr: Dict = {
     cta: "Demander un devis",
     items: [
       {
+        id: "ai-ugc",
+        name: "Publicités UGC par IA",
+        statement: "Nous créons des publicités verticales pour TikTok, Reels et Shorts dans le style des créateurs de contenu. Nous écrivons l’accroche, montrons votre produit en action avec un avatar IA et ajoutons les sous-titres, le son et les animations au montage.",
+        cta: "Demander un devis UGC",
+      },
+      {
         name: "Vidéos de lancement et de promotion",
         statement: "Nous réalisons les vidéos qui lancent produits et applications : des histoires claires, un motion soigné et un son pensé pour retenir l'attention.",
       },
@@ -135,6 +141,7 @@ const fr: Dict = {
         title: "De quoi avez-vous besoin ?",
         options: [
           { value: "Launch & Promo Video", label: "Vidéo de lancement et promo" },
+          { value: "AI UGC Ads", slug: "ai-ugc", label: "Publicités UGC par IA" },
           { value: "Short-Form & Ads", label: "Formats courts et pub" },
           { value: "Stories & Long-Form", label: "Histoires et formats longs" },
           { value: "Writing & Marketing Content", label: "Rédaction et contenu marketing" },

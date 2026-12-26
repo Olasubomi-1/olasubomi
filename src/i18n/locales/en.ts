@@ -9,7 +9,7 @@ const en: Dict = {
     home: {
       title: "Afolayan O. Jason | Video, Motion Design & Content for Brands",
       description:
-        "Video and motion graphics for brands worldwide: launch videos, short-form ads and long-form stories, plus blog, social and marketing content.",
+        "Launch videos, AI UGC ads, motion graphics and brand stories for companies worldwide, plus blog posts, social content and marketing copy.",
     },
     about: {
       title: "About | Afolayan O. Jason",
@@ -76,6 +76,12 @@ const en: Dict = {
     cta: "Work with us",
     items: [
       {
+        id: "ai-ugc",
+        name: "AI UGC ads",
+        statement: "We turn a product demo into a short, creator-style ad for TikTok, Reels or Shorts. We write the hook, show your product in use with an AI presenter, and edit the vertical video with captions, sound and motion graphics.",
+        cta: "Get an AI UGC quote",
+      },
+      {
         name: "Launch & Promo Videos",
         statement:
           "We make the videos that launch products and apps: clear stories, motion polish and sound designed to hold attention.",
@@ -138,6 +144,7 @@ const en: Dict = {
         title: "What do you need?",
         options: [
           { value: "Launch & Promo Video", label: "Launch & Promo Video" },
+          { value: "AI UGC Ads", slug: "ai-ugc", label: "AI UGC ads" },
           { value: "Short-Form & Ads", label: "Short-Form & Ads" },
           { value: "Stories & Long-Form", label: "Stories & Long-Form" },
           { value: "Writing & Marketing Content", label: "Writing & Marketing Content" },

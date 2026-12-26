@@ -48,6 +48,7 @@ const Navigation = () => {
   const navLinks = [
     { name: dict.nav.home, type: "link" as const, to: "/" },
     { name: dict.nav.projects, type: "scroll" as const, id: "work" },
+    { name: "AI UGC", type: "scroll" as const, id: "ai-ugc" },
     ...(BLOG_ENABLED ? [{ name: dict.nav.blog, type: "link" as const, to: "/blog" }] : []),
     { name: dict.nav.contact, type: "scroll" as const, id: "contact" },
   ];
@@ -57,14 +58,14 @@ const Navigation = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 max-md:border-b max-md:border-border max-md:bg-background ${
-        isMobileMenuOpen ? "max-md:h-[100svh] max-md:overflow-y-auto" : ""
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 max-lg:border-b max-lg:border-border max-lg:bg-background ${
+        isMobileMenuOpen ? "max-lg:h-[100svh] max-lg:overflow-y-auto" : ""
       } ${
-        isScrolled ? "bg-card/90 backdrop-blur-lg border-b border-border md:border-transparent md:bg-transparent md:backdrop-blur-none" : "bg-transparent"
+        isScrolled ? "bg-card/90 backdrop-blur-lg border-b border-border lg:border-transparent lg:bg-transparent lg:backdrop-blur-none" : "bg-transparent"
       }`}
     >
       <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
+        <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
           <Link
             to={lp("/")}
             className="flex items-center gap-2 md:gap-3 text-start hover:opacity-80 transition-opacity duration-300"
@@ -80,10 +81,10 @@ const Navigation = () => {
             </span>
           </Link>
 
-          <div className="hidden items-center gap-1 rounded-full border border-foreground/15 bg-card/70 p-1.5 shadow-[0_10px_40px_-10px_hsl(var(--foreground)/0.35)] ring-1 ring-inset ring-background/40 backdrop-blur-xl md:flex">
+          <div className="hidden items-center gap-1 rounded-full border border-foreground/15 bg-card/70 p-1.5 shadow-[0_10px_40px_-10px_hsl(var(--foreground)/0.35)] ring-1 ring-inset ring-background/40 backdrop-blur-xl lg:flex">
             {navLinks.map((link) => {
               const active = link.type === "link" && restPath === link.to;
-              const cls = `rounded-full px-5 py-2 text-sm transition-colors duration-300 ${
+              const cls = `whitespace-nowrap rounded-full px-3 xl:px-5 py-2 text-sm transition-colors duration-300 ${
                 active
                   ? "bg-foreground/10 text-foreground"
                   : "text-muted-foreground hover:bg-foreground/[0.07] hover:text-foreground"
@@ -103,12 +104,12 @@ const Navigation = () => {
             </Button>
           </div>
 
-          <div className="hidden items-center justify-end gap-4 md:flex">
+          <div className="hidden items-center justify-end gap-4 lg:flex">
             <LanguageMenu />
             <ThemeToggle />
           </div>
 
-          <div className="flex items-center gap-3 md:hidden">
+          <div className="flex items-center gap-3 lg:hidden">
             <ThemeToggle />
             <Button
               variant="ghost"
@@ -123,7 +124,7 @@ const Navigation = () => {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-8 animate-fade-in border-t border-border pt-6">
+          <div className="lg:hidden mt-4 pb-8 animate-fade-in border-t border-border pt-6">
             <div className="flex flex-col gap-2">
               {navLinks.map((link) =>
                 link.type === "link" ? (

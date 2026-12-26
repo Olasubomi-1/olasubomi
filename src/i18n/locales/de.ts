@@ -9,7 +9,7 @@ const de: Dict = {
     home: {
       title: "Afolayan O. Jason | Video, Motion Design & Content für Marken",
       description:
-        "Video und Motion Design für Marken weltweit: Launch-Videos, Kurzvideos für Social Media und Werbung, längere Geschichten sowie Blog-, Social-Media- und Marketingtexte.",
+        "Launch-Videos, KI-gestützte UGC-Ads, Motion Design und Markengeschichten für Unternehmen weltweit sowie Blogartikel, Social Content und Marketingtexte.",
     },
     about: {
       title: "Über uns | Afolayan O. Jason",
@@ -76,6 +76,12 @@ const de: Dict = {
     cta: "Angebot anfragen",
     items: [
       {
+        id: "ai-ugc",
+        name: "KI-gestützte UGC-Ads",
+        statement: "Wir machen aus Ihrer Produktdemo einen kurzen Werbeclip im Creator-Stil für TikTok, Reels oder Shorts. Wir schreiben den Einstieg, zeigen Ihr Produkt mit einem KI-Avatar im Einsatz und schneiden das Hochformatvideo mit Untertiteln, Ton und Animationen.",
+        cta: "UGC-Angebot anfragen",
+      },
+      {
         name: "Launch- & Promo-Videos",
         statement: "Wir machen die Videos, mit denen Produkte und Apps starten: klare Geschichten, saubere Motion und Sound, der Aufmerksamkeit hält.",
       },
@@ -135,6 +141,7 @@ const de: Dict = {
         title: "Was brauchen Sie?",
         options: [
           { value: "Launch & Promo Video", label: "Launch- & Promo-Video" },
+          { value: "AI UGC Ads", slug: "ai-ugc", label: "KI-gestützte UGC-Ads" },
           { value: "Short-Form & Ads", label: "Kurzvideos & Werbung" },
           { value: "Stories & Long-Form", label: "Geschichten & Langformat" },
           { value: "Writing & Marketing Content", label: "Texte & Marketing-Content" },
